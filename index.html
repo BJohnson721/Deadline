@@ -213,6 +213,12 @@ h3.vs{font:700 20px "Old Standard TT",Georgia,serif;margin:0 0 6px;border-bottom
 .vsrow{font:14px/1.4 "Old Standard TT",Georgia,serif;padding:5px 0;border-bottom:1px solid var(--line)}
 .btnrow{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 @media(max-width:899px){.crrow{grid-template-columns:minmax(0,1fr) 80px;}}
+
+/* v6.7 copy guard: game text can't be selected or copied; save-code boxes, inputs and the verification code still can */
+body{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,.stampmark,.allowcopy{-webkit-user-select:text;-moz-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-user-drag:none}
+@media print{body>*{display:none!important}body{background:#fff!important}body::after{color:#000;content:"Deadline can't be printed. Play it on screen.";display:block;font:20px Georgia,serif;padding:40px}}
 </style>
 
 <div id="app"></div>
@@ -4998,4 +5004,18 @@ const boot = data => { if (data && data.v >= 3 && typeof data.d === "number") { 
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
 }
 
+</script>
+
+<script>
+/* v6.7 copy guard: deters casual copying of game text; save codes stay copyable */
+(function(){
+  var OK = 'input,textarea,select,.stampmark,.allowcopy';
+  function ok(n){ n = n && n.nodeType !== 1 ? n.parentElement : n; return !!(n && n.closest && n.closest(OK)); }
+  function selOk(){ var s = document.getSelection && document.getSelection(); return !s || s.isCollapsed || (ok(s.anchorNode) && ok(s.focusNode)); }
+  function guard(e){ if (ok(document.activeElement) || selOk()) return; e.preventDefault(); }
+  document.addEventListener('copy', guard, true);
+  document.addEventListener('cut', guard, true);
+  ['selectstart','dragstart','contextmenu'].forEach(function(t){ document.addEventListener(t, function(e){ if (!ok(e.target)) e.preventDefault(); }, true); });
+  document.addEventListener('keydown', function(e){ if ((e.ctrlKey || e.metaKey) && !e.altKey && /^[aps]$/i.test(e.key) && !ok(e.target)) e.preventDefault(); }, true);
+})();
 </script>
