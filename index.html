@@ -3444,6 +3444,8 @@ const IMGS = {}, MAJORS = [], QUICKS = [], EVENTS = [], SOFT = [], BAD = [];
 }
 /* events that overlap engine systems are wired to the real system */
 const EVFIX = {
+  c5_e_tabloid:e => { e.skip = () => true; },
+  c6_e_guild:e => { e.skip = () => true; },
   c5_e_radio:e => { e.skip = () => !!S.radio; e.opts[0] = { l:"Buy the station", up:"radio", fx:{op:{business:2}}, msg:"Your paper is on the air. The station sells ads every month, and its audience grows. Your radio station now shows under Upgrades." }; },
   c6_e_wirephoto:e => { e.skip = () => !!S.wirephoto; e.opts[0] = { l:"Subscribe to AP Wirephoto", up:"wirephoto", fx:{cred:[2,12]}, msg:e.opts[0].msg }; },
   c6_e_tv:e => { e.skip = () => !!S.tv; e.opts[0] = { l:"Buy an experimental TV station", up:"tv", fx:{cred:[2,12]}, msg:e.opts[0].msg }; },
@@ -3536,11 +3538,15 @@ const BUR = {
  havana:{from:D(1898,1,1), open:3000, mo:800, cap:0, r:900},
  honolulu:{from:D(1898,7,1), open:4000, mo:840, cap:0, r:500},
  manila:{from:D(1898,5,1), open:6000, mo:1100, cap:0, r:2500},
- london:{from:D(1914,8,1), open:6000, mo:1400, cap:0, r:1300},
- paris:{from:D(1917,4,1), open:6000, mo:1400, cap:0, r:900},
+ london:{from:D(1884,1,1), open:5000, mo:1200, cap:0, r:1300},
+ paris:{from:D(1887,10,4), open:5000, mo:1200, cap:0, r:900},
+ peking:{from:D(1900,6,1), open:6000, mo:1300, cap:0, r:1200},
+ berlin:{from:D(1905,1,1), open:5000, mo:1200, cap:0, r:900},
+ petrograd:{from:D(1917,3,20), open:6000, mo:1300, cap:0, r:900},
+ nanjing:{from:D(1928,6,1), open:6000, mo:1300, cap:0, r:900},
  harlem:{from:D(1921,1,1), open:2500, mo:700, cap:0, r:0}
 };
-const burName = k => k === "harlem" ? "Harlem" : CITY[k] ? CITY[k][0] : k;
+const burName = k => k === "harlem" ? "Harlem" : CITY[k] ? CITY[k][0].split(",")[0].replace(" (Beijing)", "") : k;
 const TRACKS = { trusts:"Trusts", labor:"Labor", tenements:"Tenements and cities", empire:"Against empire", suffrage:"Suffrage", civilrights:"Civil rights" };
 const TRACKSHIFT = { trusts:{reformers:.6, business:-.8, workers:.3}, labor:{workers:.8, immigrants:.4, business:-.8}, tenements:{immigrants:.7, reformers:.6, business:-.2}, empire:{reformers:.5, business:-.5, workers:.2}, suffrage:{reformers:.8, business:-.1}, civilrights:{reformers:.6, workers:-.2} };
 /* Dow Jones Industrial Average, month-end, 1921–1941 (rounded) */
@@ -3686,13 +3692,14 @@ function marginMax() { if (S.d < MARGIN_FROM || S.d >= SEC) return 0; const B = 
 const market = g => lerpT(MKT[g], YR(S.d));
 const massShare = () => (S.R.workers + S.R.immigrants) / Math.max(1, circ());
 const mailed = () => S.mailban > 0 ? .5 : 1;
-const cpc = () => press().cpc * (S.linotype ? .85 : 1) * era(COST_ERA) * era(PAGE_ERA);
+const cpc = () => press().cpc * (S.linotype ? .85 : 1) * (lgOwn("mill") ? .8 : 1) * era(COST_ERA) * era(PAGE_ERA);
 /* each group's money per reader per month: [sales, ads] */
 function perReader(g, pr = S.price, sun = S.sunday, tier = S.adtier) {
   const cr = cred(), days = 26;
   const sale = pr / 100 * .7 * days + (sun ? (pr + 1) / 100 * .7 * 4.3 : 0);
   let ad = ADTIERS[tier].r[g] * (tier === "premium" && sens() > 30 ? .7 : 1) * (1 + (sun ? SUNADS : 0)) * 4.33 / 1000 * (SENSY[g] ? .8 + cr / 250 : .4 + cr / 80) * era(AD_ERA) * era(PAGE_ERA);
   if (S.adcut > 0) ad *= .55;
+  ad *= adMul();
   if (S.press >= 2) ad *= 1.2;
   if (S.linotype) ad *= 1.1;
   return [sale, ad];
@@ -3701,8 +3708,8 @@ const SUNADS = .1; /* Sunday papers carried the week's biggest store ads */
 const outPer = (pr, sun) => { const [s, a] = perReader("workers", pr, sun), [s2, a2] = perReader("business", pr, sun); return (s * .75 + a * .5 + a2 * .15) * mailed(); };
 /* how many out-of-town readers a bureau's regional edition can reach now */
 function burCap(k) { const grow = clamp(.5 + cred() / 100, .5, 1.5) * clamp(1 - (pNow() - 2) * .2, .6, 1.2) * mailed(), yrf = lerpT([[1886,1],[1910,1.5],[1941,2]], YR(S.d)), fame = clamp(circ() / 60000, .1, 1.2); return BUR[k].cap * yrf * grow * fame; }
-function burMonthly() { let t = 0; for (const k in S.bur) t += BUR[k].mo; return t * era(COST_ERA); }
-function radioIncome() { if (!S.radio) return 0; return S.radio.aud * .0045 * era(AD_ERA); }
+function burMonthly() { let t = 0; for (const k in S.bur) t += burMo(k); return t; }
+function radioIncome() { if (!S.radio) return 0; return S.radio.aud * .0045 * era(AD_ERA) * (lgOwn("network") ? 1.3 : 1); }
 function monthBooks() {
   /* price and departments are averaged over the days of the month, so switching them just before the books close gains nothing */
   const M = S.mon && S.mon.n ? S.mon : null, on = k => M ? (M[k] || 0) / M.n : (S[k] ? 1 : 0), pr = M ? M.price / M.n : S.price, sun = on("sunday");
@@ -3724,7 +3731,8 @@ function monthBooks() {
   const fixed = plant + depts + bureaus, pj = S.proj || {};
   const synd = (sales + outrev + ads) * ((pj.synd ? .016 * (.5 + cred() / 100) : 0) + (pj.reel ? .008 : 0));
   const sunNet = sun ? sunRev - sun * 4.3 * c * cpc() - sun * deptBase("sunday", c + o) * ce : 0;
-  return { sales:sales + outrev, ads:ads + radio, radio, outrev, print, fixed, plant, depts, bureaus, pay, loan, interest, bankint, synd, sunNet, net:sales + outrev + ads + radio + bankint + synd - print - fixed - pay - loan - interest };
+  const pre = sales + outrev + ads + radio + bankint + synd - print - fixed - pay - loan - interest, lg = lgBooks(sales + outrev + ads, pre);
+  return { sales:sales + outrev, ads:ads + radio, radio, outrev, print, fixed, plant, depts, bureaus, pay, loan, interest, bankint, synd, sunNet, empire:lg.empire, fsvc:lg.fsvc, union:lg.union, tax:lg.tax, net:pre + lg.empire + lg.fsvc - lg.union - lg.tax };
 }
 /* how attractive the paper is to a group right now, apart from any single story */
 function appeal(g) {
@@ -3737,7 +3745,7 @@ function appeal(g) {
   return { price, ident, room, all:price * ident * room * bld };
 }
 /* from 1880 the AP papers get the news first: non-members lose part of every story */
-const noAP = () => !S.ap && S.d >= D(1880,1,1);
+const noAP = () => !S.ap && !lgOwn("wire") && S.d >= D(1880,1,1);
 function gainReaders(base, readers, q, opts = {}) {
   const sv = sens(), cr = cred(), out = {}, warFever = YR(S.d) >= 1897.9 && YR(S.d) < 1898.8 ? 1.5 : 1;
   for (const g of G) {
@@ -3767,6 +3775,7 @@ function churnOf(g) {
   c += (pNow() - 2) * .03 * PRICEY[g];
   c += SENSY[g] ? .03 * (.5 - ms) : .03 * (ms - .5);
   for (const k in RIVALS) { const rv = S.rivals[k]; if (!rv.on) continue; const share = rv.circ / (rv.circ + allCirc() + 1); c += .012 * RIVALS[k].aud[g] * share * (SENSY[g] ? 1 - sv / 120 : 1) * (pNow() >= 3 ? 2 : S.price > 1 ? 1 : .5); }
+  c += upstartChurn(g);
   c -= Math.min(.012, .003 * (S.mPrinted || 0));
   return clamp(c, .01, .4);
 }
@@ -3834,7 +3843,7 @@ function closeBooks() {
   const cap = pressCap(), c = allCirc();
   if (c > cap) { const k = cap / c; for (const g of G) S.R[g] = Math.floor(S.R[g] * k); for (const o in S.out) S.out[o] = Math.floor(S.out[o] * k); capped = true; }
   // radio audience
-  if (S.radio) { const pres = S.staff.some(r => r.type === "presenter") ? 1.5 : 1, capA = (200000 + allCirc() * 1.2) * lerpT([[1922,.3],[1927,.7],[1935,1.2],[1941,1.5]], YR(S.d)); S.radio.aud = Math.round(S.radio.aud + (capA - S.radio.aud) * .05 * pres); }
+  if (S.radio) { const pres = S.staff.some(r => r.type === "presenter") ? 1.5 : 1, capA = (200000 + allCirc() * 1.2) * lerpT([[1922,.3],[1927,.7],[1935,1.2],[1941,1.5]], YR(S.d)); S.radio.aud = Math.round(S.radio.aud + (capA - S.radio.aud) * .05 * pres * (lgOwn("network") ? 1.5 : 1)); }
   // stocks: margin call
   if (S.stock.units > 0 && S.stock.loan > 0) { const v = S.stock.units * dow(), eq = v - S.stock.loan; if (eq < v * .12) marginCall(v, eq); }
   if (S.mailban > 0) S.mailban--;
@@ -3852,7 +3861,7 @@ function closeBooks() {
   for (const k in RIVALS) { const R = RIVALS[k], rv = S.rivals[k]; if (!rv.on) continue;
     const peak = lerpT(R.peak, YR(S.d)) * clamp(1.3 - allCirc() / Math.max(1, lerpT(R.peak, YR(S.d)) * 2.5), .55, 1.3);
     rv.circ = Math.max(5000, rv.circ + (peak - rv.circ) * .06 * (rv.slow > 0 ? .5 : 1)); if (rv.slow > 0) rv.slow--;
-    const low = S.staff.find(r => r.loyalty < 30); if (low && !S.events.some(e => String(e.id).startsWith("poach"))) poachOffer(low, k);
+    const low = S.staff.find(r => r.loyalty < 30); if (low && !(S.lg && S.lg.guild === 1) && !S.events.some(e => String(e.id).startsWith("poach"))) poachOffer(low, k);
   }
   // can the student's paper sink the World early?
   const W = S.rivals.world;
@@ -3871,6 +3880,7 @@ function closeBooks() {
     queueEvent({ id:"warn" + S.d, title:"Your bookkeeper is worried", text:`You lost ${money(-b.net)} last month and have ${money(S.cash + (S.safe || 0))} left${S.safe > 0 ? " counting the safe" : ""}: about ${Math.max(1, Math.floor((S.cash + (S.safe || 0)) / -b.net))} month${(S.cash + (S.safe || 0)) / -b.net >= 2 ? "s" : ""} before the money runs out. The problem: ${why.join("; ")}. ${(S.bailCh || 0) === S.ch ? "You've already used this chapter's investor. Next time, creditors take over." : "If the account runs dry, an investor will rescue you once this chapter, at a price."}`, opts:[{l:"I'll fix it (open Price and ads)", msg:"Check the books panel and the Price and ads sheet.", open:"pricing"}, {l:"Noted", msg:"The bookkeeper sighs."}] }); }
   // soft points
   checkSoft();
+  lgMonth(b);
   deskTips(); repEvents(); bribeCheck(); raceCheck();
   const after = allCirc();
   S.books = { d:S.d, ...b, readers:after, delta:after - before, capped, beatOut };
@@ -4118,7 +4128,10 @@ const PAPERS = [
  { n:"The Tribune", c:[[1877,45e3],[1900,60e3],[1924,0]] },
  { n:"The Times", c:[[1877,35e3],[1890,20e3],[1896,9e3],[1900,80e3],[1910,190e3],[1920,330e3],[1930,450e3],[1941,480e3]] },
  { n:"Herald Tribune", c:[[1924,0],[1924.2,280e3],[1941,340e3]] },
- { n:"Daily News", c:[[1919.4,0],[1919.5,30e3],[1921,400e3],[1925,1e6],[1930,1.3e6],[1941,1.9e6]] }
+ { n:"Daily News", c:[[1919.4,0],[1919.5,30e3],[1921,400e3],[1925,1e6],[1930,1.3e6],[1941,1.9e6]] },
+ { n:"Daily Mirror", c:[[1924.47,0],[1924.5,60e3],[1927,370e3],[1934,600e3],[1941,750e3]] },
+ { n:"Evening Graphic", c:[[1924.7,0],[1924.72,50e3],[1927,300e3],[1932.5,200e3],[1932.52,0]] },
+ { n:"PM", c:[[1940.46,0],[1940.47,150e3],[1941,140e3]] }
 ];
 function race() {
   const y = YR(S.d), L = PAPERS.filter(p => !(S.bought || {})[p.n] && !((S.bought || {})["The Herald"] && p.n === "Herald Tribune") && !((S.bought || {})["The Tribune"] && p.n === "Herald Tribune")).map(p => ({ n:p.n, c:y < p.c[0][0] ? 0 : lerpT(p.c, y) })).filter(p => p.c > 1000);
@@ -4226,6 +4239,7 @@ function advanceDay() {
     if (S.d === R.on && !rv.gone) { rv.on = 1; rv.circ = R.c0; toast(k === "world" ? "Joseph Pulitzer has bought the New York World. You have a real rival now." : "William Randolph Hearst has bought the New York Journal. He has a mining fortune to spend, and he wants readers."); if (S.autoPause) autoPause(); }
     if (S.d === R.off && rv.on) { rv.on = 0; rv.gone = S.d; toast("Pulitzer's heirs have sold the World. It merges into the World-Telegram."); } }
   for (const f of FIRESIDE) if (S.d === f) fireside();
+  lgEvents();
   BANKWIN.forEach(([a, z], i) => { if (S.d < a || S.d > z) return; S.bankDay = S.bankDay || {}; if (S.bankDay[i] == null) { S.bankDay[i] = S.d + Math.floor(rnd() * (z - S.d + 1)); if (S.d === a) { toast("Bank runs are spreading. Depositors line up, and banks limit withdrawals."); S.notices.push("A wave of bank runs has begun. Banks are rationing withdrawals: you can move only about a tenth of your bank balance to the safe each month until it passes."); } } if (S.d === S.bankDay[i]) bankWave(BANKWAVES[i]); });
   if (S.d === D(1933,3,6)) queueEvent({ id:"holiday", title:"Bank holiday", text:"President Roosevelt has closed every bank in the country for a week while examiners check their books. You can't touch money in the bank until they reopen. Congress is writing an Emergency Banking Act.", opts:[{l:"Wait it out", msg:"Most banks reopen within days, and depositors start bringing their cash back."}] });
   if (S.d === D(1899,7,20)) newsboyStrike();
@@ -4322,6 +4336,7 @@ function applyOpt(e, o, silent) {
   if (f.raise) { const r = S.staff.find(x => x.id === f.raise[0]); if (r) { r.salary = f.raise[1]; r.loyalty = Math.max(r.loyalty, 45); } }
   if (o.up) { const had = !!S[o.up]; if (!had) buy(o.up); if (!had && !S[o.up]) toast("You don't have enough cash for that yet. You can buy it later under Upgrades."); }
   if (f.margin && S.d >= MARGIN_FROM) { S.stock.units += f.margin * 4 / dow(); S.stock.loan += f.margin * 3; }
+  if (f.lg) lgFx(f.lg);
   if (f.lose_rep) { S.staff = S.staff.filter(x => x.id !== f.lose_rep); const rk = f.rival || "world"; if (S.rivals[rk]) S.rivals[rk].circ += 600; }
   if (o.open && !silent) setTimeout(() => openSheet(o.open), 50);
   S.events = S.events.filter(x => x.id !== e.id);
@@ -4555,7 +4570,7 @@ function render() {
   if (B) {
     $("#bookstitle").textContent = `Books for ${MONTHS[dt(B.d - 1).getUTCMonth()].slice(0, 3)} ${dt(B.d - 1).getUTCFullYear()}`;
     const row = (l, v, neg) => `<tr><td>${l}</td><td class="n">${neg ? "-" : ""}${money(v)}</td></tr>`;
-    setHTML("books", `<table>${row("Sales" + (B.outrev ? " (incl. regional)" : ""), B.sales)}${row("Advertising" + (B.radio ? " and radio" : "") + (S.adcut ? " (panic)" : ""), B.ads)}${B.synd ? row("Syndicate and newsreel", B.synd) : ""}${B.bankint ? row("Bank interest", B.bankint) : ""}${row("Paper and ink", B.print, 1)}${row("Plant and departments", B.plant + B.depts, 1)}${B.bureaus ? row("Bureaus", B.bureaus, 1) : ""}${row("Reporters' pay", B.pay, 1)}${B.loan || B.interest ? row("Loans and interest", B.loan + B.interest, 1) : ""}<tr class="tot"><td>Profit</td><td class="n" style="color:${B.net < 0 ? "#c0392b" : "#2e7d4f"}">${money(B.net)}</td></tr></table><div class="sub" style="margin-top:3px">Press capacity ${num(pressCap())}${allCirc() > pressCap() * .9 ? ` · <b style="color:#c0392b">nearly full</b>` : ""}</div>`);
+    setHTML("books", `<table>${row("Sales" + (B.outrev ? " (incl. regional)" : ""), B.sales)}${row("Advertising" + (B.radio ? " and radio" : "") + (S.adcut ? " (panic)" : ""), B.ads)}${B.synd ? row("Syndicate and newsreel", B.synd) : ""}${B.empire ? row("Media holdings", B.empire) : ""}${B.fsvc ? row("Foreign cables sold", B.fsvc) : ""}${B.bankint ? row("Bank interest", B.bankint) : ""}${row("Paper and ink", B.print, 1)}${row("Plant and departments", B.plant + B.depts, 1)}${B.bureaus ? row("Bureaus", B.bureaus, 1) : ""}${row("Reporters' pay", B.pay, 1)}${B.union ? row("Union contracts", B.union, 1) : ""}${B.tax ? row("War profits tax", B.tax, 1) : ""}${B.loan || B.interest ? row("Loans and interest", B.loan + B.interest, 1) : ""}<tr class="tot"><td>Profit</td><td class="n" style="color:${B.net < 0 ? "#c0392b" : "#2e7d4f"}">${money(B.net)}</td></tr></table><div class="sub" style="margin-top:3px">Press capacity ${num(pressCap())}${allCirc() > pressCap() * .9 ? ` · <b style="color:#c0392b">nearly full</b>` : ""}</div>`);
   } else setHTML("books", `<div class="sub">The books close on the first of each month.</div>`);
   const cr = cred(), sv = sens(), ct = trend(S.credMods), stt = trend(S.sensMods);
   const arrow = v => v > .3 ? "▲" : v < -.3 ? "▼" : "";
@@ -4571,7 +4586,7 @@ function render() {
   const bn = burNew();
   $("#burbtn").innerHTML = bn ? `See bureaus<span class="badge">${bn} new</span>` : "See bureaus";
   setHTML("burcount", `${burOpen.length} open`);
-  setHTML("burlist", [...burAv.map(k => { const c = Math.round(BUR[k].open * era(COST_ERA)); return `<div class="upl ${S.cash >= c ? "av" : ""}" data-open="bureaus"><span>${S.cash >= c ? "★" : "·"}</span><span>${esc(burName(k))}</span><span class="k">${S.cash >= c ? "Available" : "Need " + money(c)}</span></div>`; }), ...burOpen.map(k => `<div class="upl own" data-open="bureaus"><span>✓</span><span>${esc(burName(k))}</span><span class="k">${BUR[k].cap ? num(S.out[k] || 0) + " readers" : "Open"}</span></div>`), ...burSoon.slice(0, 1).map(k => `<div class="upl" data-open="bureaus"><span>·</span><span>${esc(burName(k))}</span><span class="k">From ${dt(BUR[k].from).getUTCFullYear()}</span></div>`)].slice(0, 3).join(""));
+  setHTML("burlist", [...burAv.map(k => { const c = burOpenCost(k); return `<div class="upl ${S.cash >= c ? "av" : ""}" data-open="bureaus"><span>${S.cash >= c ? "★" : "·"}</span><span>${esc(burName(k))}</span><span class="k">${S.cash >= c ? "Available" : "Need " + money(c)}</span></div>`; }), ...burOpen.map(k => `<div class="upl own" data-open="bureaus"><span>✓</span><span>${esc(burName(k))}</span><span class="k">${BUR[k].cap ? num(S.out[k] || 0) + " readers" : "Open"}</span></div>`), ...burSoon.slice(0, 1).map(k => `<div class="upl" data-open="bureaus"><span>·</span><span>${esc(burName(k))}</span><span class="k">From ${dt(BUR[k].from).getUTCFullYear()}</span></div>`)].slice(0, 3).join(""));
   const ul = upList().filter(u => !u.hide && u.side !== false), nu = upNew();
   $("#upbtn").innerHTML = nu ? `See upgrades<span class="badge">${nu} new</span>` : "See upgrades";
   setHTML("upcount", `${ul.filter(u => u.own).length} of ${ul.length} owned`);
@@ -4765,8 +4780,8 @@ const SHEETS = {
   return [true, "Paused", `<div class="menu"><button class="primary" data-close>▶ Back to the paper</button><p class="step" style="margin:8px 0 4px">Sound</p>${row("music", "Music")}${row("fx", "Sound effects")}<p class="small muted" style="margin:2px 0 0">Music: real recordings from each era, mixed with tunes written for the game.</p><hr><div class="mgrid"><button data-open="report">Report card</button><button data-open="morgue">Morgue (stories you ran)</button><button data-open="settings">Save code</button><button data-full>Full screen</button><button data-open="credits">Music and picture credits</button></div><hr><label><input type="checkbox" id="ap" style="width:auto" ${S.autoPause ? "checked" : ""}> Pause automatically when news breaks or a story is filed</label><p class="small muted" style="margin:6px 0 0">Esc opens and closes this menu. Space pauses the clock.</p></div>`]; },
  credits: () => [false, "Music and picture credits", `<p class="small" style="margin:0 0 8px">Every recording and picture in this game is in the public domain. All came from Wikimedia Commons.</p><table class="t"><tr><th>Where</th><th>What</th><th>Source</th></tr>${CREDITS.map(c => `<tr><td>${esc(c.where)}</td><td>${esc(c.what)}</td><td>${esc(c.lic)}, Wikimedia Commons: “${esc(c.file)}”</td></tr>`).join("")}</table>${CREDITS.length ? "" : `<p class="small muted">No recordings are built into this copy. The game plays music written for it in the style of each era.</p>`}`],
  bureaus: () => { const ks = Object.keys(BUR).filter(k => S.d >= BUR[k].from - 365 * 3 || S.bur[k]).sort((a, b) => (S.bur[a] ? 1 : 0) - (S.bur[b] ? 1 : 0));
-  return [false, "Bureaus", `<p class="small" style="margin:0 0 8px">A bureau covers every story within reach of its city for free and files in a day. It also sells a regional edition of your paper there, which grows with your credibility. ${S.d < D(1886,1,1) ? "More cities open in 1886." : ""}</p><div class="replist">${ks.map(k => { const b = BUR[k], open = !!S.bur[k], ok = S.d >= b.from, cost = Math.round(b.open * era(COST_ERA)), mo = Math.round(b.mo * era(COST_ERA));
-   return `<div class="repopt" style="${open ? "border-color:var(--good);background:#eef7f0" : ""}"><b>${esc(burName(k))}</b><span>${open ? `Open since ${fmtM(S.bur[k].d)}${b.cap ? ` · ${num(S.out[k] || 0)} regional readers` : ""}` : ok ? `Open it for ${money(cost)}, then ${money(mo)} a month` : `Available from ${fmtM(b.from)}`}</span><span class="muted">${k === "harlem" ? "Covers Harlem stories, finds stories only a Harlem bureau hears about, and wins Black readers uptown (counted as workers and reformers)." : `Reach: about ${num(b.r)} km.${b.cap ? ` Regional edition: about ${num(Math.round(burCap(k) / 100) * 100)} readers at your paper's present size and reputation.` : " No regional edition overseas."}${k === "dc" ? " Lets reporters work the Capitol beat." : ""}`}</span>${open ? `<button data-bur="${k}">${sheet && sheet.burConfirm === k ? "Click again to close it" : "Close it"}</button>` : ok ? `<button class="primary" data-bur="${k}" ${S.cash < cost ? "disabled" : ""}>Open (${money(cost)})</button>` : ""}</div>`; }).join("")}</div>`]; },
+  return [false, "Bureaus", `<p class="small" style="margin:0 0 8px">A bureau covers every story within reach of its city for free and files in a day. It also sells a regional edition of your paper there, which grows with your credibility. ${S.d < D(1886,1,1) ? "More cities open in 1886." : ""}</p><div class="replist">${ks.map(k => { const b = BUR[k], open = !!S.bur[k], ok = S.d >= b.from, cost = burOpenCost(k), mo = Math.round(burMo(k));
+   return `<div class="repopt" style="${open ? "border-color:var(--good);background:#eef7f0" : ""}"><b>${esc(burName(k))}</b><span>${open ? `Open since ${fmtM(S.bur[k].d)}${b.cap ? ` · ${num(S.out[k] || 0)} regional readers` : ""}` : ok ? `Open it for ${money(cost)}, then ${money(mo)} a month` : `Available from ${fmtM(b.from)}`}</span><span class="muted">${k === "harlem" ? "Covers Harlem stories, finds stories only a Harlem bureau hears about, and wins Black readers uptown (counted as workers and reformers)." : `Reach: about ${num(b.r)} km.${b.cap ? ` Regional edition: about ${num(Math.round(burCap(k) / 100) * 100)} readers at your paper's present size and reputation.` : " No regional edition overseas."}${isForeign(k) ? ` Sells your cables to other papers, and wins business and reform readers. During a war or crisis in its part of the world it earns three times as much${crisisOf(k) ? ` (now: ${crisisOf(k)})` : ""}. A bigger paper sends a bigger staff, so it costs more as you grow.` : ""}${k === "dc" ? " Lets reporters work the Capitol beat." : ""}`}</span>${open ? `<button data-bur="${k}">${sheet && sheet.burConfirm === k ? "Click again to close it" : "Close it"}</button>` : ok ? `<button class="primary" data-bur="${k}" ${S.cash < cost ? "disabled" : ""}>Open (${money(cost)})</button>` : ""}</div>`; }).join("")}</div>`]; },
  crusades: () => { const soft = SOFT.filter(s => S.d <= s.by || S.soft[s.id]);
   return [false, "The Crusade board", `<p class="small" style="margin:0 0 8px">Influence grows when your editorials take the reform side of an issue with good evidence, and from the crusade you run each month. It fades slowly. When an issue's influence passes the mark before the deadline, history bends: a divergence is pinned on your map.</p>
   <div class="crgrid">${Object.entries(TRACKS).map(([t, n]) => { const next = SOFT.filter(s => s.track === t && !S.soft[s.id] && S.d <= s.by).sort((a, b) => a.by - b.by)[0], need = next ? next.need || 14 : 20;
@@ -4850,6 +4865,9 @@ function upList() {
   S.proj = S.proj || {};
   for (const [k, P] of Object.entries(PROJ)) { const ok = S.d >= P.from, own = !!S.proj[k], c = projCost(k);
     mk({ k:"proj_" + k, key:"proj_" + k, name:P.n, short:P.short, own, lock:!ok, hide:S.d < P.from - 365 * 3 && !own, avail:ok && !own && S.cash >= c, status:own ? P.on() : ok ? "Not yet" : `Available from ${yr(P.from)}`, cost:own ? "Paid for" : `${money(c)} once`, feat:P.feat, unl:" " + P.unl, btn:own || !ok ? null : `Build it (${money(c)})`, dis:!ok || own || S.cash < c }); }
+  /* media holdings: each one raises what all the others earn */
+  for (const [k, M] of Object.entries(MEDIA)) { const ok = S.d >= M.from, n = k === "chain" ? ((S.lg && S.lg.own.chain) || 0) : 0, own = k === "chain" ? n >= M.max : lgOwn(k), c = mediaCost(k), needOk = !M.need || S[M.need];
+    mk({ k:"media_" + k, key:"media_" + k + n, name:M.n + (k === "chain" && n ? ` (you own ${n})` : ""), short:M.short, own, lock:!ok, hide:S.d < M.from - 365 * 3 && !own && !n, avail:ok && !own && needOk && S.cash >= c, status:own ? `Yours. Your ${holdCount()} media properties earn ${Math.round((synergy() - 1) * 100)}% more together${S.books && S.books.empire ? `: ${money(S.books.empire)} last month` : ""}` : !ok ? `Available from ${yr(M.from)}` : !needOk ? "Needs your own radio station first" : n ? `You own ${n} of ${M.max}` : "Not yet", cost:own ? "Paid for" : `${money(c)} once`, feat:M.feat, unl:" " + M.unl + ` <span class="muted">Every media property you own (syndicate, newsreel, radio and these) makes the others earn 8% more. A bigger empire also draws more attention from regulators.</span>`, btn:own || !ok ? null : `Buy (${money(c)})`, dis:!ok || own || !needOk || S.cash < c }); }
   for (const pp of race().filter(p => !p.me && !RIVALS.world.n.includes(p.n) && p.n !== "The Journal" && p.n !== "The World")) { const mine = allCirc(), c = nice(pp.c * revPer() * 18);
     if (pp.c > mine * .8) continue;
     mk({ k:"buyout:" + pp.n, key:"buy_" + pp.n, name:`Buy out ${pp.n}`, short:`Buy ${pp.n}`, own:false, side:false, avail:S.cash >= c, status:`${num(pp.c)} copies a day`, cost:`${money(c)} once`, feat:"A bigger paper overnight", unl:` Close ${pp.n} and win over about 40% of its readers (${num(pp.c * .4)}). History changes a little: a pin goes on your map.`, btn:`Buy it (${money(c)})`, dis:S.cash < c }); }
@@ -4860,6 +4878,189 @@ const PROJ = {
   school:{ n:"Endow a school of journalism", short:"School of journalism", from:D(1903,1,1), mult:70, base:60000, feat:"Trained reporters, a respected name", unl:"In 1903 Joseph Pulitzer gave Columbia University $2 million for a school of journalism. Endow one of your own: +8 credibility for good, and your reporters grow more loyal every month, so rivals have a harder time hiring them away.", on:() => "Your name is over the door. +8 credibility" },
   reel:{ n:"Start a newsreel company", short:"Newsreel", from:D(1914,1,1), mult:55, base:50000, feat:"Your news in the movie houses", unl:"In 1914 Hearst started a newsreel that played in movie theaters across the country. Film your big stories: a little more income every month, and workers and immigrants who see your name on the screen start buying the paper.", on:() => "Playing in movie houses" }
 };
+/* ---------- late game: foreign desk, media holdings, regulators, unions and upstarts. Everything scales with the paper's size, so a rich paper always has a bigger fish to fry ---------- */
+const LG = () => S.lg || (S.lg = { own:{}, paid:{}, inq:0 });
+const lgOwn = k => !!(S.lg && S.lg.own && S.lg.own[k]);
+const revBase = () => { const B = S.books; return B ? Math.max(0, (B.sales || 0) + (B.ads || 0) - (B.radio || 0)) : 0; };
+/* foreign bureaus: which part of the world each one watches, and the crises when foreign news sells */
+const FOREIGN = { london:"eu", paris:"eu", berlin:"eu", petrograd:"eu", havana:"am", honolulu:"as", manila:"as", peking:"as", nanjing:"as" };
+const CRISES = { eu:[[1914.58, 1918.87, "the war in Europe"], [1936.54, 1939.67, "the Spanish Civil War"], [1939.67, 1942, "the new war in Europe"]],
+  as:[[1900.45, 1900.95, "the Boxer Uprising"], [1904.1, 1905.7, "the Russo-Japanese War"], [1931.71, 1933.4, "Japan's seizure of Manchuria"], [1937.52, 1942, "the war in China"]],
+  am:[[1898.3, 1898.62, "the war with Spain"], [1933.6, 1934.1, "the revolution in Cuba"]] };
+const crisisOf = k => { const z = FOREIGN[k]; if (!z) return null; const y = YR(S.d), c = CRISES[z].find(([a, b]) => y >= a && y < b); return c ? c[2] : null; };
+const isForeign = k => !!FOREIGN[k];
+/* a big paper sends a big staff abroad: foreign bureaus cost more as the paper grows */
+const burOpenCost = k => Math.round(BUR[k].open * era(COST_ERA) + (isForeign(k) ? unitCash() * 3 : 0));
+const burMo = k => BUR[k].mo * era(COST_ERA) + (isForeign(k) ? revBase() * .004 : 0);
+function fsvcIncome(rev) { let t = 0; for (const k in S.bur) if (isForeign(k)) t += rev * (crisisOf(k) ? .011 : .003); return t; }
+
+/* media holdings: every property makes the others earn more */
+const MEDIA = {
+ chain:{ n:"Buy a paper in another city", short:"Out-of-town papers", from:D(1887,3,4), mult:24, base:40000, rate:.007, max:10, feat:"A newspaper chain", unl:"William Randolph Hearst took over his father's San Francisco Examiner in 1887 and kept buying papers in Chicago, Boston, Los Angeles and beyond. E. W. Scripps built a chain of cheap afternoon papers across the Midwest. By the mid-1930s Hearst owned 28 daily papers. Each paper you own earns money every month. You can own up to ten, and each one costs more than the last." },
+ mag:{ n:"Buy a national magazine", short:"Magazine", from:D(1893,10,1), mult:28, base:30000, rate:.006, feat:"A magazine on every newsstand", unl:"In 1893 Frank Munsey cut his magazine's price to 10 cents and made his money on advertising. Hearst bought Cosmopolitan in 1905. A magazine earns money every month, and reform readers warm to the paper that prints its best articles." },
+ wire:{ n:"Start your own wire service", short:"Wire service", from:D(1907,6,21), mult:36, base:80000, rate:.005, feat:"Your own news agency", unl:"Members of the Associated Press could keep rivals out, so E. W. Scripps started United Press in 1907 and Hearst started International News Service in 1909. Sell your news to the papers the AP shuts out. It earns money every month, and you no longer need the AP to get the news first." },
+ mill:{ n:"Build a newsprint mill in Canada", short:"Paper mill", from:D(1912,1,1), mult:45, base:150000, rate:0, feat:"Your own paper supply", unl:"In 1912 the Chicago Tribune's owners formed their own paper company and built a mill at Thorold, Ontario, to make their own newsprint. Paper and ink cost you 20% less for good. That matters most when wartime newsprint prices double." },
+ tabloid:{ n:"Launch your own tabloid", short:"Tabloid", from:D(1919,6,26), mult:32, base:120000, rate:.005, feat:"A picture paper for the subway", unl:"The Illustrated Daily News, a small picture paper, began in 1919. Within six years it sold more copies than any other paper in America, and Hearst answered with the Daily Mirror in 1924. Your own tabloid earns money, wins workers and immigrants every month, and halves the readers the other tabloids take from you. It makes your name a little more sensational." },
+ newsmag:{ n:"Launch a weekly newsmagazine", short:"Newsmagazine", from:D(1923,3,3), mult:28, base:100000, rate:.005, feat:"The week's news in one magazine", unl:"Henry Luce and Briton Hadden started Time in 1923, boiling the week's news down for busy readers. Your own newsmagazine earns money and wins back the business and reform readers who drift to the weeklies." },
+ network:{ n:"Join a national radio network", short:"Radio network", from:D(1926,11,15), mult:24, base:150000, rate:.004, need:"radio", feat:"Coast-to-coast broadcasts", unl:"NBC began network broadcasting in November 1926, and CBS followed in 1927. Your station carries national shows, its audience grows half again as fast, and you lose fewer readers to radio news. Needs your own radio station." }
+};
+const holdCount = () => { const o = (S.lg && S.lg.own) || {}, pj = S.proj || {}; let n = 0; for (const k in o) n += k === "chain" ? (o[k] || 0) : o[k] ? 1 : 0; return n + (pj.synd ? 1 : 0) + (pj.reel ? 1 : 0) + (S.radio ? 1 : 0) + (S.tv ? 1 : 0); };
+const synergy = () => 1 + .08 * Math.max(0, holdCount() - 1);
+const mediaCost = k => { const M = MEDIA[k], n = k === "chain" ? ((S.lg && S.lg.own.chain) || 0) : 0; return nice(Math.max(M.base * era(COST_ERA), unitCash() * M.mult) * (1 + .5 * n)); };
+function empireIncome(rev) { const o = (S.lg && S.lg.own) || {}; let r = 0; for (const k in o) if (MEDIA[k]) r += MEDIA[k].rate * (k === "chain" ? o[k] || 0 : o[k] ? 1 : 0); return rev * r * synergy(); }
+function buyMedia(k) { const M = MEDIA[k], L = LG(), c = mediaCost(k); if (!M || S.d < M.from || S.cash < c) return false; if (M.need && !S[M.need]) return false; if (k === "chain" ? (L.own.chain || 0) >= M.max : L.own[k]) return false;
+  S.cash -= c; L.own[k] = k === "chain" ? (L.own.chain || 0) + 1 : S.d; L.paid[k] = (L.paid[k] || 0) + c; L.last = k; sfx("register");
+  toast(`${M.short}: yours. Every property you own now earns ${Math.round((synergy() - 1) * 100)}% more.`); return true; }
+/* how big and dominant the paper looks to regulators, unions and rivals */
+const nBought = () => Object.keys(S.bought || {}).length;
+const nForeign = () => Object.keys(S.bur).filter(isForeign).length;
+const parkShare = () => { const L = race(), t = L.reduce((a, p) => a + p.c, 0); return t ? allCirc() / t : 0; };
+const bigness = () => holdCount() + nBought() * 1.5 + nForeign() * .5 + parkShare() * 10;
+const adMul = () => { const L = S.lg; if (!L) return 1; let m = 1; if (L.adPen && L.adPen.until > S.d) m *= 1 - L.adPen.pct; if (L.abc === 1) m *= 1.04; if (L.abc === -1 && S.d >= D(1915,1,1)) m *= .97; return m; };
+/* readers who drift to tabloids, newsmagazines and radio news */
+const UPSTARTS = ["Daily News", "Daily Mirror", "Evening Graphic"];
+function upstartChurn(g) {
+  const L = S.lg || {}, y = YR(S.d), me = Math.max(1, allCirc()); let c = 0;
+  if (y >= 1919.5) { const sv = sens(); for (const p of PAPERS) if (UPSTARTS.includes(p.n) && !(S.bought || {})[p.n] && y >= p.c[0][0]) { const h = lerpT(p.c, y); if (h < 1000) continue; const eff = Math.max(h, me * .5), share = eff / (eff + me);
+      c += .008 * ({ workers:1.3, immigrants:1.2, reformers:.2, business:.2 })[g] * share * (SENSY[g] ? 1 - sv / 150 : 1) * (lgOwn("tabloid") ? .5 : 1) * (L.tabFight > S.d ? .5 : 1); } }
+  if (y >= 1923.2 && (g === "business" || g === "reformers")) c += lerpT([[1923.2, 0], [1929, .004], [1941, .006]], y) * (lgOwn("newsmag") ? .3 : 1) * (L.review ? .6 : 1);
+  if (y >= 1922) c += lerpT([[1922, 0], [1930, .003], [1936, .005], [1941, .006]], y) * (S.radio ? .6 : 1) * (lgOwn("network") ? .6 : 1) * (L.prw === 1 && S.d < D(1935,6,1) ? .6 : 1);
+  return c;
+}
+/* the wartime excess-profits tax (1917-1921) and union contracts, as monthly costs */
+const WARTAX = [D(1917,10,3), D(1922,1,1)];
+function lgBooks(rev, pre) {
+  const L = S.lg || {}, empire = empireIncome(rev), fsvc = fsvcIncome(rev);
+  let union = 0; if (L.itu === 1) union += rev * .004; if (L.press === 1) union += rev * .005; if (L.guild === 1) union += rev * .006; if (L.nra === 1 && S.d < D(1935,5,27)) union += rev * .01;
+  let tax = 0; const p = pre + empire + fsvc - union; if (S.d >= WARTAX[0] && S.d < WARTAX[1] && p > 0) tax = .3 * Math.max(0, p - Math.max(0, L.prewar || 0));
+  return { empire, fsvc, union, tax };
+}
+/* ---------- monthly checks ---------- */
+function lgMonth(b) {
+  const L = LG(), y = YR(S.d), rev = revBase(), n = unitReaders(), ce = era(COST_ERA);
+  // remember the prewar profit, for the excess-profits tax
+  if (y >= 1911 && y < 1914) { L.pw = L.pw || [0, 0]; L.pw[0] += b.net; L.pw[1]++; L.prewar = L.pw[0] / L.pw[1]; }
+  if (L.prewar == null && S.d >= WARTAX[0]) L.prewar = Math.max(0, b.net) * .6;
+  // foreign bureaus win readers who want world news, most of all during a crisis
+  let fk = 0, hot = null;
+  for (const k in S.bur) if (isForeign(k)) { const cr = crisisOf(k); fk++; if (cr) hot = cr; const m = cr ? 1.1 : .3; S.P.business += Math.round(n * m * .5 * appeal("business").all); S.P.reformers += Math.round(n * m * .5 * appeal("reformers").all); if (cr) { S.P.workers += Math.round(n * .4 * appeal("workers").all); } }
+  if (fk) addCred(.12 * Math.min(fk, 6), 2, 0);
+  if (hot && L.hotSeen !== hot) { L.hotSeen = hot; S.notices.push(`Readers want news of ${hot}. Your foreign bureaus in that part of the world now earn three times as much from the papers that buy your cables, and win many more readers.`); }
+  // media holdings
+  if (lgOwn("tabloid")) { S.P.workers += Math.round(n * .8 * appeal("workers").all); S.P.immigrants += Math.round(n * .6 * appeal("immigrants").all); addSens(.6, 2, 0); }
+  if (lgOwn("newsmag")) { S.P.business += Math.round(n * .4 * appeal("business").all); S.P.reformers += Math.round(n * .3 * appeal("reformers").all); }
+  if (lgOwn("mag")) S.O.reformers = clamp(S.O.reformers + .3, -50, 50);
+  // regulators: a dominant paper draws the government's eye
+  const bg = bigness(), need = 5 + 4 * (L.inq || 0);
+  if (S.d >= D(1902,3,10) && bg >= need && S.d - (L.inqAt || -1e9) >= 1100 && !S.events.some(e => String(e.id).startsWith("lg_inq"))) inquiry(bg);
+  // newsroom unions
+  if (L.guild === -1 && S.d - (L.strikeAt || 0) > 300 && rnd() < .05) guildStrike();
+  if (L.itu === -1 && S.d - (L.ituAt || 0) > 200 && S.d - (L.ituAt || 0) < 1200 && rnd() < .06) { L.ituAt = S.d - 1300; printersStrike(); }
+  if (S.lg.adPen && S.lg.adPen.until <= S.d) delete S.lg.adPen;
+}
+function inquiry(bg) {
+  const L = LG(), ftc = S.d >= D(1915,3,16), c = nice(unitCash() * (8 + 3 * (L.inq || 0))), who = ftc ? "The Federal Trade Commission" : "The Justice Department";
+  L.inqAt = S.d; L.inq = (L.inq || 0) + 1;
+  const what = [nBought() ? `bought and closed ${nBought()} rival paper${nBought() > 1 ? "s" : ""}` : "", holdCount() ? `owns ${holdCount()} other media propert${holdCount() > 1 ? "ies" : "y"}` : "", `sells ${Math.round(parkShare() * 100)}% of the papers on Park Row`].filter(Boolean).join(", ");
+  queueEvent({ id:"lg_inq" + S.d, title:`${who} looks at your empire`, text:`${who} ${ftc ? "has opened an inquiry into" : "is asking, under the Sherman Antitrust Act, whether there is a monopoly in"} your business. Your paper ${what}. Investigators say your long contracts with department stores keep advertisers from using smaller papers. (In our timeline, no New York paper faced this before 1941. The government's big newspaper case, against the Associated Press, came in 1945. But no real paper grew the way yours has.)`, opts:[
+    {l:`Sign a consent decree (${money(c)})`, cost:c, fx:{cred:[2,8], lg:{adPen:[.05, 12]}}, msg:"You pay, give up the exclusive contracts, and advertising dips for a year."},
+    {l:"Sell off a property to show good faith", fx:{lg:{divest:1}}, msg:"Reformers applaud the sale, and the investigators go home."},
+    {l:`Fight it in court (${S.legal ? "your lawyers give you 6 in 10 odds" : "without lawyers, 3 in 10 odds"})`, fx:{lg:{fight:c}}, msg:"The case drags on through the courts."}] });
+}
+function divest() {
+  const L = LG(), o = L.own; let k = L.last && (L.last === "chain" ? o.chain > 0 : o[L.last]) ? L.last : Object.keys(MEDIA).reverse().find(x => x === "chain" ? o.chain > 0 : o[x]);
+  if (k) { const back = Math.round((L.paid[k] || 0) / (k === "chain" ? Math.max(1, o.chain) : 1) * .4); if (k === "chain") { L.paid.chain = Math.max(0, (L.paid.chain || 0) * (o.chain - 1) / o.chain); o.chain--; if (!o.chain) delete o.chain; } else { delete o[k]; delete L.paid[k]; } L.last = null; S.cash += back; addCred(3, 12); S.O.reformers = clamp(S.O.reformers + 4, -50, 50); toast(`You sold your ${MEDIA[k].short.toLowerCase()} for ${money(back)}, well below what you paid.`); return; }
+  const fb = Object.keys(S.bur).filter(isForeign).pop();
+  if (nBought()) { loseReaders(6); addCred(3, 12); S.O.reformers = clamp(S.O.reformers + 4, -50, 50); toast("With no other property to sell, you spin off part of your circulation to a new owner. Some readers go with it."); return; }
+  if (fb) { delete S.bur[fb]; toast(`You closed your ${burName(fb)} bureau.`); return; }
+  loseReaders(4); toast("You sell part of your delivery routes to a smaller paper.");
+}
+function guildStrike() {
+  const L = LG(), c = nice(Math.max(unitCash() * 8, 2000 * era(COST_ERA))); L.strikeAt = S.d;
+  queueEvent({ id:"lg_strike" + S.d, title:"The Guild strikes", text:`Your reporters have walked out and are picketing the building, as Newspaper Guild members did at the Newark Ledger in 1934 and at Hearst's Seattle Post-Intelligencer in 1936. Some readers refuse to cross the picket line, and advertisers wait to see who wins.${S.d >= D(1935,7,5) ? " Under the Wagner Act (1935), the National Labor Relations Board can order you to bargain." : ""}`, opts:[
+    {l:`Settle and recognize the Guild (${money(c)})`, cost:c, fx:{lg:{guild:1}}, msg:"The strikers come back, and the newsroom is calm again."},
+    {l:"Hold out", fx:{lose:6, adcut:3, cred:[-3,8], op:{workers:-6}}, msg:"You get the paper out with editors and strikebreakers, but it is thin and readers notice."}] });
+}
+function printersStrike() {
+  queueEvent({ id:"lg_itustrike" + S.d, title:"The printers walk out", text:"The Typographical Union has struck your composing room. Its members say non-union operators on your Linotypes are taking union jobs. Other union men in the city are refusing to buy your paper.", opts:[
+    {l:"Let union printers run the machines", fx:{lg:{itu:1}}, msg:"The printers come back. You pay union scale from now on."},
+    {l:"Keep the non-union operators", fx:{lose:4, op:{workers:-8}}, msg:"The boycott costs you readers among working people."}] });
+}
+/* fx handler for late-game options */
+function lgFx(f) {
+  const L = LG();
+  if (f.adPen) L.adPen = { pct:f.adPen[0], until:S.d + f.adPen[1] * 30 };
+  if (f.divest) divest();
+  if (f.fight) { if (rnd() < (S.legal ? .6 : .3)) { toast("The court rules for your paper."); addCred(2, 6); } else { S.cash -= f.fight * 2; toast(`You lost the case: ${money(f.fight * 2)} in costs, and the court orders a sale.`); divest(); } }
+  if (f.guild != null) { L.guild = f.guild; if (f.guild === 1) { S.staff.forEach(r => { r.salary = Math.round(r.salary * 1.1); r.loyalty = clamp(r.loyalty + 25, 0, 100); }); S.O.workers = clamp(S.O.workers + 4, -50, 50); S.O.reformers = clamp(S.O.reformers + 3, -50, 50); } }
+  if (f.guildFire) { const r = S.staff.slice().sort((a, b) => b.loyalty - a.loyalty).pop(); if (r && S.staff.length > 1) { S.staff = S.staff.filter(x => x !== r); toast(`${r.name} is fired.`); L.fired = S.d; } S.staff.forEach(x => { x.loyalty = clamp(x.loyalty - 15, 0, 100); }); L.guild = -1; }
+  if (f.guildNo) { L.guild = -1; S.staff.forEach(x => { x.loyalty = clamp(x.loyalty - 12, 0, 100); }); }
+  if (f.itu != null) { L.itu = f.itu; if (f.itu === -1) L.ituAt = S.d; }
+  if (f.press != null) L.press = f.press;
+  if (f.nra != null) L.nra = f.nra;
+  if (f.abc != null) L.abc = f.abc;
+  if (f.publicity) { L.publicity = f.publicity; if (f.publicity === 2) L.pubSuit = 1; }
+  if (f.tabFight) L.tabFight = S.d + 365 * 2;
+  if (f.review) L.review = 1;
+  if (f.prw != null) { L.prw = f.prw; if (f.prw === 2 && S.radio) S.radio.aud = Math.round(S.radio.aud * 1.2); }
+  if (f.buy) { if (!buyMedia(f.buy)) toast("You don't have enough cash for that yet. You can buy it later under Upgrades."); }
+  if (f.mailban) S.mailban = Math.max(S.mailban || 0, f.mailban);
+  if (f.grosjean) L.grosjean = f.grosjean;
+}
+/* dated late-game events: each fires once, on its real date */
+const LGEV = [
+ { d:D(1887,4,4), span:365 * 5, if:() => S.linotype || S.d >= D(1891,1,1), id:"lg_itu", title:"The printers' union and the machines", text:() => `The International Typographical Union says its members, not cheaper new hands, must run the Linotype machines${S.linotype ? " in your composing room" : " now spreading through the business"}. Union printers set type fast and rarely make mistakes, but they cost more.`, opts:() => [
+   {l:"Agree: union printers run the machines", fx:{lg:{itu:1}, op:{workers:3}}, msg:"You pay union scale. Working-class readers notice."},
+   {l:"Hire non-union operators", fx:{lg:{itu:-1}, op:{workers:-3}}, msg:"You save money for now. The union is not finished with you."}] },
+ { d:D(1912,10,1), id:"lg_publicity", title:"The Newspaper Publicity Act", text:() => "A new federal law says any paper mailed at the cheap second-class rate must print, twice a year, the names of its owners and lenders and its average paid circulation. Paid articles must be labeled \"ADVERTISEMENT.\" Many publishers are going to court, saying the law violates freedom of the press.", opts:() => [
+   {l:"Comply: print the statement", fx:{cred:[3,12], lg:{publicity:1, adPen:[.03, 12]}}, msg:"Readers see who owns you. A few advertisers who liked disguised ads go elsewhere."},
+   {l:`Join the publishers' lawsuit (${money(nice(unitCash() * 2))})`, cost:nice(unitCash() * 2), fx:{lg:{publicity:2}}, msg:"Your lawyers join the case against the Postmaster General."}] },
+ { d:D(1913,6,12), if:() => S.lg && S.lg.publicity === 2, id:"lg_lewis", title:"The Supreme Court upholds the Publicity Act", text:() => "In Lewis Publishing Co. v. Morgan, the Supreme Court has ruled that Congress can attach conditions to the second-class mail privilege. You lost: you must print the statement after all, and readers wonder what you were hiding.", opts:() => [{l:"Print the statement", fx:{cred:[-3,10], lg:{publicity:1}}, msg:"The statement runs on page 2."}] },
+ { d:D(1914,6,1), id:"lg_abc", title:"Audit your circulation?", text:() => "Advertisers have formed the Audit Bureau of Circulations to check publishers' claims, because too many papers lied about how many copies they sold. Members open their books to auditors every year.", opts:() => [
+   {l:`Join and open your books (${money(nice(unitCash()))})`, cost:nice(unitCash()), fx:{lg:{abc:1}}, msg:"Advertisers trust your numbers: ad income rises 4% for good."},
+   {l:"Keep your figures private", fx:{lg:{abc:-1}}, msg:"From 1915, advertisers pay less for figures nobody has checked."}] },
+ { d:D(1917,10,3), id:"lg_wartax", title:"A tax on war profits", text:() => `The War Revenue Act taxes "excess profits," what a business earns above its prewar profits, at rates from 20% to 60%. Until the tax ends in 1921, it takes about 30% of any profit above your 1911–1913 average${S.lg && S.lg.prewar != null ? ` (your prewar average was ${money(Math.max(0, S.lg.prewar))} a month)` : ""}. It shows in your books as "War profits tax."`, opts:() => [{l:"Pay your taxes", msg:"Your share helps pay for the war."}] },
+ { d:D(1919,7,1), id:"lg_tabloid", title:"The tabloids are coming", text:() => `The Illustrated Daily News, a half-size paper full of photographs, crime and scandal, is selling on every subway platform. Factory hands and immigrants who could never get through a big paper love it. It will take readers from you every month${allCirc() > 300000 ? ", and the bigger you are, the more it has to take" : ""}.`, opts:() => [
+   {l:`Launch your own tabloid (${money(mediaCost("tabloid"))})`, fx:{lg:{buy:"tabloid"}}, msg:"Your own picture paper hits the streets."},
+   {l:`Fight back with photos and contests (${money(nice(unitCash() * 4))})`, cost:nice(unitCash() * 4), fx:{lg:{tabFight:1}, sens:[5,6], gain:{workers:unitReaders() * 2, immigrants:unitReaders() * 1.5}}, msg:"For two years, you lose half as many readers to the tabloids."},
+   {l:"Stay a serious paper", fx:{cred:[2,10], op:{business:3, reformers:2}}, msg:"Respectable readers approve. The subway crowd keeps buying tabloids."}] },
+ { d:D(1923,4,2), id:"lg_time", title:"A newsmagazine called Time", text:() => "Two young Yale men, Henry Luce and Briton Hadden, have started Time, a weekly that boils the whole week's news down to a short magazine. Busy businessmen and reformers who used to read your long columns are trying it.", opts:() => [
+   {l:`Launch your own newsmagazine (${money(mediaCost("newsmag"))})`, fx:{lg:{buy:"newsmag"}}, msg:"Your weekly hits the newsstands."},
+   {l:`Add a weekly news review section (${money(nice(unitCash() * 3))})`, cost:nice(unitCash() * 3), fx:{lg:{review:1}}, msg:"A Sunday summary of the week keeps some readers loyal."},
+   {l:"Ignore it", msg:"Time keeps growing."}] },
+ { d:D(1923,9,18), id:"lg_pressmen", title:"The pressmen walk out", text:() => "The web pressmen's union has struck every big paper in New York. The publishers are talking about printing one combined paper until it is over.", opts:() => [
+   {l:`Settle with your pressmen (${money(nice(unitCash() * 3))})`, cost:nice(unitCash() * 3), fx:{lg:{press:1}}, msg:"Your presses roll again. Higher wages show in your books."},
+   {l:"Print a combined paper with the other publishers", fx:{lose:2}, msg:"For a week New York reads one paper, and some readers don't come back."},
+   {l:"Hire strikebreakers", fx:{lose:3, cred:[-3,8], sens:[4,4], op:{workers:-8}}, msg:"The paper comes out, but working people remember."}] },
+ { d:D(1924,9,16), id:"lg_tabwar", title:"The tabloid war", text:() => `The picture-filled Daily News is now the biggest paper in the country. Hearst has launched the tabloid Daily Mirror, and yesterday Bernarr Macfadden's Evening Graphic appeared. It will soon be famous for faked photographs it calls "composographs." Three tabloids now fight for the subway crowd${lgOwn("tabloid") ? ", and so does yours" : ", and your circulation men want one of your own"}.`, opts:() => lgOwn("tabloid") ? [{l:"Let them fight each other", msg:"Your own tabloid holds its ground."}] : [
+   {l:`Launch your own tabloid (${money(mediaCost("tabloid"))})`, fx:{lg:{buy:"tabloid"}}, msg:"You join the fight."},
+   {l:`Fight back with photos and contests (${money(nice(unitCash() * 4))})`, cost:nice(unitCash() * 4), fx:{lg:{tabFight:1}, sens:[5,6]}, msg:"For two years, you lose half as many readers to the tabloids."},
+   {l:"Stay a serious paper", fx:{lose:2, op:{business:2, reformers:2}}, msg:"Business and reform readers approve. Some street readers drift to the tabloids."}] },
+ { d:D(1933,8,15), id:"lg_nra", title:"The Blue Eagle", text:() => "Under the National Recovery Act, every industry is writing a code with shorter hours and higher pay. Businesses that sign display a Blue Eagle, and shoppers are told to avoid those that don't. Publishers want the newspaper code to say it can never limit freedom of the press.", opts:() => [
+   {l:"Sign the newspaper code", fx:{lg:{nra:1}, op:{workers:5}, cred:[2,8]}, msg:"The Blue Eagle goes on your masthead. Wages and hours cost more."},
+   {l:"Refuse to sign", fx:{lg:{adPen:[.06, 12]}, op:{workers:-5}}, msg:"Some stores pull their ads from a paper without the Blue Eagle."}] },
+ { d:D(1933,12,20), id:"lg_prw", title:"The press-radio war", text:() => `Radio stations read the news on the air before your paper reaches the street. At a meeting at New York's Biltmore Hotel, publishers and the networks have agreed that radio may broadcast only two short newscasts a day, supplied by a press bureau, and never sooner than the papers.${S.radio ? " You own a station yourself, so you are on both sides." : ""}`, opts:() => [
+   {l:"Back the deal and keep news off the air", fx:{lg:{prw:1}}, msg:"For a while, you lose fewer readers to radio news. The deal falls apart by 1935."},
+   {l:S.radio ? "Put your own station's news on the air" : "Stay out of it", fx:{lg:{prw:2}}, msg:S.radio ? "Your station's audience grows." : "Radio keeps growing."}] },
+ { d:D(1933,12,18), id:"lg_guild", title:"Your reporters want a union", text:() => `Last summer the columnist Heywood Broun called on reporters to form a union, and this week they founded the American Newspaper Guild. Most of your reporters have signed Guild cards. They want a contract with a minimum wage and a 40-hour week. They are underpaid, often fired without warning, and work long nights.`, opts:() => [
+   {l:"Recognize the Guild and sign a contract", fx:{lg:{guild:1}}, msg:"Pay rises 10%. Your reporters are loyal, and rivals can't hire them away."},
+   {l:"Fire the organizers", fx:{lg:{guildFire:1}}, msg:"The rest of the newsroom goes quiet and resentful."},
+   {l:"Refuse to bargain", fx:{lg:{guildNo:1}}, msg:"The Guild keeps organizing. A strike is possible."}] },
+ { d:D(1934,8,1), if:() => S.bur.neworleans, id:"lg_grosjean", title:"Huey Long's tax on big papers", text:() => "Senator Huey Long's machine in Louisiana has passed a 2% tax on the advertising income of papers selling more than 20,000 copies a week. Almost every paper that pays it opposes Long. Your New Orleans edition must pay or go to court.", opts:() => [
+   {l:`Pay the tax (${money(nice(unitCash() * .5))})`, cost:nice(unitCash() * .5), msg:"You pay and say nothing."},
+   {l:`Join the papers' lawsuit (${money(nice(unitCash()))})`, cost:nice(unitCash()), fx:{lg:{grosjean:1}}, msg:"The case heads toward the Supreme Court."}] },
+ { d:D(1936,2,12), if:() => S.lg && S.lg.grosjean === 1, id:"lg_grosjean2", title:"Grosjean v. American Press Co.", text:() => "The Supreme Court has struck down Louisiana's tax on big newspapers, 9 to 0. A tax aimed at the press, the Court said, limits the information the people receive. You get your money back.", opts:() => [{l:"Print the ruling", fx:{cash:nice(unitCash() * 1.5), cred:[3,10]}, msg:"A victory for the free press."}] },
+ { d:D(1935,8,1), if:() => S.lg && S.lg.guild === -1 && S.lg.fired, id:"lg_nlrb", title:"The labor board wants answers", text:() => "Congress has passed the Wagner Act, which protects workers who join unions. The National Labor Relations Board says the reporters you fired for Guild work must be offered their jobs back, with back pay. The publishers are betting the Supreme Court will throw the law out.", opts:() => [
+   {l:`Pay back wages and recognize the Guild (${money(nice(unitCash() * 2))})`, cost:nice(unitCash() * 2), fx:{lg:{guild:1}}, msg:"The newsroom gets its union."},
+   {l:"Wait for the Supreme Court", fx:{lg:{wait:1}}, msg:"Your lawyers expect to win."}] },
+ { d:D(1937,4,13), if:() => S.lg && S.lg.guild === -1, id:"lg_apnlrb", title:"Associated Press v. NLRB", text:() => "The Supreme Court has upheld the Wagner Act. The AP had fired Morris Watson for Guild organizing, and the Court said freedom of the press does not let a publisher fire workers for joining a union. You must bargain with the Guild.", opts:() => [{l:`Recognize the Guild (${money(nice(unitCash() * 3))} in back pay)`, cost:nice(unitCash() * 3), fx:{lg:{guild:1}}, msg:"Your reporters have their contract at last."}] },
+ { d:D(1940,6,18), id:"lg_pm", title:"A paper with no ads", text:() => "Marshall Field III has launched PM, an afternoon tabloid that carries no advertising at all, so that no advertiser can lean on its reporters. It wants your reform readers.", opts:() => [{l:"Watch it closely", fx:{lose:1}, msg:"Some reformers try it. PM will struggle to pay its way without ads, and it closes in 1948."}] }
+];
+function lgEvents() {
+  const L = LG(); L.ev = L.ev || {};
+  for (const e of LGEV) { const sp = e.span || 60; if (L.ev[e.id] || S.d < e.d || S.d > e.d + sp) continue; if (e.if && !e.if()) { if (S.d >= e.d + sp - 1) L.ev[e.id] = -1; continue; } L.ev[e.id] = 1; queueEvent({ id:e.id, title:e.title, text:e.text(), opts:e.opts() }); }
+}
+
 const projCost = k => nice(Math.max(PROJ[k].base * era(COST_ERA), unitCash() * PROJ[k].mult));
 const upNew = () => upList().filter(u => u.avail && !u.hide && u.side !== false && !(S.upSeen || {})[u.key]).length;
 const burNew = () => Object.keys(BUR).filter(k => !S.bur[k] && S.d >= BUR[k].from && !(S.upSeen || {})["bur_" + k]).length;
@@ -4894,9 +5095,10 @@ function buy(u) {
       if (k === "charity") { addCred(6, 12); S.O.reformers = clamp(S.O.reformers + 4, -50, 50); S.O.immigrants = clamp(S.O.immigrants + 3, -50, 50); S.P.immigrants += Math.round(n); S.P.reformers += Math.round(n * .6); toast("The charity wagons roll, with your paper's name on every one."); }
       if (k === "stunt") { addSens(8, 6); S.P.workers += Math.round(n * 3); S.P.immigrants += Math.round(n * 2); toast("The whole city is following your reporter's race."); }
       if (k === "prize") { addCred(10, 18); S.P.reformers += Math.round(n * 2); S.P.business += Math.round(n); toast("Your investigation is the talk of the profession."); } sfx("register"); } }
+  if (u.startsWith("media_")) buyMedia(u.slice(6));
   if (u.startsWith("proj_")) { const k = u.slice(5), c = PROJ[k] ? projCost(k) : Infinity; S.proj = S.proj || {}; if (PROJ[k] && !S.proj[k] && S.d >= PROJ[k].from && S.cash >= c) { S.cash -= c; S.proj[k] = S.d; sfx("register"); toast(`${PROJ[k].short}: done. ${PROJ[k].on()}.`); } }
   if (u.startsWith("buyout:")) { const nm = u.slice(7), pp = race().find(p => p.n === nm), c = pp ? nice(pp.c * revPer() * 18) : Infinity; if (pp && S.cash >= c) { S.cash -= c; S.bought[nm] = S.d; const gain = pp.c * .4, tot = Math.max(1, circ()); for (const g of G) S.P[g] += Math.round(gain * S.R[g] / tot);
-      const fate = { "The Sun":"The Sun lasted until 1950.", "The Herald":"The Herald merged with the Tribune in 1924.", "The Tribune":"The Tribune merged with the Herald in 1924.", "The Times":"The New York Times is still published today.", "Herald Tribune":"The Herald Tribune lasted until 1966.", "Daily News":"The Daily News is still published today." };
+      const fate = { "The Sun":"The Sun lasted until 1950.", "The Herald":"The Herald merged with the Tribune in 1924.", "The Tribune":"The Tribune merged with the Herald in 1924.", "The Times":"The New York Times is still published today.", "Herald Tribune":"The Herald Tribune lasted until 1966.", "Daily News":"The Daily News is still published today.", "Daily Mirror":"The Daily Mirror lasted until 1963.", "Evening Graphic":"The Evening Graphic folded in 1932.", "PM":"PM closed in 1948." };
       addDivergence({ id:"bought_" + nm, city:"nyc", ours:fate[nm] || `${nm} kept publishing.`, yours:`${S.paper} bought ${nm} in ${dt(S.d).getUTCFullYear()} and closed it.` }); sfx("register"); toast(`You bought ${nm}. Its readers start arriving with next month's books.`); } }
   if (u === "sunday") { S.sunday = S.sunday ? 0 : 1; if (S.sunday) { S.sunFeat = S.sunFeat || "serials"; announce("sunday"); } }
 }
@@ -4948,7 +5150,7 @@ document.addEventListener("click", ev => {
   if (d.price) { S.price = +d.price; drawSheet(); render(); return; }
   if (d.adtier) { S.adtier = d.adtier; drawSheet(); render(); return; }
   if (d.up) { if (S[d.up] && ["legal","newsboys","wirephoto","sunday"].includes(d.up) && sheet && sheet.upConfirm !== d.up) { sheet.upConfirm = d.up; drawSheet(); return; } if (sheet) sheet.upConfirm = null; buy(d.up); drawSheet(); render(); return; }
-  if (d.bur) { const k = d.bur; if (S.bur[k] && sheet && sheet.burConfirm !== k) { sheet.burConfirm = k; drawSheet(); return; } if (S.bur[k]) { delete S.bur[k]; if (k === "dc") S.staff.forEach(r => { if (r.beat === "capitol") r.beat = "cityhall"; }); } else { const c = Math.round(BUR[k].open * era(COST_ERA)); if (S.cash >= c && S.d >= BUR[k].from) { S.cash -= c; S.bur[k] = { d:S.d }; toast(`Your ${burName(k)} bureau is open.`); announce(k === "dc" ? "bureau_dc" : "bureau"); } } netKey = ""; drawSheet(); render(); return; }
+  if (d.bur) { const k = d.bur; if (S.bur[k] && sheet && sheet.burConfirm !== k) { sheet.burConfirm = k; drawSheet(); return; } if (S.bur[k]) { delete S.bur[k]; if (k === "dc") S.staff.forEach(r => { if (r.beat === "capitol") r.beat = "cityhall"; }); } else { const c = burOpenCost(k); if (S.cash >= c && S.d >= BUR[k].from) { S.cash -= c; S.bur[k] = { d:S.d }; toast(`Your ${burName(k)} bureau is open.`); announce(k === "dc" ? "bureau_dc" : "bureau"); } } netKey = ""; drawSheet(); render(); return; }
   if (d.crusade) { S.crusade = d.crusade === "none" ? null : d.crusade; drawSheet(); render(); return; }
   if (d.stock) { const [a, amt, lev] = d.stock.split(":"); if (a === "buy") { const n = +amt, l = +lev; if (S.cash >= n && n > 0 && (l === 1 || n <= marginMax() + 1)) { S.cash -= n; S.stock.units += n * l / dow(); S.stock.loan += n * (l - 1); S.stock.paid += n; } } else { const v = S.stock.units * dow(); S.cash += v - S.stock.loan; toast(`Sold for ${money(v)}${S.stock.loan ? `, repaid ${money(S.stock.loan)} to the broker` : ""}.`); S.stock = { units:0, loan:0, paid:0 }; } drawSheet(); render(); return; }
   if (d.bank) { const [to, amt] = d.bank.split(":"); if (to === "safe") { const lim = wdLeft(); let n = amt === "all" ? Math.max(0, S.cash) : Math.min(+amt, S.cash); if (n > lim) { n = lim; toast(lim > 0 ? `The bank will only let you take out ${money(lim)} this month.` : "The bank won't release any more money this month."); } S.wdUsed = (S.wdUsed || 0) + n; S.cash -= n; S.safe += n; } else { S.cash += S.safe; S.safe = 0; } drawSheet(); render(); return; }
@@ -4998,7 +5200,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 /* test hook for automated play-throughs (harmless to players) */
-window.__dl = { get S() { return S; }, set S(v) { S = v; }, advanceDay, dispatch, printMajor, answerQuick, applyOpt, buy, ALL, MAJORS, QUICKS, EVENTS, SOFT, BAD, CHAPTERS, BUR, RIVALS, monthBooks, cred, sens, allCirc, circ, dow, wireCost, trip, burFor, nextChapter, readyLead, endChapter, render, closeSheet, get sheet() { return sheet; }, set sheet(v) { sheet = v; }, chStats, exportCode, importCode, upList, newGame, D, openSheet, drawSheet, wage, era, WAGE_ERA, COST_ERA, PRESSES, pressCap, unitCost, marginMax };
+window.__dl = { get S() { return S; }, set S(v) { S = v; }, advanceDay, dispatch, printMajor, answerQuick, applyOpt, buy, ALL, MAJORS, QUICKS, EVENTS, SOFT, BAD, CHAPTERS, BUR, RIVALS, monthBooks, cred, sens, allCirc, circ, dow, wireCost, trip, burFor, nextChapter, readyLead, endChapter, render, closeSheet, get sheet() { return sheet; }, set sheet(v) { sheet = v; }, chStats, exportCode, importCode, upList, newGame, D, openSheet, drawSheet, wage, era, WAGE_ERA, COST_ERA, PRESSES, pressCap, unitCost, marginMax, burOpenCost, bigness, holdCount, LGEV };
 window.claude?.hot?.snapshot?.(() => S ? { ...S, seed } : {});
 const boot = data => { if (data && data.v >= 3 && typeof data.d === "number") { S = migrate(data); seed = S.seed || seed; S.speed = 0; render(); } else startScreen(); requestAnimationFrame(frame); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
