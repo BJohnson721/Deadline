@@ -404,7 +404,7 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 .foot{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}.foot .pairp{margin:0}
 @media(max-width:899px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.bio2,.bio .trts,.tline{grid-template-columns:minmax(0,1fr)}}
 /* the Business office: one sentence, then lines or cards */
-.pv{font:700 26px/1.2 var(--read);margin:4px 0 2px}.pv+p{margin:0 0 12px;color:var(--mute)}.neg{color:var(--stamp)}.offn{margin:12px 4px 0;font-size:15px}
+.pv{font:700 26px/1.2 var(--read);margin:4px 0 2px}.pv+p{margin:0 0 12px;color:var(--mute)}.neg{color:var(--stamp)}@media(min-width:900px){.bill.books>div{grid-template-columns:215px minmax(0,1fr) 150px 140px}}.bill.books .m{font-size:22px;font-variant-numeric:tabular-nums}.bill.books .tot{border-top:3px double var(--ink);border-bottom:0}.bill.books .tot .k,.bill.books .tot .m{font-size:26px}.pcbar{display:flex;gap:16px;align-items:center;margin-bottom:8px}.pcbar .hh{margin:0}.pcbar button{min-width:64px;font-size:18px}.ptab .n{font-size:16px}.offn{margin:12px 4px 0;font-size:15px}
 .bill{border-top:3px double var(--ink)}.bill>div{display:grid;grid-template-columns:150px minmax(0,1fr) 170px 170px;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding:11px 4px}.bill.wide>div{grid-template-columns:130px minmax(0,1fr) 150px 290px}.bill.tight>div{padding:3px 4px}
 .bill .k{font:700 18px/1.2 var(--read)}.bill .w{font:15px/1.35 var(--read)}.bill .w b{display:block;font:700 16px/1.3 var(--read)}.bill .m{text-align:right;font:700 25px/1.1 var(--read)}.bill .m small{display:block;font:400 14px/1.3 var(--read);color:var(--mute)}.bill.tight .m{font-size:20px}.bill .row{gap:6px}
 .ofneed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:26px;margin-top:14px}.ofneed h3{font:700 18px/1.2 var(--read);margin:0 0 3px}.ofneed p{margin:0 0 6px;font-size:15px;color:var(--mute)}.ofneed .ofcr{margin-top:10px;color:var(--ink)}
@@ -3723,10 +3723,12 @@ const SOFT_DEFAULT = [
 for (const s of SOFT_DEFAULT) if (!SOFT.some(x => x.track === s.track)) { if (!CITY[s.city]) s.city = "nyc"; if (!s.from) s.from = s.by - 3650; SOFT.push(s); }
 
 /* ---------- static rules ---------- */
+/* r: what they pay for a reader in each group. op: the group's opinion each month. cr: credibility each month, and life: how many months each month's change lasts.
+   leave: extra share of the group lost each month. join: how readily stories win the group. rate: how this kind of advertising paid over the years, on top of the ordinary curve. slump: how hard a slump hits it, ordinary ads = 1 */
 const ADTIERS = {
- cheap:{ n:"Cheap ads", d:"Hair restorers, nerve tonics, want ads, anything that pays in advance. They are aimed at working readers. Business and reform readers think the page looks cheap, and your credibility sinks a little every month you run them.", r:{workers:30, immigrants:22, business:30, reformers:15}, sens:8, op:{business:-1.5, reformers:-1.5}, cr:-1.5 },
- standard:{ n:"Ordinary ads", d:"Stores, theaters, shipping lines, and only the more modest patent medicines.", r:{workers:15, immigrants:10, business:70, reformers:40}, sens:0, op:{}, cr:0 },
- premium:{ n:"Exclusive ads", d:"High rates, and no miracle cures. Banks, brokers and fine stores pay well to be seen by respectable readers, and very little for the rest. Credibility and business opinion rise every month, but these advertisers leave quietly if your paper turns sensational.", r:{workers:5, immigrants:3, business:95, reformers:55}, sens:0, op:{business:2, reformers:1.5}, cr:.8 }
+ cheap:{ n:"Cheap ads", d:"Hair restorers, nerve tonics, want ads, anything that pays in advance. They are aimed at working readers. Business and reform readers think the page looks cheap, and your credibility sinks a little every month you run them.", r:{workers:30, immigrants:22, business:30, reformers:15}, sens:8, op:{business:-1.5, reformers:-1.5}, cr:-.7, life:36, leave:{business:.02, reformers:.015}, join:.7, rate:[[1877,1.15],[1890,1.1],[1900,.9],[1907,.72],[1915,.6],[1941,.65]], slump:1.3 },
+ standard:{ n:"Ordinary ads", d:"Stores, theaters, shipping lines, and only the more modest patent medicines.", r:{workers:15, immigrants:10, business:70, reformers:40}, sens:0, op:{}, cr:0, leave:{}, join:1, slump:1 },
+ premium:{ n:"Exclusive ads", d:"High rates, and no miracle cures. Banks, brokers and fine stores pay well to be seen by respectable readers, and very little for the rest. Credibility and business opinion rise every month, but these advertisers leave quietly if your paper turns sensational.", r:{workers:5, immigrants:3, business:95, reformers:55}, sens:0, op:{business:2, reformers:1.5}, cr:.7, life:36, leave:{}, join:1.1, rate:[[1877,1],[1890,1],[1905,1.25],[1920,1.35],[1932,1],[1941,.95]], slump:.9 }
 };
 /* monthly cost of a department: [base, per reader], in 1877 dollars */
 const DEPT = { ap:[60, .01], legal:[150, .005], sunday:[150, .02], newsboys:[80, .006] };
@@ -3803,17 +3805,17 @@ const PRICE_LEVEL = [[1877,100],[1885,84],[1896,78],[1907,88],[1915,95],[1918,14
 /* LIVE: newsprint, cents a pound. House select committee averages (1890-1907, Congressional Record 1909); NBER contract prices via FRED M0493B and M0493C (1914 on). 1877 and 1885 are estimates between about 9 cents in 1869 and 2.84 in 1890: always shown as "about", never on a card. See design/history-figures.md */
 const NEWSPRINT = [[1877,5.8],[1885,3.7],[1890,2.84],[1894,2.46],[1897,2.16],[1900,2.1],[1905,2.43],[1907,2.38],[1914.04,1.98],[1916.54,3],[1920.54,5.75],[1920.88,6.66],[1922.04,3.5],[1929.04,3.1],[1933.04,2.25],[1934.04,2],[1941.04,2.5]];
 /* Hard times. Dates are the NBER's: from is the peak, to is the trough. ads and spend are design settings (the worst cut), not measurements.
-   low: when advertising reaches its worst. live: cuts ad income now. inAds: AD_ERA already contains this slump, so never apply it twice. The first slump is only shown, because every game starts inside it. spend: how much less readers will pay for a paper */
+   low: when advertising reaches its worst. live: cuts ad income now. inAds: AD_ERA already contains this slump, so never apply it twice. The first slump is only shown, because every game starts inside it. spend: how much less readers will pay for a paper. jobs: how many readers lose their jobs, see econ.jobless */
 const SLUMPS = [
  { id:"long", from:D(1873,10,1), to:D(1879,3,31), ads:.12, spend:.08 },
- { id:"1884", live:1, low:D(1884,6,1), from:D(1882,3,1), to:D(1885,5,31), ads:.14, spend:.08 },
- { id:"1893", live:1, low:D(1893,10,1), from:D(1893,1,1), to:D(1894,6,30), ads:.24, spend:.18 },
- { id:"1896", live:1, low:D(1896,8,1), from:D(1895,12,1), to:D(1897,6,30), ads:.24, spend:.18 },
- { id:"1907", live:1, low:D(1907,11,15), from:D(1907,5,1), to:D(1908,6,30), ads:.20, spend:.08 },
- { id:"1913", live:1, low:D(1914,9,1), from:D(1913,1,1), to:D(1914,12,31), ads:.10, spend:.08 },
- { id:"1920", live:1, low:D(1921,3,1), from:D(1920,1,1), to:D(1921,7,31), ads:.15, spend:.08 },
- { id:"1929", from:D(1929,8,1), to:D(1933,3,31), ads:.52, spend:.24, inAds:1, deep:1 },
- { id:"1937", from:D(1937,5,1), to:D(1938,6,30), ads:.13, spend:.12, inAds:1 }
+ { id:"1884", live:1, low:D(1884,6,1), from:D(1882,3,1), to:D(1885,5,31), ads:.14, spend:.08, jobs:.5 },
+ { id:"1893", live:1, low:D(1893,10,1), from:D(1893,1,1), to:D(1894,6,30), ads:.24, spend:.18, jobs:.8 },
+ { id:"1896", live:1, low:D(1896,8,1), from:D(1895,12,1), to:D(1897,6,30), ads:.24, spend:.18, jobs:.7 },
+ { id:"1907", live:1, low:D(1907,11,15), from:D(1907,5,1), to:D(1908,6,30), ads:.20, spend:.08, jobs:.5 },
+ { id:"1913", live:1, low:D(1914,9,1), from:D(1913,1,1), to:D(1914,12,31), ads:.10, spend:.08, jobs:.35 },
+ { id:"1920", live:1, low:D(1921,3,1), from:D(1920,1,1), to:D(1921,7,31), ads:.15, spend:.08, jobs:.6 },
+ { id:"1929", from:D(1929,8,1), to:D(1933,3,31), ads:.52, spend:.24, jobs:1, inAds:1, deep:1 },
+ { id:"1937", from:D(1937,5,1), to:D(1938,6,30), ads:.13, spend:.12, jobs:.6, inAds:1 }
 ];
 /* LIVE: what a paper sold on the street is expected to cost in ordinary times, in cents. New York: the World at 2 cents (1883), the penny papers (the World and Journal in 1896, the Times in October 1898), and nearly every daily to 2 cents on January 26, 1918. The city stayed near 2 cents through the 1920s. The slow climb after 1920 and the later figures are design settings. See design/history-figures.md, section 1 */
 /* LIVE, design settings. MASSADS: department stores buy space in the papers most people read, so ads aimed at working and immigrant readers grow faster than ads aimed at the rich (CLASSADS). STANDARDS: what it takes to keep up with other big dailies: more editions, features, photographs, telephones and trucks */
@@ -3848,7 +3850,9 @@ const econ = {
   slump:(d = S.d) => SLUMPS.find(s => d >= s.from && d <= s.to) || null,
   /* how much of the usual advertising a slump has taken: falls to its worst at low, stays there until the trough, then recovers over a year */
   slumpCut:d => SLUMPS.reduce((m, s) => { if (!s.live || d < s.from || d > s.to + 365) return m; const k = d < s.low ? (d - s.from) / (s.low - s.from) : d <= s.to ? 1 : 1 - (d - s.to) / 365; return Math.max(m, s.ads * k * econ.soft()); }, 0),
-  /* the same, for showing the player: it also reads slumps that are built into the advertising curve */
+  /* how many people are out of work: 1 is the winter of 1932-33. It lags a year behind the recovery. jobs in SLUMPS is a design setting that follows the size of each slump */
+  jobless:(d = S.d) => SLUMPS.reduce((m, s) => { if (!s.jobs || d < s.from || d > s.to + 365) return m; const low = s.low || s.from + (s.to - s.from) * .7; return Math.max(m, s.jobs * econ.soft() * (d < low ? (d - s.from) / (low - s.from) : d <= s.to ? 1 : 1 - (d - s.to) / 365)); }, 0),
+  /* slumpCut, for showing the player: it also reads slumps that are built into the advertising curve */
   adsDown:() => { const s = econ.slump(); return s && s.inAds ? Math.max(0, 1 - econ.ads() / econ.adCurve(YR(s.from))) : econ.slumpCut(S.d); },
   /* small, short changes that a card can set off: { k:"ads", pct:.08, until:day } */
   shocks:k => (S.shocks || []).reduce((m, x) => x.k === k && x.until > S.d ? m * (1 + x.pct) : m, 1),
@@ -4896,13 +4900,15 @@ const readerCost = () => { const n = Math.max(1, allCirc()); return cpc() * 26 +
 function perReader(g, pr = S.price, sun = S.sunday, tier = S.adtier, thick = pagesNow().ads) {
   const cr = cred(), days = 26;
   const sale = luck("sales") * pr / 100 * .7 * days + (sun ? (pr + 1) / 100 * .7 * 4.3 : 0);
-  let ad = ADTIERS[tier].r[g] * era(SENSY[g] ? MASSADS : CLASSADS) * (tier === "premium" && sens() > 30 ? .7 : 1) * (1 + (sun ? SUNADS : 0)) * 4.33 / 1000 * (SENSY[g] ? .8 + cr / 250 : .4 + cr / 80) * econ.ads() * econ.pages() * thick;
+  let ad = ADTIERS[tier].r[g] * era(SENSY[g] ? MASSADS : CLASSADS) * (tier === "premium" && sens() > 30 ? .7 : 1) * (1 + (sun ? SUNADS : 0)) * 4.33 / 1000 * (SENSY[g] ? .8 + cr / 250 : .4 + cr / 80) * econ.ads() * econ.pages() * thick * tierRate(tier);
   if (S.adcut > 0) ad *= ADCUT;
   ad *= adMul() * newsroomAds() * luck("ads") * (rule("adv") ? .95 : 1);
   if (S.press >= 2) ad *= 1.2;
   if (S.linotype) ad *= 1.1;
   return [sale, ad];
 }
+/* cheap and exclusive ads against ordinary ones: the times they paid best, and how a slump hits them */
+const tierRate = k => { const t = ADTIERS[k], cut = econ.adsDown(); return (t.rate ? era(t.rate) : 1) * (1 - Math.min(.9, cut * t.slump)) / (1 - cut); };
 const ADCUT = .7; /* what is left of the ads while advertisers stay away */
 const SUNADS = .1; /* Sunday papers carried the week's biggest store ads */
 const outPer = (pr, sun, thick) => { const [s, a] = perReader("workers", pr, sun, undefined, thick), [s2, a2] = perReader("business", pr, sun, undefined, thick); return (s * .75 + a * .5 + a2 * .15) * mailed(); };
@@ -4944,7 +4950,7 @@ function appeal(g) {
   price *= pagesFelt("draw");
   const ident = SENSY[g] ? 1 + (ms - .5) : 1 + (.5 - ms);
   const room = Math.pow(Math.max(0, 1 - S.R[g] / market(g)), 2);
-  const bld = (S.building && !SENSY[g] ? 1.15 : 1) * (SENSY[g] ? 1 : S.adtier === "premium" ? 1.1 : S.adtier === "cheap" ? .9 : 1);
+  const bld = (S.building && !SENSY[g] ? 1.15 : 1) * (SENSY[g] ? 1 : ADTIERS[S.adtier].join);
   return { price, ident, room, all:price * ident * room * bld };
 }
 /* from 1880 the AP papers get the news first: non-members lose part of every story */
@@ -5024,7 +5030,7 @@ function closeBooks() {
     S.O[g] = clamp(S.O[g] * .92 + Object.keys(ADTIERS).reduce((t, k) => t + tf(k) * (ADTIERS[k].op[g] || 0), 0), -50, 50);
   }
   // advertising policy: quack-cure ads wear credibility down (faster once the Pure Food and Drug Act passes); exclusive ads build it up
-  { const crm = tf("cheap") * ADTIERS.cheap.cr * (S.d >= D(1906,7,1) ? 2 : 1) + tf("premium") * ADTIERS.premium.cr; if (crm) addCred(crm, 10, 0); }
+  { const crm = tf("cheap") * ADTIERS.cheap.cr * (S.d >= D(1906,7,1) ? 1.4 : 1) + tf("premium") * ADTIERS.premium.cr; if (crm) addCred(crm, 36, 0); }
   // syndicate, newsreel, journalism school
   { const pj = S.proj || {}; if (pj.synd && S.d >= D(1898,1,1)) { const t = S.crusade || Object.entries(S.inf).sort((a, b2) => b2[1] - a[1])[0][0]; S.inf[t] += .3; }
     if (pj.reel) { const n = unitReaders() * .5; S.P.workers += Math.round(n * .6 * appeal("workers").all); S.P.immigrants += Math.round(n * .4 * appeal("immigrants").all); }
@@ -5107,12 +5113,18 @@ function readerLines(g) {
   out.push(["price", econ.priceGap() * .03 * PRICEY[g]]);
   if (pagesFelt("keep")) out.push([pagesFelt("keep") > 0 ? "thin papers" : "thick papers", pagesFelt("keep")]);
   { const s = newsroom().strength; if (S.d > 365) out.push([s < NR.par ? "a thin newsroom" : "a strong newsroom", NRG[g] * (s < NR.par ? courtGrace() : 1) * (NR.stay * (NR.par - s) + NR.bare * Math.max(0, .5 - s))]); }
+  if (ADTIERS[S.adtier].leave[g]) out.push(["cheap ads", ADTIERS[S.adtier].leave[g]]);
+  { const j = econ.jobless(); if (j) out.push(["hard times", j * (SENSY[g] ? JOBHIT[g] * clamp(1.5 - cr / 60, .4, 1.5) : JOBHIT[g] - TRUSTED * clamp(cr / 50, 0, 1.4))]); } /* people out of work give up the paper they trust least, and people with money hold on to one they trust */
   out.push(["tone", SENSY[g] ? .03 * (.5 - ms) : .03 * (ms - .5)]);
   out.push(...rivalLines(g));
   out.push(["new media", sumLines(newMediaLines(g))]);
   out.push(["big stories", -Math.min(.012, .003 * (S.mPrinted || 0))]);
   return out;
 }
+/* the share of each group that gives up the paper each month at the very bottom of the Great Depression. Business readers and reformers don't count pennies */
+const JOBHIT = { workers:.026, immigrants:.03, reformers:.006, business:.002 };
+/* how much better business readers and reformers keep to a paper with a credibility of 50 in the worst of times, when they need to know what is going on */
+const TRUSTED = .012;
 const churnOf = g => clamp(sumLines(readerLines(g)), .01, .4);
 /* what each reason cost last month, in readers, across all four groups. Kept so the player can be shown it */
 function ledgerClose() {
@@ -5153,6 +5165,7 @@ const HEARD = [
 /* each day: dated news, and the turns of the economy */
 function heard() {
   for (const h of HEARD) if (h.d === S.d && !(h.skip && h.skip())) feed(h.t);
+  for (const s of SLUMPS) if (s.jobs && S.d === (s.low || Math.round(s.from + (s.to - s.from) * .7)) + 20) feed("People who lose their jobs give up the newspaper. Workers and immigrants are dropping us first. The business readers haven't missed a morning.", "book");
   for (const s of SLUMPS) if (s.live || s.id === "1937") {
     if (S.d === s.from + 30) feed("The stores are buying smaller ads, and taking longer to pay for them. Business is slowing down. I would put some money aside while we can.", "book");
     if (S.d === s.to + 45) feed("Orders are picking up again. Our advertisers should drift back over the next year, and say they never left.", "book");
@@ -5177,7 +5190,7 @@ function bookkeeper(b) {
   const tp = econ.trend("price"), tn = econ.trend("newsprint");
   if (tn > .12) say("news", 330, `A letter has come from the paper mill, and it is never good news. Newsprint is ${money(econ.newsprint())} a ton, up ${pct(tn)} in a year.`);
   if (tp > .08) say("price", 330, `Prices are up ${pct(tp)} in a year. The money in our safe is just as heavy as before, and buys less every month.`);
-  { const f = econ.fairPrice(), tf = econ.trend("fair"); if (tf > .1 && f - S.price > .25) say("fairup", 700, `The other papers are charging more, and nobody has stopped reading. Readers now expect to pay about ${cents(f)}. We could raise our price and lose few of them.`); if (tf < -.06 && S.price - f > .6) say("fairdn", 700, `Readers now expect to pay only about ${cents(f)}. Our ${S.price}¢ price is costing us readers.`); }
+  { const f = econ.fairPrice(), tf = econ.trend("fair"); if (tf > .1 && f - S.price > .25) say("fairup", 700, `The other papers are charging more, and nobody has stopped reading. We might think about our own price.`); if (tf < -.06 && S.price - f > .6) say("fairdn", 700, `Readers are counting their pennies, and I have heard complaints about what we charge.`); }
   if (S.contract && !S.contract.said && S.contract.until < S.d + 90 && S.contract.until > S.d) { S.contract.said = 1; feed(`Our newsprint contract runs out in ${fmtM(S.contract.until)}. After that we pay the market price, now ${money(econ.newsprint())} a ton.`, "book"); }
   if (tp < -.08) say("fall", 330, `Prices are down ${pct(tp)} in a year. Our savings buy more. Our old debts, I am sorry to say, are also worth more.`);
   const N = [...S.hist.slice(-11).map(h => h.net), b.net]; if (S.d < 540 || N.length < 12) return;
@@ -5204,7 +5217,7 @@ const yearAgo = f => { const d = S.d; S.d = Math.max(0, d - 365); try { return f
 /* the share of today's figure that a year of change has added */
 const grew = f => 1 - yearAgo(f) / f(), upBy = f => f() / yearAgo(f) - 1;
 function econBill() {
-  const B = S.books || monthBooks(), n = Math.max(1, allCirc()), rate = () => econ.adCurve(YR(S.d)) * (1 - econ.slumpCut(S.d)), gr = g => grew(() => rate() * econ.pages() * era(SENSY[g] ? MASSADS : CLASSADS)), ad = g => perReader(g)[1], out = outTot() * mailed();
+  const B = S.books || monthBooks(), n = Math.max(1, allCirc()), rate = () => econ.adCurve(YR(S.d)) * (1 - econ.slumpCut(S.d)), gr = g => grew(() => rate() * econ.pages() * era(SENSY[g] ? MASSADS : CLASSADS) * tierRate(S.adtier)), ad = g => perReader(g)[1], out = outTot() * mailed();
   const ads = G.reduce((t, g) => t + S.R[g] * ad(g) * gr(g), 0) + out * (ad("workers") * .5 * gr("workers") + ad("business") * .15 * gr("business")) + (B.radio || 0) * grew(rate);
   const copy = () => econ.ink() * econ.pages(), plant = () => plantCost(n), tw = upBy(econ.wage);
   /* wages fall only as far as the pay policy lets them: see payTarget */
@@ -5213,21 +5226,28 @@ function econBill() {
 }
 /* a change in money: "+$1,200", "−$90". Rounded, because it is an estimate */
 const signed = v => { const r = nice(Math.abs(v)); return r < 1 ? "$0" : (v < 0 ? "−" : "+") + mny(r); };
-const than = () => S.d < 365 ? "in January 1877" : "a year ago";
-const moved = (x, what, verb = "costs") => Math.abs(x) < .005 ? `${what} ${verb} the same as ${than()}` : `${what} ${verb} ${pct(x)} ${x > 0 ? "more" : "less"} than ${than()}`;
+const andList = a => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`;
 /* a line on a Business office page: name, what it is, the figure, the buttons */
 const offRow = (k, b, w, fig, unit, btn, red) => `<div><span class="k">${k}</span><span class="w">${b ? `<b>${b}</b>` : ""}${w}</span><span class="m ${red ? "neg" : ""}">${fig}${unit ? `<small>${unit}</small>` : ""}</span><span class="row">${btn}</span></div>`;
 const offTop = (h, sub) => `<p class="pv">${h}</p><p>${sub}</p>`;
+/* last month's books, one line each, adding up to the profit at the bottom. What the economy did to them comes after, in one sentence */
 function economyPage() {
-  const f = econBill(), n = nice(Math.abs(f.sum)), all = S.cash + S.safe, tp = econ.trend("price"), down = econ.adsDown(), t = timesNow()[0], mo = (k, b, w, v, btn) => offRow(k, b, w, signed(v), "a month", btn, v < 0 && nice(Math.abs(v)) >= 1);
-  const adsay = down >= .02 ? `${t}: stores are advertising ${pct(down)} less than in good times.` : t === "Recovering" ? "Business is recovering, and stores are advertising again." : ["Slowing", "Hard times", "Slump"].includes(t) ? "Times are hard, but stores haven't cut back." : "Stores are buying plenty of space.";
-  const thin = S.books && S.pages !== "thin" ? pagesGain("thin") : 0, con = S.contract && S.contract.until > S.d;
-  return [false, "Prices and profit", `${offTop(n < 1 ? "The economy has hardly changed your profit." : f.sum < 0 ? `The economy is costing you ${mny(n)} a month.` : `The economy is bringing you ${mny(n)} more a month.`, `Your paper as it is today, at this year's prices instead of ${S.d < 365 ? "those of January 1877" : "last year's"}.`)}
-  <div class="bill">${mo("Advertising", moved(f.adsUp, "Ads", "bring in"), adsay, f.ads, `<button data-open="ads">Advertising</button>`)}
-  ${mo("Paper and ink", moved(f.copyUp, "Each copy"), `Newsprint is ${con ? `${money(S.contract.ton)} a ton under your contract` : `${S.d < D(1890,1,1) ? "about " : ""}${money(econ.newsprint())} a ton`}.${econ.pages() / yearAgo(econ.pages) > 1.01 ? " City papers keep adding pages." : ""}${thin > (S.books ? (S.books.sales + S.books.ads) * .01 : 0) ? ` Thin papers would save about ${mny(nice(thin))} a month.` : ""}`, f.print, `<button data-open="pricing">Change pages</button>`)}
-  ${mo("Payroll", moved(f.payUp, "The same staff"), `The going rate is ${money(wage())} a week.${upBy(econ.wage) < -.02 && S.pay === "generous" ? " Your generous policy keeps pay up." : ""}`, f.pay, S.unl.staff ? `<button data-open="paypol">Pay policy</button>` : "")}
-  ${mo("Running costs", moved(f.runUp, "The rest"), `The building, machines${Object.keys(S.bur).length ? ", departments and bureaus" : " and departments"}.`, f.run, Object.keys(S.bur).length ? `<button data-open="bureaus">Your bureaus</button>` : "")}</div>
-  <p class="offn">${all > 0 ? `<b>Your cash.</b> ${Math.abs(tp) < .005 ? `Prices in the stores have hardly moved since last year.` : `Prices in the stores ${tp > 0 ? "rose" : "fell"} ${pct(tp)} in a year, so your ${mny(all)} buys ${tp > 0 ? "less" : "more"} than it did.`} It would have bought ${mny(real1877(all))} worth of goods in 1877.` : ""}${luckSay() ? ` <b>Local news.</b> ${esc(luckSay())}` : ""}</p>`];
+  const B = S.books, f = econBill(), n = nice(Math.abs(f.sum)), all = S.cash + S.safe, tp = econ.trend("price"), con = S.contract && S.contract.until > S.d, burs = burOpen().length, H = S.hist, ago = H.length > 12 ? H[H.length - 13].net : null;
+  if (!B) return [false, "Prices and profit", offTop("Your books are still open.", "They close on the first of each month. Then every dollar you made and spent is listed here.")];
+  const line = (k, w, v, btn = "") => Math.abs(v) < .5 ? "" : offRow(k, "", w, `${v < 0 ? "−" : ""}${money(Math.abs(v))}`, "", btn), made = v => `${v < 0 ? "lost" : "made"} ${money(Math.abs(v))}`;
+  const other = [["the syndicate and newsreel", B.synd], ["media holdings", B.empire], ["foreign cables", B.fsvc], ["shares in rivals", B.stakes], ["bank interest", B.bankint]].filter(x => x[1]), parts = [["ads", f.ads], ["paper and ink", f.print], ["pay", f.pay], ["running costs", f.run]].filter(x => nice(Math.abs(x[1])) >= 1);
+  return [false, "Prices and profit", `${offTop(`You ${made(B.net)} in ${MONTHS[dt(B.d - 1).getUTCMonth()]} ${dt(B.d - 1).getUTCFullYear()}.`, ago == null ? "Everything that came in, and everything that went out." : `In the same month a year ago you ${made(ago)}.`)}
+  <div class="bill tight books">${line("Sales", `${num(circ())} copies a day in the city${outTot() ? ` and ${num(outTot())} out of town` : ""}, at ${S.price}¢. Newsdealers keep part of it.`, B.sales, `<button data-open="pricing">Price</button>`)}
+  ${line(B.radio ? "Advertising and radio" : "Advertising", `${ADTIERS[S.adtier].n}. ${econ.adsDown() >= .02 ? `Stores are advertising ${pct(econ.adsDown())} less than in good times.` : S.adcut > 0 ? "Some advertisers are staying away from you." : "Stores are buying plenty of space."}`, B.ads, `<button data-open="ads">Advertising</button>`)}
+  ${line("Other income", cap1(andList(other.map(x => x[0]))) + ".", other.reduce((t, x) => t + x[1], 0))}
+  ${line("Paper and ink", `Newsprint is ${con ? `${money(S.contract.ton)} a ton under your contract` : `${S.d < D(1890,1,1) ? "about " : ""}${money(econ.newsprint())} a ton`}.`, -B.print, `<button data-open="pricing">Pages</button>`)}
+  ${line("Plant and departments", "The building, the machines and the people who run them.", -(B.plant + B.depts))}
+  ${line("Bureaus", `${many(burs, "bureau")} open.`, -B.bureaus, `<button data-open="bureaus">Your bureaus</button>`)}
+  ${line("Reporters' pay", `${many(S.staff.length, "reporter")} and their desks. The going rate is ${money(wage())} a week.`, -B.pay, S.unl.staff ? `<button data-open="paypol">Pay policy</button>` : "")}
+  ${line("Loans and interest", "What you paid the people you owe.", -(B.loan + B.interest), S.ch > 1 ? `<button data-open="money">Loans</button>` : "")}
+  ${line("Union and taxes", S.d < D(1922,1,1) && B.tax ? "Union contracts and the war profits tax." : "What you owe under your union contracts.", -((B.union || 0) + (B.tax || 0)))}
+  <div class="tot"><span class="k">${B.net < 0 ? "Loss" : "Profit"}</span><span class="w"></span><span class="m ${B.net < 0 ? "neg" : ""}">${B.net < 0 ? "−" : ""}${money(Math.abs(B.net))}</span><span class="row"></span></div></div>
+  <p class="offn"><b>The economy.</b> ${n < 1 || !parts.length ? `Prices have hardly changed your profit since ${S.d < 365 ? "January 1877" : "last year"}.` : `Next to ${S.d < 365 ? "January 1877" : "a year ago"}, it ${f.sum < 0 ? "costs you" : "brings you"} about ${mny(n)} ${f.sum < 0 ? "" : "more "}a month: ${andList(parts.map(([k, v]) => `${k} ${signed(v)}`))}.`}${all > 0 ? ` <b>Your cash.</b> ${Math.abs(tp) < .005 ? "Prices in the stores have hardly moved since last year." : `Prices in the stores ${tp > 0 ? "rose" : "fell"} ${pct(tp)} in a year, so your ${mny(all)} buys ${tp > 0 ? "less" : "more"} than it did.`} It would have bought ${mny(real1877(all))} worth of goods in 1877.` : ""}${luckSay() ? ` <b>Local news.</b> ${esc(luckSay())}` : ""}</p>`];
 }
 
 /* ---- Booms and busts: the paper's profit over the country's slumps ---- */
@@ -9974,13 +9994,12 @@ document.addEventListener("click", ev => { const b = ev.target.closest("[data-ne
 document.addEventListener("change", ev => { if (ev.target.id !== "infile" || !ev.target.files[0]) return; ev.target.files[0].text().then(openSave).catch(e => say(e.message === OLDGAME ? OLDGAME : "That file is not a Deadline save.")); });
 /* ---------- the Readers window: who buys the paper, what they think of it, its price and pages, its advertising, and its crusades ---------- */
 const OUTC = "#7a6a55";
-const feelWord = p => { const g = p - econ.fairPrice(); return g > 1.2 ? "Very expensive" : g > .6 ? "Expensive" : g > .25 ? "A little expensive" : g > -.35 ? "About right" : g > -.9 ? "Cheap" : "A bargain"; };
 /* what each fight would win, in words a reader of that year could have used. It never says how it came out in our timeline. A new SOFT entry from 1898 on needs a line here */
 const GOAL = { sd_tenement:"Light, air and toilets in every new tenement", c3_soft_philippines:"A promise of independence for the Philippines", c3_soft_standard:"Break up Standard Oil", c4_soft_senate:"Get the suffrage amendment through the Senate", c4_soft_dyer:"A federal law against lynching", c5_soft_klan:"Ban Klan masks in Texas", c5_soft_fall:"Put Albert Fall on trial for Teapot Dome", c6_soft_repat:"Stop the trains taking Mexican families to Mexico", c6_soft_socsec:"Social Security for farm and household workers" };
 /* why some readers left last month, and what kept others */
 function whyMoved() {
   const L = S.ledger; if (!L) return ""; const all = Object.entries(L.why), loss = all.filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]), kept = all.filter(x => x[1] < 0).sort((a, b) => a[1] - b[1]); if (!loss.length) return "";
-  const A = { trust:"The usual drift", price:"Your price", tone:"Your tone doesn't suit them", "no newsboys":"Rival newsboys own the corners" }, B = { price:"A low price", tone:"A tone that suits them" }, mx = Math.max(1, ...all.map(x => Math.abs(x[1])));
+  const A = { trust:"The usual drift", price:"Your price", tone:"Your tone doesn't suit them", "hard times":"Hard times, and readers out of work", "no newsboys":"Rival newsboys own the corners" }, B = { price:"A low price", "hard times":"Hard times, and a paper they trust", tone:"A tone that suits them" }, mx = Math.max(1, ...all.map(x => Math.abs(x[1])));
   const bar = (n, v) => `<div class="rrow whyr"><span>${esc(n)}</span><div class="meter"><i style="left:0;width:${v / mx * 100}%"></i></div><span class="n">${num(v)}</span></div>`;
   return `<div class="ofneed half"><div><h3>Why some left in ${MONTHS[dt(L.d - 1).getUTCMonth()]}</h3>${loss.slice(0, 4).map(([k, v]) => bar(A[k] || cap1(k), v)).join("")}</div><div><h3>Why others stayed</h3>${kept.slice(0, 4).map(([k, v]) => bar(B[k] || cap1(k), -v)).join("") || `<p class="small">Nothing special is holding them.</p>`}</div></div>`;
 }
@@ -10006,14 +10025,17 @@ function reputePage() {
 var READER_SHEETS = {
  who: () => whoPage(),
  repute: () => reputePage(),
- pricing: () => { const per = p => (perReader("workers", p, 0)[0] / 26 - readerCost() / 26) * 100, cur = S.pages || "standard", say = { thin:["Saves newsprint", "Fewer ads fit, and readers drift to fatter papers"], standard:["Like most city papers", "Nothing gained, nothing lost"], thick:["More ads and features", "Readers like it, and the paper bill grows"] }, c = per(S.price);
-  return [false, "Readers", `${offTop(`At ${S.price}¢ a copy, your price is ${feelWord(S.price).toLowerCase()}.`, `Readers expect to pay about ${cents(econ.fairPrice())}. Before ads, you ${c < 0 ? "lose" : "make"} ${Math.abs(c).toFixed(1)}¢ on every copy.`)}
-  <h3 class="hh">Cover price</h3><div class="tiles" style="--n:5">${PRICES.map(p => `<div class="${p === S.price ? "on" : ""}"><b class="tbig">${p}¢</b><b>${feelWord(p)}</b><span>${per(p) < 0 ? "Loses" : "Makes"} ${Math.abs(per(p)).toFixed(1)}¢ a copy</span><button data-price="${p}" class="${p === S.price ? "primary" : ""}">${p === S.price ? "Your price" : `Charge ${p}¢`}</button></div>`).join("")}</div>
-  <p class="offn" style="margin-left:0">Workers and immigrants count every penny. Business readers hardly notice, but many won't be seen with a penny paper.</p>
+/* the table shows each group at today's price, as if readers had already got used to it. It never says which price is right: a student changes the price and reads the table again */
+ pricing: () => { const cur = S.pages || "standard", say = { thin:["Saves newsprint", "Fewer ads fit, and readers drift to fatter papers"], standard:["Like most city papers", "Nothing gained, nothing lost"], thick:["More ads and features", "Readers like it, and the paper bill grows"] }, pc = readerCost(), c0 = v => `${v < -.005 ? "−" : ""}${Math.abs(v * 100).toFixed(0)}¢`, was = S.pRoll, ot = outTot(), oc = outPer() - pc * 1.25;
+  S.pRoll = S.price; let rows; try { rows = G.map(g => { const [sa, ad] = perReader(g), net = sa + ad - pc, room = appeal(g).all, sh = S.R[g] / market(g); return `<tr><td><i class="sw" style="background:${GHEX[g]}"></i>${GN[g]}</td><td class="n">${num(S.R[g])}</td><td class="n">${sh < .01 ? "Under 1%" : pc0(sh)}</td><td class="n">${c0(sa)}</td><td class="n">${c0(ad)}</td><td class="n${net < -.005 ? " red" : ""}">${c0(net)}</td><td class="n${net < -.005 ? " red" : ""}">${signed(S.R[g] * net)}</td><td class="n">${(churnOf(g) * 100).toFixed(1)}%</td><td class="n">${room >= .9 ? "Easy" : room >= .6 ? "Fair" : room >= .3 ? "Hard" : "Very hard"}</td></tr>`; }).join(""); } finally { S.pRoll = was; }
+  return [false, "Readers", `${offTop(`You charge ${S.price}¢ a copy and print ${cur === "standard" ? "a standard paper" : `a ${cur} paper`}.`, "Each group feels a price differently. Try one, and see what the table does.")}
+  <div class="pcbar"><h3 class="hh">Cover price</h3><div class="row">${PRICES.map(p => `<button data-price="${p}" class="${p === S.price ? "primary" : ""}">${p}¢</button>`).join("")}</div></div>
+  <table class="t ptab"><tr><th>Group</th><th class="n">Readers</th><th class="n">Share of the city's</th><th class="n">Each one pays</th><th class="n">Ads for each</th><th class="n">Profit on each</th><th class="n">Profit a month</th><th class="n">Leave each month</th><th class="n">Winning more</th></tr>${rows}${ot ? `<tr><td><i class="sw" style="background:${OUTC}"></i>Out of town</td><td class="n">${num(ot)}</td><td></td><td colspan="2" class="n">${c0(outPer())} together</td><td class="n${oc < 0 ? " red" : ""}">${c0(oc)}</td><td class="n${oc < 0 ? " red" : ""}">${signed(ot * oc)}</td><td></td><td></td></tr>` : ""}</table>
+  <p class="offn flush">For one reader, for one month. Newsdealers keep 30% of every copy. Paper, ink, pay and a share of the plant cost you ${c0(pc)} a reader. Workers and immigrants count every penny. Business readers hardly notice, but many won't be seen with a penny paper.</p>
   <h3 class="hh">Pages</h3><div class="tiles" style="--n:3">${Object.entries(PAGES).map(([k, p]) => { const g = k === cur || !S.books ? 0 : nice(pagesGain(k)); return `<div class="${k === cur ? "on" : ""}"><b class="tmid">${p.n}${k !== cur && S.books ? `<em class="${g < 0 ? "neg" : ""}">${signed(g)} a month</em>` : ""}</b><span>${say[k][0]}. ${say[k][1]}.</span><button data-pages="${k}" class="${k === cur ? "primary" : ""}">${k === cur ? "Your paper" : `Print ${p.n.toLowerCase()} papers`}</button></div>`; }).join("")}</div>`]; },
- ads: () => { const est = k => G.reduce((t, g) => t + S.R[g] * perReader(g, S.price, S.sunday, k)[1], 0), now = est(S.adtier), B = S.books, mx = 95, D3 = { cheap:["Hair restorers, nerve tonics and want ads", ["Credibility sinks every month", "Business readers and reformers like you less", "Adds sensation"]], standard:["Stores, theaters and shipping lines", ["No effect on what readers think"]], premium:["Banks, brokers and fine stores", ["Credibility rises every month", "Business readers and reformers like you more", "They leave if you turn sensational"]] };
+ ads: () => { const est = k => G.reduce((t, g) => t + S.R[g] * perReader(g, S.price, S.sunday, k)[1], 0), now = est(S.adtier), B = S.books, rt = (k, g) => ADTIERS[k].r[g] * tierRate(k), mx = Math.max(...Object.keys(ADTIERS).flatMap(k => G.map(g => rt(k, g)))), D3 = { cheap:["Hair restorers, nerve tonics and want ads", ["Credibility sinks slowly, and comes back slowly", "Business readers and reformers leave you", "Adds sensation"]], standard:["Stores, theaters and shipping lines", ["No effect on what readers think"]], premium:["Banks, brokers and fine stores", ["Credibility rises slowly, and lasts", "Business readers and reformers like you more", "These advertisers leave if you turn sensational"]] };
   return [false, "Readers", `${offTop(B ? `Ads bring in ${mny(B.ads)} a month, ${pc0(B.ads / Math.max(1, B.ads + B.sales))} of what readers and advertisers pay you.` : "Advertisers pay to reach your readers.", "Each kind of advertiser wants a different kind of reader.")}
-  <div class="tiles" style="--n:3">${Object.entries(ADTIERS).map(([k, t]) => { const d = nice(est(k) - now), on = k === S.adtier; return `<div class="${on ? "on" : ""}"><b class="tmid">${t.n}</b><span>${D3[k][0]}.</span><b class="tbig ${d < 0 ? "neg" : ""}">${on ? mny(nice(now)) : signed(d)}</b><span>${on ? "a month from city readers" : "a month, with today's readers"}</span><div class="adb">${G.map(g => `<div class="rrow" style="grid-template-columns:86px minmax(0,1fr)"><span>${GN[g]}</span><div class="meter"><i style="left:0;width:${t.r[g] / mx * 100}%;background:${GHEX[g]}"></i></div></div>`).join("")}<small>What they pay for each reader</small></div><ul>${D3[k][1].map(x => `<li>${x}</li>`).join("")}</ul><button data-adtier="${k}" class="${on ? "primary" : ""}">${on ? "Your ads" : `Sell ${t.n.toLowerCase()}`}</button></div>`; }).join("")}</div>`]; },
+  <div class="tiles" style="--n:3">${Object.entries(ADTIERS).map(([k, t]) => { const d = nice(est(k) - now), on = k === S.adtier; return `<div class="${on ? "on" : ""}"><b class="tmid">${t.n}</b><span>${D3[k][0]}.</span><b class="tbig ${d < 0 ? "neg" : ""}">${on ? mny(nice(now)) : signed(d)}</b><span>${on ? "a month from city readers" : "a month, with today's readers"}</span><div class="adb">${G.map(g => `<div class="rrow" style="grid-template-columns:86px minmax(0,1fr)"><span>${GN[g]}</span><div class="meter"><i style="left:0;width:${rt(k, g) / mx * 100}%;background:${GHEX[g]}"></i></div></div>`).join("")}<small>What they pay for each reader</small></div><ul>${D3[k][1].map(x => `<li>${x}</li>`).join("")}</ul><button data-adtier="${k}" class="${on ? "primary" : ""}">${on ? "Your ads" : `Sell ${t.n.toLowerCase()}`}</button></div>`; }).join("")}</div>`]; },
  crusades: () => { const cost = (120 + allCirc() * .002) * econ.cost(), who = t => { const u = Object.entries(TRACKSHIFT[t]).filter(x => x[1] > 0).map(x => GN[x[0]].toLowerCase()), d = Object.entries(TRACKSHIFT[t]).filter(x => x[1] < 0).map(x => GN[x[0]].toLowerCase()); return `${cap1(u.join(" and "))} like it. ${cap1(d.join(" and "))}${d[0] === "business" ? " readers" : ""} don't.`; };
   const row = ([t, n]) => { const L = SOFT.filter(s => s.track === t), now = L.filter(s => !S.soft[s.id] && S.d >= s.from && S.d <= s.by).sort((a, b) => a.by - b.by)[0], won = L.filter(s => S.soft[s.id] && S.d >= s.from).length, bar = crusadeBar(t), on = S.crusade === t, need = now ? now.need || 14 : 0, v = S.inf[t];
     return offRow(n, now ? GOAL[now.id] || "A change in the law" : won ? "You changed history here" : "Nothing to win right now", `${now ? `Before ${fmtM(now.by)}. ` : ""}${bar ? `<b class="red" style="display:inline">${esc(bar)}.</b>` : who(t)}`, now ? `${Math.floor(v)}<span class="of"> of ${need}</span>` : Math.floor(v), now ? `<span class="meter" style="display:block;margin-top:4px"><i style="left:0;width:${clamp(v / need, 0, 1) * 100}%"></i></span>` : "influence", `<button data-crusade="${on ? "none" : t}" class="${on ? "primary" : ""}" ${bar ? "disabled" : ""}>${on ? "Running. Stop" : "Crusade"}</button>`); };
@@ -11602,7 +11624,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 /* test hook for automated play-throughs (harmless to players) */
-window.__dl = { econBill, yearAgo, slumpName, SLUMPSAY, SLUMPS, BADGE, TYPES, CAREER, TRAITS, EARNED, LEARNED, forNet, PAST, ASK, RULES, RETURNS, KINDS, foundPaper, foundBooks, KINDBEAT, foundDay, kindOf, rule, breakRule, stood, foundFx, upFacts, UPPIC, UPIMG, upPicKey, wireItems, wireAlerts, LESSON, coach, NR, newsroomAds, closed, RIVALS, step, DEAL, LUCK, LUCKS, RBUR, RACES, UPS, truceWith, truceOdds, makeTruce, breakTruce, stakeIn, stakeVal, stakeCost, stakeBack, stakeBar, stakePays, buyStake, sellStake, takeOver, takePrice, mergeBar, mergedLine, leaveGap, rivBlock, blockMonth, blockCard, blockCost, clearBlock, rvIn, rvThere, rvCities, shareBar, shareBureau, unshare, sharer, raceFor, raceOdds, raceEnds, raceCard, offerCard, offerKinds, dealMonth, luck, luckMonth, luckSay, rvPast, seedNow:() => seed, NUMPAGE, GOAL, PSORT, FAMILY, rvRoom, BU, AP, EYE, SHUT, STRICT, CABLES, WARCARDS, access, chiefOf, chiefIn, bureauOf, burShut, strict, censored, postChief, postBar, burFree, bringHome, openBureau, closeBureau, burWeights, burEarns, burMo, fsvcIncome, bureauMonth, bureauDay, settleRisk, cableOf, isForeign, crisisOf, isPosted, coverer, statusOf, RIVALS, OWNERS, RV, YOU, owner, rivalMonth, rivalSync, rivalMove, rivalDay, suggestMove, rivalAct, courtStar, starOdds, starBar, moveScores, mains, relate, rvCred, rvPrice, rivalGain, signCon, conBar, findings, wontSell, DEBT, BACKERS, CREDITWHY, BOARDASK, DB, SH, credit, owedAll, owedFeels, bondRoom, bankLine, bondPay, sellBonds, canPay, props, sellProp, salePrice, takeBacker, crusadeBar, scandalBar, startCourt, courtCuts, inCourt, canCourt, lendersCard, debtMonth, stockMonth, ipoBar, paperValue, sellStock, buyBack, buybackCost, investorsRule, mine, moodWord, boardAsk, boardAnswer, boardNo, bureauBar, courtSays, moneyClick, buyWithBonds, trad, tradMonth, houseMonth, houseExit, pair, graduate, pairIdeas, careerDue, careerPair, setCareer, addTrait, tagsOf, perk, mark, byId, juniorsOf, canTeach, canLearn, offerCustom, keepCustom, custom, digsAll, fluDay, fluWeek, fluChoice, fluOn, fluState, FLU, FLUCARD, EARNED, LEARNED, CUSTOMS, CAREER, rollPage, openSheet, januaryDone, returned, perReader, deskSize, payMonth, readerCost, churnOf, appeal, pNow, PRICES, SLUMPS_:SLUMPS, failPaper, hireCub, nextCub, hireAsk, newsroom, quality, worth, skill, score, ageOf, makePerson, people, storyText, addStory, endanger, die, fallIll, planRetire, january, learn, teach, livesMonth, LINES, TRAITS, LIVES, PAGES, PAY, SLUMPS, HEARD, feed, bookkeeper, race, payTarget, real1877, retraction, get S() { return S; }, set S(v) { S = v; }, advanceDay, dispatch, printMajor, answerQuick, applyOpt, buy, ALL, MAJORS, QUICKS, EVENTS, SOFT, BAD, CHAPTERS, BUR, RIVALS, monthBooks, cred, sens, desk, CARDS, CONDS, LATER, hire, departRep, econ, allCirc, circ, dow, wireCost, trip, burFor, nextChapter, readyLead, endChapter, render, closeSheet, get sheet() { return sheet; }, set sheet(v) { sheet = v; }, chStats, exportCode, importCode, beginGame, cl, which, namedAfter, netTouch, netPush, save, get L() { return L; }, get netState() { return netState; }, get netAsk() { return netAsk; }, upList, newGame, D, openSheet, drawSheet, wage, era, WAGE_ERA, COST_ERA, PRESSES, pressCap, unitCost, marginMax, burOpenCost, bigness, holdCount, LGEV };
+window.__dl = { readerLines, econBill, yearAgo, slumpName, SLUMPSAY, SLUMPS, BADGE, TYPES, CAREER, TRAITS, EARNED, LEARNED, forNet, PAST, ASK, RULES, RETURNS, KINDS, foundPaper, foundBooks, KINDBEAT, foundDay, kindOf, rule, breakRule, stood, foundFx, upFacts, UPPIC, UPIMG, upPicKey, wireItems, wireAlerts, LESSON, coach, NR, newsroomAds, closed, RIVALS, step, DEAL, LUCK, LUCKS, RBUR, RACES, UPS, truceWith, truceOdds, makeTruce, breakTruce, stakeIn, stakeVal, stakeCost, stakeBack, stakeBar, stakePays, buyStake, sellStake, takeOver, takePrice, mergeBar, mergedLine, leaveGap, rivBlock, blockMonth, blockCard, blockCost, clearBlock, rvIn, rvThere, rvCities, shareBar, shareBureau, unshare, sharer, raceFor, raceOdds, raceEnds, raceCard, offerCard, offerKinds, dealMonth, luck, luckMonth, luckSay, rvPast, seedNow:() => seed, NUMPAGE, GOAL, PSORT, FAMILY, rvRoom, BU, AP, EYE, SHUT, STRICT, CABLES, WARCARDS, access, chiefOf, chiefIn, bureauOf, burShut, strict, censored, postChief, postBar, burFree, bringHome, openBureau, closeBureau, burWeights, burEarns, burMo, fsvcIncome, bureauMonth, bureauDay, settleRisk, cableOf, isForeign, crisisOf, isPosted, coverer, statusOf, RIVALS, OWNERS, RV, YOU, owner, rivalMonth, rivalSync, rivalMove, rivalDay, suggestMove, rivalAct, courtStar, starOdds, starBar, moveScores, mains, relate, rvCred, rvPrice, rivalGain, signCon, conBar, findings, wontSell, DEBT, BACKERS, CREDITWHY, BOARDASK, DB, SH, credit, owedAll, owedFeels, bondRoom, bankLine, bondPay, sellBonds, canPay, props, sellProp, salePrice, takeBacker, crusadeBar, scandalBar, startCourt, courtCuts, inCourt, canCourt, lendersCard, debtMonth, stockMonth, ipoBar, paperValue, sellStock, buyBack, buybackCost, investorsRule, mine, moodWord, boardAsk, boardAnswer, boardNo, bureauBar, courtSays, moneyClick, buyWithBonds, trad, tradMonth, houseMonth, houseExit, pair, graduate, pairIdeas, careerDue, careerPair, setCareer, addTrait, tagsOf, perk, mark, byId, juniorsOf, canTeach, canLearn, offerCustom, keepCustom, custom, digsAll, fluDay, fluWeek, fluChoice, fluOn, fluState, FLU, FLUCARD, EARNED, LEARNED, CUSTOMS, CAREER, rollPage, openSheet, januaryDone, returned, perReader, deskSize, payMonth, readerCost, churnOf, appeal, pNow, PRICES, SLUMPS_:SLUMPS, failPaper, hireCub, nextCub, hireAsk, newsroom, quality, worth, skill, score, ageOf, makePerson, people, storyText, addStory, endanger, die, fallIll, planRetire, january, learn, teach, livesMonth, LINES, TRAITS, LIVES, PAGES, PAY, SLUMPS, HEARD, feed, bookkeeper, race, payTarget, real1877, retraction, get S() { return S; }, set S(v) { S = v; }, advanceDay, dispatch, printMajor, answerQuick, applyOpt, buy, ALL, MAJORS, QUICKS, EVENTS, SOFT, BAD, CHAPTERS, BUR, RIVALS, monthBooks, cred, sens, desk, CARDS, CONDS, LATER, hire, departRep, econ, allCirc, circ, dow, wireCost, trip, burFor, nextChapter, readyLead, endChapter, render, closeSheet, get sheet() { return sheet; }, set sheet(v) { sheet = v; }, chStats, exportCode, importCode, beginGame, cl, which, namedAfter, netTouch, netPush, save, get L() { return L; }, get netState() { return netState; }, get netAsk() { return netAsk; }, upList, newGame, D, openSheet, drawSheet, wage, era, WAGE_ERA, COST_ERA, PRESSES, pressCap, unitCost, marginMax, burOpenCost, bigness, holdCount, LGEV };
 window.claude?.hot?.snapshot?.(() => S ? { ...S, seed } : {});
 const boot = data => { if (data && data.v >= 7 && typeof data.d === "number") { S = migrate(data); seed = S.seed || seed; S.speed = 0; render(); } else startScreen(); requestAnimationFrame(frame); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
