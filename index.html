@@ -268,9 +268,8 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 .log p{margin:0;padding:6px 0;border-bottom:1px solid var(--line);font:15px/1.35 var(--read)}.log p:last-child{border-bottom:0}.log .see{display:block;width:100%;text-align:left;font:400 15px/1.35 var(--read);border:0;border-left:4px solid var(--pencil);border-radius:0;background:#e9edf9;padding:6px 9px;margin:4px 0;min-height:0}.log .see b:last-child{color:var(--pencil)}
 .kind{display:inline-block;font:700 14px/1.1 var(--fig);padding:2px 5px;margin-right:3px;border:1px solid var(--bar);color:var(--ink)}.k-biz .kind{background:var(--ink);border-color:var(--ink);color:var(--paper)}.k-out .kind{background:var(--line);border-color:var(--line)}.k-staff .kind{border-style:dashed}.k-alert .kind{background:var(--stamp);border-color:var(--stamp);color:#fff}.see .kind{background:var(--pencil);border-color:var(--pencil);color:#fff}
 .log .fresh{animation:fresh 2.5s ease-out}@keyframes fresh{from{background-color:#e3dcc4}}@media(prefers-reduced-motion:reduce){.log .fresh{animation:none}}
-.trks{flex:none;display:flex;gap:8px;padding:7px 8px}.trks[hidden]{display:none}.trk{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left;min-height:46px;padding:4px 9px;background:var(--card)}.trk>span{font:400 14px/1.25 var(--read);color:var(--mute)}.trk>b{font:700 16px/1.25 var(--read)}.trk>span,.trk>b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.trk small{font:400 14px/1.2 var(--read);color:var(--mute)}.trk .meter{align-self:stretch;margin-top:2px}.trkset{flex:none}.trkset:only-child{flex:1}
 .see-all{border:0;background:none;padding:9px 0 9px 12px;margin:-11px 0 -9px;min-height:36px;font:italic 400 15px/1.2 var(--read);color:var(--mute);text-decoration:underline}
-.sbody .trkgrid+.step{margin-top:16px}.trkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px}.trkgrid button{display:flex;flex-direction:column;gap:2px;text-align:left;font:400 15px/1.3 var(--read);padding:8px 10px}.trkgrid button.on{outline:3px solid var(--pencil);outline-offset:-3px}.log.whole{overflow:visible}
+.log.whole{overflow:visible}
 /* center: the map */
 .mid{position:relative;display:flex;flex-direction:column;gap:8px;min-height:0}#coach{display:contents}
 .mapbox{flex:1 1 0;min-width:0;padding:8px;display:flex;flex-direction:column;gap:6px}
@@ -325,11 +324,8 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 .replist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
 .repopt{border:1px solid var(--line);background:var(--card);padding:9px 11px;font:15px/1.35 var(--read);display:flex;flex-direction:column;gap:3px}
 .repopt b{font-weight:700}.repopt>b:first-child{font-size:17px}
-.ups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.upc{border:1px solid var(--line);background:var(--card);padding:10px 12px;font:15px/1.35 var(--read);display:flex;flex-direction:column;gap:5px}
-.upc.lock{background:transparent;border-style:dashed}
-.upc>b{font-size:18px;line-height:1.15}.upc .st{color:var(--mute)}.upc .unl{flex:1}.upc .unl em{font-style:normal;font-weight:700}
-.ownrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:7px 0}
+.uprow{display:grid;grid-template-columns:200px minmax(0,1fr) 170px 150px;gap:2px 14px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0;min-height:46px}.uprow.on{background:var(--card)}
+.upname{border:0;background:none;padding:6px 0;text-align:left;font:700 17px/1.2 var(--read);text-decoration:underline;text-decoration-color:var(--bar);text-underline-offset:3px;text-decoration-thickness:1px}.upfx{font:15px/1.35 var(--read)}.fx{display:inline-block;margin-right:14px}.pr{font:15px/1.3 var(--read)}.pr span{color:var(--mute)}.upact{display:grid}.need{font:15px/1.3 var(--read);color:var(--mute)}.upwide{grid-column:1/-1;padding:2px 0 8px;display:grid;gap:8px;justify-items:start}.uplong p{margin:0 0 6px;max-width:760px}.uphead{margin:14px 0 0}.uplater{margin:6px 0 0}
 .staffrow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.5fr) 120px auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;font:15px/1.35 var(--read)}.staffrow b.nm{font-size:17px}
 .card[disabled]{color:var(--ink);background:var(--card);border-color:var(--line);cursor:default}
 .opt[disabled]{color:var(--ink);background:#fff}
@@ -337,7 +333,7 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 /* small screens */
 @media(max-width:1240px){.main{grid-template-columns:250px minmax(0,1fr) 316px}.bar{gap:12px}.date{font-size:16px;min-width:138px}.speeds{grid-template-columns:repeat(7,32px)}.nums b{font-size:16px}.nums button{padding:1px 5px}.tab{padding:6px 8px;font-size:16px}.tab span{font-size:14px}.tabbar{grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,.7fr) 184px;gap:6px}}
 @media(min-width:900px) and (max-height:700px){.panel{padding:8px 12px}.tab{min-height:52px;padding-top:4px;padding-bottom:4px}.desk{gap:8px}}
-@media(max-width:899px),(max-height:520px){.bar{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.speeds{grid-column:1/-1;grid-template-columns:repeat(7,minmax(0,1fr))}.nums{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}.main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;overflow:visible;border-width:6px}.pile{max-height:none}.mapbox{flex:none}.trks{flex-wrap:wrap}.trk{flex-basis:44%}.month{flex:none}.month .log{flex:none;height:260px}.mapbox svg{height:auto;aspect-ratio:975/610}.econ{flex-wrap:wrap;margin:0;gap:4px 12px}.tabbar{grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr))}#player{grid-column:1/-1}.dept{grid-row:4}.coach{position:fixed;z-index:20}.scrim{overflow:auto}.sheet{max-height:none;height:auto}.ups,.staffrow{grid-template-columns:minmax(0,1fr)}.notyet{display:none!important}}
+@media(max-width:899px),(max-height:520px){.bar{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.speeds{grid-column:1/-1;grid-template-columns:repeat(7,minmax(0,1fr))}.nums{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}.main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;overflow:visible;border-width:6px}.pile{max-height:none}.mapbox{flex:none}.month{flex:none}.month .log{flex:none;height:260px}.mapbox svg{height:auto;aspect-ratio:975/610}.econ{flex-wrap:wrap;margin:0;gap:4px 12px}.tabbar{grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr))}#player{grid-column:1/-1}.dept{grid-row:4}.coach{position:fixed;z-index:20}.scrim{overflow:auto}.sheet{max-height:none;height:auto}.uprow,.staffrow{grid-template-columns:minmax(0,1fr)}.notyet{display:none!important}}
 </style>
 
 <div id="app"></div>
@@ -8819,7 +8815,6 @@ function shell() {
     </section>
     <div class="mid">
       <section class="panel mapbox"><div class="maptop"><div class="maptools" id="maptools"></div><button class="econ mini" data-pan="econ" data-open="economy" id="econ" title="Open the economy page"></button></div><svg id="map" viewBox="0 0 975 610" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the United States with story pins and travelling reporters"></svg><div id="coach"></div></section>
-      <section class="panel trks" id="trks" aria-label="Your trackers" hidden></section>
     </div>
     ${sec("news", "Newsroom", "nrbar", `<div id="staff"></div>`, `<button data-open="staff" id="openstaff">Hire and manage</button>`)}
     ${sec("biz", "Business office", "chlabel", `<div class="books" data-pan="books"><h4 id="bookstitle">The books</h4><div id="books"></div></div><div class="facts" id="facts"></div>`, `<div id="moneybtns" style="display:contents"></div>`)}
@@ -8924,49 +8919,7 @@ function wireAlerts() {
   for (const r of S.staff) if (r.loyalty < 30) put("q:" + r.id, `${r.name} is unhappy and may quit.`);
   if (S.books && allCirc() > pressCap() * .9) put("press", "Your presses are nearly full. Soon new readers won't be able to get a copy.");
   for (const k of burNeedsChief()) put("b:" + k, `Your ${burName(k)} bureau has no chief.`);
-  for (const id of S.trk || []) if (id.startsWith("up:")) { const u = saveFor(id.slice(3)); if (u && !u.own && !u.lock && !u.need && S.cash >= upCost(u)) put(id, `You have the money for ${saveName(u)}, at ${money(upCost(u))}.`, "biz"); }
   S.al = on;
-}
-
-/* ---------- trackers: up to three things the player wants to watch, in a strip under the map ---------- */
-const TRKMAX = 3;
-const upCost = u => u.c || +(((u.cost || "").match(/^\$([\d,]+) once/) || [])[1] || "0").replace(/,/g, "");
-const saveFor = k => upList().find(u => u.k === k && upCost(u));
-const saveName = u => u.k === "press" ? u.name : u.short || u.name;
-/* one tracker: [label, value, what a click opens, note, share of a goal]. null when there is nothing left to track */
-function trackOf(id) {
-  const [t, k] = [id.slice(0, id.indexOf(":")), id.slice(id.indexOf(":") + 1)];
-  if (t === "g") return [GN[k], `${cnt(S.R[k])}${arrow(groupLvl(k))}`, `data-dept="read"`];
-  if (t === "op") { const [w, c] = OPWORD(S.O[k]); return [`What ${GN[k].toLowerCase()} think`, `<span class="${c}">${w}</span>`, `data-dept="read"`]; }
-  if (t === "up") { const u = saveFor(k); if (!u || u.own || u.hide) return null; const c = upCost(u), p = clamp(S.cash / c * 100, 0, 100);
-    return [saveName(u), u.lock ? u.status.replace("Available from", "From") : p >= 100 ? `<span class="blue">Ready</span>` : `${Math.floor(p)}%`, `data-open="upgrades" data-tab="${upTabOf(u.k)}"`, `${u.lock ? "for" : "of"} ${mny(c)}`, p]; }
-  if (t === "rv") { const R = race(), p = R.find(x => x.k === k), me = R.find(x => x.me); if (!p) return null; const g = me.c - p.c; return [RIVALS[k].n, `${cnt(Math.abs(Math.round(g)))} ${g >= 0 ? "behind you" : "ahead"}`, `data-rival="${k}"`]; }
-  if (t === "rep") { const r = byId(k); return r ? [r.name, `<span class="${r.loyalty < 30 ? "red" : ""}">${loyOf(r)}</span>`, `data-person="${k}"`] : null; }
-  if (k === "press") return ["Presses in use", `<span class="${allCirc() > pressCap() * .9 ? "red" : ""}">${Math.min(100, Math.round(allCirc() / pressCap() * 100))}%</span>`, `data-dept="biz"`];
-  if (k === "pay") return ["Reporters' pay", `${mny(payMonth())} a month`, S.unl.staff ? `data-open="staff"` : `data-dept="news"`];
-  if (k === "strength") return ["Newsroom strength", `${Math.round(newsroom().strength * 100)}%`, `data-dept="news"`];
-  if (k === "paper") return ["Newsprint", `$${Math.round(econ.newsprint())} a ton`, `data-open="economy"`];
-  if (k === "libel") { const x = libelRisk(); return ["Risk of a libel suit", `<span class="${x >= .1 ? "red" : ""}">${x < .005 ? "None" : Math.round(x * 100) + "% a month"}</span>`, `data-dept="read"`]; }
-  return null;
-}
-const trackers = () => (S.trk || []).filter(trackOf);
-function trackPanel() {
-  if (!hasPan("price")) return "";
-  const L = trackers();
-  return L.map(id => { const [l, v, to, n, p] = trackOf(id); return `<button class="trk" ${to}><span>${esc(l)}</span><b>${v}${n && (p < 100 || !/Ready/.test(v)) ? ` <small>${n}</small>` : ""}</b>${p == null ? "" : `<div class="meter thin"><i style="left:0;width:${p}%"></i></div>`}</button>`; }).join("") + `<button class="trkset" data-open="trackers">${L.length ? "Change" : "Pick three things to track here"}</button>`;
-}
-function trackToggle(id) {
-  const L = trackers(); if (L.includes(id)) S.trk = L.filter(x => x !== id); else if (L.length >= TRKMAX) return say("You can track three things. Stop one first."); else S.trk = [...L, id];
-  save(); drawSheet(); render();
-}
-function trackSheet() {
-  const L = trackers(), box = (t, ids) => { const X = ids.map(id => [id, trackOf(id)]).filter(x => x[1]); return X.length ? `<p class="step">${t}</p><div class="trkgrid">${X.map(([id, [l, v, , n]]) => `<button class="${L.includes(id) ? "on" : ""}" aria-pressed="${L.includes(id)}" data-track="${id}"><b>${esc(l)}</b><span>${v}${n ? ` ${n}` : ""}</span></button>`).join("")}</div>` : ""; };
-  return [false, "Your trackers", `<p style="margin:0 0 4px">Pick up to three things to watch. They stay under the map. You are tracking ${L.length} of ${TRKMAX}.</p>
-  ${hasPan("up") ? box("Save up for something", upList().filter(u => !u.own && !u.hide && upCost(u) && u.k !== "pressunit").map(u => "up:" + u.k)) : ""}
-  ${box("Your readers", [...G.map(g => "g:" + g), ...G.map(g => "op:" + g)])}
-  ${hasPan("race") ? box("A rival", race().filter(p => p.k).map(p => "rv:" + p.k)) : ""}
-  ${box("The business", ["x:press", "x:pay", "x:strength", ...(hasPan("econ") ? ["x:paper"] : []), ...(hasPan("cred") ? ["x:libel"] : [])])}
-  ${box("Someone on your staff", S.staff.map(r => "rep:" + r.id))}`];
 }
 /* ---------- dynamic render ---------- */
 const repName = id => (S.staff.find(r => r.id === id) || { name:"a reporter" }).name;
@@ -9007,7 +8960,6 @@ function render() {
   for (const k in topv) { const l = trendLvl(k), el = $("#n_" + k); el.className = k === "cash" && all < 0 || k === "profit" && B && B.net < 0 ? "loss" : ""; el.innerHTML = `${topv[k]}${arrow(l, k === "sens")}`; el.parentNode.title = (S.hist.length < 2 ? "The arrow appears after two months of books" : l > 0 ? "Up last month" : l < 0 ? "Down last month" : "About the same as the month before") + (k === "cash" ? `. ${money(all)}, worth ${money(real1877(all))} in 1877 money` : ""); }
   setHTML("econ", econStrip());
   { const [n, h] = deskSlips(); setHTML("bcount", n ? `${n} waiting` : ""); setHTML("slips", h); }
-  setHTML("trks", trackPanel()); $("#trks").hidden = !hasPan("price");
   for (const k in DEPTS) $("#dep_" + k).hidden = k !== dept;
   setHTML("tabs", tabBar());
   ({ news:drawNews, biz:drawBiz, read:drawReaders, row:drawRow, bur:drawBur, exp:drawExp })[dept]();
@@ -9043,7 +8995,7 @@ function drawBur() { const nc = burNeedsChief(), open = burOpen(), av = Object.k
   setHTML("burcount", open.length ? `${open.length} open` : "none open");
   setHTML("burlist", (open.length ? `<h4>Yours</h4>${[...open].sort((a, b) => nc.includes(b) - nc.includes(a) || (crisisOf(b) ? 1 : 0) - (crisisOf(a) ? 1 : 0) || access(b) - access(a)).map(k => row(k, burName(k), nc.includes(k) ? `<b class="red">Needs a chief</b>` : `${crisisOf(k) ? `<b>${esc(crisisOf(k))}</b><br>` : ""}${k === "harlem" ? "Open" : `Access ${access(k)} of 100`}`)).join("")}` : `<p class="sub" style="margin:0 0 10px">A bureau covers every story near it for free, and sells your paper there.</p>`) + (av.length ? `<h4 style="margin-top:14px">Open to you</h4>${av.slice(0, 5).map(k => { const c = burOpenCost(k); return row("all", burName(k), S.cash >= c ? mny(c) + " to open" : `Needs ${mny(c)}`); }).join("")}` : "") + (soon ? `<p class="sub" style="margin:10px 0 0">Next: ${esc(burName(soon))}, from ${dt(BUR[soon].from).getUTCFullYear()}.</p>` : ""));
   $("#burbtn").textContent = open.length ? "Run your bureaus" : "See bureaus"; }
-function drawExp() { const ul = upList().filter(u => !u.hide), can = upWant(), seen = S.upSeen || {}, save = ul.filter(u => u.side !== false && !u.own && !u.avail && !u.lock && !u.need), any = ul.filter(u => u.avail && !u.own && u.side === false).slice(0, 4), soon = ul.filter(u => u.side !== false && u.lock && !u.own).slice(0, 3), row = (u, w) => `<button class="upl" data-open="upgrades" data-tab="${upTabOf(u.k)}"><b>${esc(u.short || u.name)}</b><span>${w}</span></button>`, price = u => (u.cost.match(/^\$[\d,]+( a month)?/) || [""])[0];
+function drawExp() { const ul = upList().filter(u => !u.hide), can = upWant(), seen = S.upSeen || {}, save = ul.filter(u => u.side !== false && !u.own && !u.avail && !u.lock && !u.need), any = ul.filter(u => u.avail && !u.own && u.side === false).slice(0, 4), soon = ul.filter(u => u.side !== false && u.lock && !u.own).slice(0, 3), row = (u, w) => `<button class="upl" data-open="upgrades" data-tab="${esc(u.k)}"><b>${esc(u.short || u.name)}</b><span>${w}</span></button>`, price = u => (u.cost.match(/^\$[\d,]+( a month)?/) || [""])[0];
   setHTML("upcount", `${ul.filter(u => u.own).length} owned`);
   setHTML("uplist", (can.length ? `<h4>You can buy</h4>${can.map(u => row(u, `${seen[u.key] ? "" : `<b class="blue">New.</b> `}${price(u)}`)).join("")}` : "") + (any.length ? `<h4${can.length ? ' style="margin-top:14px"' : ""}>Any time</h4>${any.map(u => row(u, price(u))).join("")}` : "") + (save.length ? `<h4 style="margin-top:14px">Save up for</h4>${save.slice(0, 5).map(u => row(u, price(u))).join("")}` : "") + (soon.length ? `<h4 style="margin-top:14px">Still to come</h4>${soon.map(u => row(u, u.status.replace("Available from ", "") )).join("")}` : "") || `<p class="sub">You own everything there is to buy.</p>`); }
 /* map lettering stays readable however small the map is drawn: sizes are in screen pixels */
@@ -9477,11 +9429,7 @@ const SHEETS = {
   return [true, esc(e.title), `${e.obit ? obitCard(e.obit) : e.flu ? fluPage() : e.tele ? telegram(e) : `<p style="margin:0">${esc(e.text)}</p>`}${e.race ? raceBox(e) : e.shared ? `<p class="small muted" style="margin:8px 0 0">You share this office with ${esc(RIVALS[e.shared].n)}, which prints the story too.</p>` : ""}<div class="opts">${e.opts.map((o, j) => `<button class="opt${desk.locked(o) ? " locked" : ""}" style="font-size:15px" data-opt="${esc(e.id)}:${j}" ${desk.locked(o) || (o.cost && o.cost > S.cash) ? "disabled" : ""}>${esc(o.l)}${desk.locked(o) ? `<small class="lockwhy">${esc(desk.locked(o))}</small>` : o.risky ? `<small class="lockwhy" style="color:var(--stamp)">${esc(o.risky)}</small>` : ""}</button>`).join("")}</div><p class="small muted">Decide by ${fmtS(e.exp)}. If you don't, the last choice happens without you.</p>`]; },
  eventDone: r => [true, esc(r.title), `<p style="margin:0"><b>${esc(r.did)}</b></p><p style="margin:8px 0 0">${esc(r.msg)}</p><div class="really"><b>What really happened</b>${esc(r.real)}</div><div class="row" style="margin-top:12px"><button class="primary" data-close>Continue</button></div>`],
  ...PEOPLE_SHEETS,
- upgrades: k => { const L = upList().filter(u => !u.hide), seen = S.upSeen || {}, T = Object.keys(UPTABS).filter(t => L.some(u => upTabOf(u.k) === t)), tab = T.includes(k) ? k : T[0], mine = L.filter(u => upTabOf(u.k) === tab), n = t => L.filter(u => upTabOf(u.k) === t && u.avail && !u.own).length; sheet.arg = tab;
-  const btns = u => `${u.extra || ""}${u.bond ? `<button data-bond="${u.k}">Pay part with bonds: ${money(u.bond.amt)}, or ${money(u.bond.pay)} a month for ten years</button>` : ""}${u.btn ? `<button class="${u.own || u.dis ? "" : "primary"}" data-up="${u.k}" ${u.dis ? "disabled" : ""}>${u.own && sheet && sheet.upConfirm === u.k ? "Click again to close it" : u.btn}</button>` : ""}`;
-  const card = u => `<div class="upc ${u.lock ? "lock" : ""}"><b>${esc(u.name)}</b><span class="st">${u.status}</span><span>${u.cost}</span><div class="unl"><em>${u.feat}.</em>${u.unl}</div>${btns(u)}</div>`, own = mine.filter(u => u.own), open = mine.filter(u => !u.own && !u.lock), later = mine.filter(u => u.lock && !u.own);
-  return [false, "Expansion", `<div class="fam" role="tablist">${T.map(t => `<button role="tab" data-uptab="${t}" class="${t === tab ? "on" : ""}" aria-selected="${t === tab}">${UPTABS[t][0]}${n(t) ? ` (${n(t)})` : ""}</button>`).join("")}</div><p class="small muted" style="margin:0 0 10px">${UPTABS[tab][1]} A number on a tab counts what you can buy today.</p>
-  ${open.length ? `<div class="ups">${open.map(card).join("")}</div>` : ""}${own.length ? `<p class="step" style="margin-top:14px">Yours</p>${own.map(u => `<div class="ownrow"><span><b>${esc(u.name)}.</b> ${u.feat}.${u.extra ? unl(u) : ""}<br><span class="muted small">${u.status}</span></span><span style="display:grid;gap:6px">${btns(u)}</span></div>`).join("")}` : ""}${later.length ? `<p class="step" style="margin-top:14px">Still to come</p><div class="ups">${later.map(card).join("")}</div>` : ""}`]; },
+ upgrades: k => upgradeSheet(k),
  chart: k => [false, CHARTS[k][0], `<div class="tabs">${Object.entries(CHARTS).map(([kk, v]) => `<button data-chart="${kk}" class="${kk === k ? "on" : ""}">${v[0]}</button>`).join("")}</div><div class="chart" id="chartbox"></div>${k === "readers" ? `<div class="legend">${G.map(g => `<span><i class="sw" style="background:${GHEX[g]}"></i>${GN[g]}</span>`).join("")}<span><i class="sw" style="background:#7a6a55"></i>Out of town</span></div>` : k === "rivals" ? `<div class="legend"><span><i class="sw" style="background:#1a1a18"></i>You</span><span><i class="sw" style="background:#a5521a"></i>The World</span><span><i class="sw" style="background:#0088a0"></i>The Journal</span></div>` : ""}`],
  pricing: () => { const pc = readerCost();
   const rows = G.map(g => { const [sa, ad] = perReader(g), ap = appeal(g), net = sa + ad - pc; return `<tr><td><i class="sw" style="background:${GHEX[g]}"></i>${GN[g]}</td><td class="n">${num(S.R[g])}</td><td class="n">${S.R[g] / market(g) < .01 ? "under 1" : Math.round(S.R[g] / market(g) * 100)}% of ${num(market(g))}</td><td class="n">${(sa * 100).toFixed(0)}¢</td><td class="n">${(ad * 100).toFixed(0)}¢</td><td class="n${net < 0 ? " red" : ""}">${(net * 100).toFixed(0)}¢</td><td class="n">${money(S.R[g] * net)}</td><td class="n">${(churnOf(g) * 100).toFixed(1)}%</td><td class="n">${ap.all >= .9 ? "Plenty" : ap.all >= .6 ? "Some" : ap.all >= .3 ? "Little" : "Almost none"}</td></tr>`; }).join("");
@@ -9493,7 +9441,6 @@ const SHEETS = {
  money:() => moneyPage(),
  rival:k => rivalPage(k),
  feed:() => [false, "The whole wire", feedPage()],
- trackers:() => trackSheet(),
  morgue: () => [false, "The morgue (every story you ran)", `<table class="t"><tr><th>Date</th><th>Story</th><th>Type</th><th class="n">Result</th><th></th></tr>
   ${[...S.morgue.filter(e => ALL[e.id]).map(e => ({ d:e.d, t:ALL[e.id][e.stance].head, k:ALL[e.id].special ? "Special" : "Editorial", r:`${e.sup}/${e.picks.length} supporting${e.rum ? ", used a rumor" : ""}${e.hint ? ", hint" : ""}`, i:S.morgue.indexOf(e) })), ...S.quick.filter(q => ALL[q.id]).map(q => ({ d:q.d, t:ALL[q.id].title, k:"Quick", r:q.res === "bad" ? "missed" : q.res === "sens" ? "right, sensational" : "right" })), ...S.art.filter(a => IMGS[a.k]).map(a => ({ d:a.d, t:IMGS[a.k].cap.slice(0, 60) + "…", k:"Art", r:a.right ? "right" : "wrong image" }))].sort((a, b) => b.d - a.d).map(r => `<tr><td style="white-space:nowrap">${fmtS(r.d)}</td><td>${esc(r.t)}</td><td>${r.k}</td><td class="n">${r.r}</td><td>${r.i != null ? `<button data-reopen="${r.i}" class="mini">Reopen</button>` : ""}</td></tr>`).join("")}</table>`],
  report: () => [true, `Report card, Chapter ${S.ch}: ${CHAPTERS[S.ch - 1].name}`, reportCard(S.ch, false) + pastCodes()],
@@ -9548,10 +9495,7 @@ function finalPage() {
   <div class="row" style="margin-top:12px"><button data-open="morgue">Open the morgue</button><button data-chart="rivals">See the circulation war</button><button data-open="settings">Saving</button></div>`;
 }
 const extraCost = () => Math.round((S.press >= 3 ? 60 : 120) * econ.cost() * Math.max(1, allCirc() / 15000));
-/* what is for sale, in four groups. Technology arrives on its real date */
-const UPTABS = { print:["Presses and machines", "Bought once. They print more, faster or better."], dept:["Departments", "Paid for each month, out of the books. Costs rise with prices and as you grow, and you can close one at any time."], show:["Publicity", "Paid for each time you run it."], biz:["Other businesses", "For a paper with money to spare."] };
-const upTabOf = k => /^(ap|legal|newsboys|sunday|wirephoto)$/.test(k) ? "dept" : /^camp_/.test(k) ? "show" : /^(proj_|media_|buyout:|radio|tv)/.test(k) ? "biz" : "print";
-const unl = u => u.unl.replace(/<br><span class="muted">.*$/, "");
+/* what is for sale. Technology arrives on its real date */
 function upList() {
   const L = upgradeList(); for (const u of L) if (u.c && !u.own && !u.lock && !u.need) { const q = canPay(u.c, u.k === "press" || u.k === "pressunit"); if (q) u.bond = q; } return L;
 }
@@ -9571,7 +9515,7 @@ function upgradeList() {
   mk({ k:"ap", key:"ap", name:"Associated Press franchise", short:"Associated Press", own:S.ap, avail:!S.ap && S.cash >= fee, status:S.ap ? "Member: you get the news as fast as anyone" : noAP() ? `<b class="red">Not a member: every story wins 15% fewer readers</b>` : "Not a member", cost:`${money(fee)} once, then ${money(deptMo("ap"))} a month, more as you grow`, feat:"AP flashes", unl:` Wire copy is free, arrives in a day, and wins more readers. You get 5 extra days to assign every story.<br><span class="muted">Without it: from 1880 the AP papers print the news first, so every story you run wins 15% fewer readers, and agency copy costs more as your paper grows (now ${money(wireCost({ kind:"major" }))} a big story).</span>`, btn:S.ap ? null : `Join (${money(fee)})`, dis:S.cash < fee });
   one("phone", "Telephone line", "Telephone", D(1880,1,1), 400 * ce, "Phoned-in stories", "A reporter can shout the story down the wire, so New York stories are filed the same day. From 1892, long-distance lines cut telegraph costs by 30%.", S.phone, "Installed");
   dept("legal", "Legal department", "Lawyers", 0, deptMo("legal"), "The lawyer's read", `On the editorial desk and on beat tips, your lawyer marks which unconfirmed rumors won't hold up. Libel suits come half as often, cost half, and you win 7 in 10 in court. Retractions hurt less.<br><span class="muted">Without lawyers: suits start at a lower sensation level, cost twice as much, you win only 4 in 10, and a retraction often brings a suit.</span>`, `Open${S.suits ? ` · ${S.suits} libel suit${S.suits > 1 ? "s" : ""} so far` : ""}`, "Close it", "Hire lawyers", S.suits ? `<b class="red">None · ${S.suits} libel suit${S.suits > 1 ? "s" : ""} so far</b>` : "None");
-  dept("newsboys", "Newsboy routes", "Newsboys", 0, deptMo("newsboys"), "Newsboys cry your headlines", `Sensational stories win 30% more workers and immigrants. 25% fewer workers and immigrants drift away each month (10% fewer of the rest). Extra editions win half again as many readers.<br><span class="muted">Without routes: from 1880 a paper read mostly by workers and immigrants loses extra street readers every month to rivals' newsboys, and extras sell poorly.</span>`, "Running", "Cancel", "Organize routes", !S.newsboys && massShare() > .5 && S.d >= D(1880,1,1) ? `<b class="red">None: street readers drift to other papers</b>` : "None");
+  dept("newsboys", "Newsboy routes", "Newsboys", 0, deptMo("newsboys"), "Newsboys cry your headlines", `Sensational stories win 30% more workers and immigrants. 25% fewer workers and immigrants drift away each month (10% fewer of the rest). Extra editions win twice as many readers.<br><span class="muted">Without routes: from 1880 a paper read mostly by workers and immigrants loses extra street readers every month to rivals' newsboys, and extras sell poorly.</span>`, "Running", "Cancel", "Organize routes", !S.newsboys && massShare() > .5 && S.d >= D(1880,1,1) ? `<b class="red">None: street readers drift to other papers</b>` : "None");
   const sOk = S.d >= D(1880,1,1);
   mk({ k:"sunday", key:"sunday", name:"Sunday edition", short:"Sunday edition", own:S.sunday, lock:!sOk, avail:sOk && !S.sunday, status:S.sunday ? `Printing every Sunday${B.sunNet != null && B.d && S.sunday ? `: ${money(B.sunNet)} last month after its costs` : ""}` : sOk ? (S.d >= D(1883,5,10) ? `<b class="red">None: some readers leave for papers with a Sunday edition</b>` : "None") : "Available from 1880", cost:`${money(deptMo("sunday"))} a month, more as you grow`,
     feat:"Sunday features", unl:` Sell a fat paper on Sundays too, with 10% more advertising (stores save their biggest ads for Sunday). Choose what fills it each month: each feature draws a different crowd. The bigger your paper, the more it earns.<br><span class="muted">Without it: from 1883, when Pulitzer's Sunday World arrives, some of your readers drift to papers that have one.</span>`,
@@ -9748,9 +9692,63 @@ SHEETS.help = () => [false, "How to play", `<div class="helpgrid">
  <div><p class="step">Rumors</p><p>A red UNCONFIRMED card backs your headline, but about one in three is false. A false one means a retraction and lost trust.</p>
  <p class="step">Readers and money</p><p>Readers pay pennies, and advertisers pay to reach them. Some readers leave every month, so keep printing. The books close on the first of the month. If you are losing money, check Price and ads, under Readers.</p>
  <p class="step">Credibility and sensation</p><p>Credibility brings better ads and loyal readers. Sensation sells to workers and immigrants, drives off business readers and reformers, and brings lawsuits.</p>
- <p class="step">Your office</p><p>The tabs along the bottom are your departments. A tab turns blue when it has something for you and red when something is wrong. The wire, at the left, brings in news, results and business as they happen. Under the map you can pin three things you want to track.</p>
+ <p class="step">Your office</p><p>The tabs along the bottom are your departments. A tab turns blue when it has something for you and red when something is wrong. The wire, at the left, brings in news, results and business as they happen.</p>
  <p class="step">Keys</p><p><b>Space</b> starts and stops the clock. <b>1</b> to <b>5</b> set the speed. <b>Esc</b> opens the menu.</p></div></div>
  <div class="row" style="margin-top:6px"><button class="primary" data-first="again">Print the practice edition</button><span class="small muted">About four minutes. It never touches your real paper.</span></div>`];
+/* ---------- Expansion: what each thing does, in a few words. The long version (unl) opens on request ---------- */
+/* effects are [figure or key word, the rest]. Keep them to two or three, and true to the rules in 10-economy.js */
+const PRESSX = { 1:["Extra editions", "after big stories"], 2:["+20%", "advertising"], 3:["Half price", "extra editions"], 4:["2×", "readers from Sunday comics and serials"], 5:["Cheaper", "to print each copy"], 6:["Cheaper", "to print each copy"] };
+/* what a holding would earn at today's size: the same sum as empireIncome */
+const upEarn = k => [`+${money(revNow() * MEDIA[k].rate * synergy())}`, "a month"];
+const UPFX = {
+  press:() => { const nx = PRESSES[S.press + 1]; return nx ? [[num(nx.cap), "copies a day"], PRESSX[S.press + 1]] : [[num(press().cap), "copies a day"]]; },
+  pressunit:() => [[`+${num(unitCap())}`, "copies a day"]],
+  ap:() => [["Free", "wire copy, in one day"], ["+5 days", "to assign every story"]],
+  phone:() => [["Same day", "New York stories"], ["−30%", "telegraph costs from 1892"]],
+  legal:() => [["Half", "the libel suits and costs"], ["7 in 10", "won in court"]],
+  newsboys:() => [["+30%", "workers and immigrants from loud stories"], ["−25%", "of them leaving"], ["2×", "readers from extras"]],
+  sunday:() => [["+10%", "advertising"], ["A feature", "you pick, for the crowd you want"]],
+  building:() => [["+15%", "readers a story"], ["+10", "credibility"]],
+  linotype:() => [["−15%", "paper and ink"], ["+10%", "advertising"]],
+  halftone:() => [["+30%", "readers on a photographer's stories"]],
+  wirephoto:() => [["+10%", "readers a story"]],
+  radio:() => [["Ad money", "that grows with the audience"]],
+  tv:() => [["Prestige", "only. No income before 1941"]],
+  camp_charity:() => [["Credibility", "up for a year"], ["Goodwill", "from reformers and immigrants"]],
+  camp_stunt:() => [["New readers", "workers and immigrants"], ["Sensation", "goes up"]],
+  camp_prize:() => [["Credibility", "up a lot"], ["New readers", "reformers and business"]],
+  proj_synd:() => [[`+${money(revNow() * .016 * (.5 + cred() / 100))}`, "a month"], ["Influence", "for your crusade from 1898"]],
+  proj_school:() => [["+8", "credibility"], ["Loyalty", "of your reporters rises"]],
+  proj_reel:() => [[`+${money(revNow() * .008)}`, "a month"], ["New readers", "workers and immigrants"]],
+  media_chain:() => [upEarn("chain"), ["Up to 10", "papers"]],
+  media_mag:() => [upEarn("mag"), ["Goodwill", "from reformers"]],
+  media_wire:() => [upEarn("wire"), ["No need", "for the AP"]],
+  media_mill:() => [["−20%", "paper and ink"]],
+  media_tabloid:() => [upEarn("tabloid"), ["New readers", "workers and immigrants"], ["Sensation", "goes up a little"]],
+  media_newsmag:() => [upEarn("newsmag"), ["Wins back", "business and reform readers"]],
+  media_network:() => [["+50%", "faster radio audience growth"], ["Fewer readers", "lost to radio news"]]
+};
+const upFacts = u => u.k.startsWith("buyout:") ? [["About 40%", `of its readers (${num(((race().find(p => p.n === u.k.slice(7)) || {}).c || 0) * .4)})`]] : (UPFX[u.k] || (() => [[u.feat, ""]]))();
+/* four reasons to spend money */
+const UPGOAL = { print:"Print more copies", read:"Win more readers", earn:"Earn more money", name:"Protect your good name" };
+const upGoalOf = k => /^press/.test(k) ? "print" : /^(legal|camp_charity|camp_prize|proj_school)$/.test(k) ? "name" : /^(linotype|sunday|radio|tv|proj_|media_)/.test(k) && k !== "media_tabloid" ? "earn" : "read";
+const upTag = u => { const m = u.cost.match(/^(\$[\d,]+)( a month)?(?: once)?(?:, then (\$[\d,]+) a month)?/) || []; return m[1] ? `<b>${m[1]}</b>${m[2] || ""}${m[3] ? ` <span>+ ${m[3]} a month</span>` : ""}` : ""; };
+const upWarn = u => /class="red"/.test(u.status) ? u.status.replace(/(?:None|Not a member): (.)/, (_, a) => `Without it, ${a}`).replace(/None · /, "") : "";
+const upGap = u => { const c = +((u.cost.match(/^\$([\d,]+)(?! a month)/) || [0, "0"])[1].replace(/,/g, "")); return !u.own && u.dis && c > S.cash ? `Need ${money(c - S.cash)} more` : ""; };
+const upName = u => /^press/.test(u.k) ? u.name : (u.short || u.name) + ((u.name.match(/ \(you own \d+\)$/) || [""])[0]);
+const factLine = u => upFacts(u).map(f => `<span class="fx"><b>${f[0]}</b> ${f[1]}</span>`).join(" ");
+const upVerb = u => sheet && sheet.upConfirm === u.k && u.own ? "Click again to close it" : (u.btn || "").replace(/ \(\$[\d,]+\)$/, "");
+const upBtn = u => !u.btn ? (u.own ? "" : `<span class="need">${u.status}</span>`) : u.dis && !u.own ? `<span class="need">${upGap(u) || (/^Ready again/.test(u.status) ? u.status : esc(u.status))}</span>` : `<button class="${u.own ? "" : "primary"}" data-up="${u.k}">${upVerb(u)}</button>`;
+const upBond = u => u.bond ? `<button data-bond="${u.k}">Pay part with bonds: ${money(u.bond.amt)}, or ${money(u.bond.pay)} a month for ten years</button>` : "";
+const upLong = u => `<div class="uplong"><p>${u.unl.trim()}</p>${/^(Not|None|Ready$|Available)/.test(u.status) || upWarn(u) ? "" : `<p class="muted">${u.status}.</p>`}</div>`;
+/* one line each, grouped by the reason to buy. Click a name for the long version */
+function upgradeSheet(k) {
+  if (k) { sheet.more = k; sheet.arg = null; }
+  const L = upList().filter(u => !u.hide), own = L.filter(u => u.own), later = L.filter(u => u.lock && !u.own).sort((a, b) => a.status > b.status ? 1 : -1), rank = u => u.avail ? 0 : 1;
+  const row = u => { const on = sheet.more === u.k, w = !u.own && upWarn(u); return `<div class="uprow${on ? " on" : ""}"><button class="upname" data-upmore="${esc(u.k)}" aria-expanded="${on}">${esc(upName(u))}</button><div class="upfx">${u.own && u.extra ? "" : factLine(u)}${w ? `<div>${w}</div>` : ""}</div><div class="pr">${u.own ? (/^(ap|legal|newsboys|sunday|wirephoto)$/.test(u.k) ? upTag(u) : "") : upTag(u)}</div><div class="upact">${upBtn(u)}</div>${u.extra || on || u.bond ? `<div class="upwide">${u.extra || ""}${on ? upLong(u) : ""}${upBond(u)}</div>` : ""}</div>`; };
+  return [false, "Expansion", `<p class="small muted" style="margin:0 0 4px">Click a name to read more.${/a month/.test(L.filter(u => !u.own && !u.lock).map(factLine).join("")) ? " Income is an estimate at your paper's size today." : ""}</p>${Object.entries(UPGOAL).map(([g, t]) => { const X = L.filter(u => upGoalOf(u.k) === g && !u.own && !u.lock).sort((a, b) => rank(a) - rank(b)); return X.length ? `<p class="step uphead">${t}</p>${X.map(row).join("")}` : ""; }).join("")}
+  ${own.length ? `<p class="step uphead">Yours</p>${own.map(row).join("")}` : ""}${later.length ? `<p class="step uphead">Still to come</p><p class="uplater">${later.map(u => `${esc(u.short || u.name)} <span class="muted">${u.status.replace("Available from ", "")}</span>`).join(" · ")}</p>` : ""}`];
+}
 /* ---------- late game: foreign desk, media holdings, regulators, unions and upstarts. Everything scales with the paper's size, so a rich paper always has a bigger fish to fry ---------- */
 const LG = () => S.lg || (S.lg = { own:{}, paid:{}, inq:0 });
 const lgOwn = k => !!(S.lg && S.lg.own && S.lg.own[k]);
@@ -10633,9 +10631,8 @@ document.addEventListener("click", ev => {
   if (d.speed != null) { S.speed = +d.speed; autoFrom = 0; if (S.tut === 0 && S.speed) { S.tut = 1; } render(); return; }
   if (d.dept) { dept = d.dept; render(); return; }
   if (d.back != null) return backSheet();
-  if (d.uptab) { sheet.arg = d.uptab; sheet.upConfirm = null; drawSheet(); return; }
   if (d.see != null) return seeNotice(+d.see);
-  if (d.track) return trackToggle(d.track);
+  if (d.upmore) { sheet.more = sheet.more === d.upmore ? null : d.upmore; drawSheet(); return; }
   if (d.first) return firstClick(d.first);
   if (d.skipless != null) { skipLessons(); resume(); render(); return; }
   if (d.lq != null) return lessonAnswer(d.lq);
@@ -10643,7 +10640,7 @@ document.addEventListener("click", ev => {
   if (d.close != null) { const n = sheet && sheet.kind === "savenum"; if (n) { closeSheet(); firstSheet(); } else leaveSheet(); return; }
   if (d.mode) { mapMode = d.mode; render(); return; }
   if (d.chart) { if (sheet && sheet.kind === "chart") { sheet.arg = d.chart; drawSheet(); } else openSheet("chart", d.chart); return; }
-  if (d.open) { S.upSeen = S.upSeen || {}; if (d.open === "upgrades") upList().forEach(u => { if (u.avail) S.upSeen[u.key] = 1; }); if (d.open === "bureaus") Object.keys(BUR).forEach(k => { if (S.d >= BUR[k].from) S.upSeen["bur_" + k] = 1; }); if (!sheet) render(); return openSheet(d.open, d.tab); }
+  if (d.open) { S.upSeen = S.upSeen || {}; if (d.open === "upgrades") upList().forEach(u => { if (u.avail) S.upSeen[u.key] = 1; }); if (d.open === "bureaus") Object.keys(BUR).forEach(k => { if (S.d >= BUR[k].from) S.upSeen["bur_" + k] = 1; }); if (!sheet) render(); openSheet(d.open, d.tab); if (d.open === "upgrades" && d.tab) { const r = $(".uprow.on"); if (r) r.scrollIntoView({ block:"center" }); } return; }
   if (d.nextch != null) return nextChapter();
   if (d.startch != null) { closeSheet(); S.speed = 0; render(); return; }
   if (d.sunfeat) { if (d.sunfeat === "crime" && scandalBar()) { say(scandalBar()); return; } S.sunFeat = d.sunfeat; drawSheet(); render(); return; }
@@ -10755,7 +10752,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 /* test hook for automated play-throughs (harmless to players) */
-window.__dl = { trackOf, trackers, wireItems, wireAlerts, LESSON, coach, NR, newsroomAds, closed, RIVALS, step, DEAL, LUCK, LUCKS, RBUR, RACES, UPS, truceWith, truceOdds, makeTruce, breakTruce, stakeIn, stakeVal, stakeCost, stakeBack, stakeBar, stakePays, buyStake, sellStake, takeOver, takePrice, mergeBar, mergedLine, leaveGap, rivBlock, blockMonth, blockCard, blockCost, clearBlock, rvIn, rvThere, rvCities, shareBar, shareBureau, unshare, sharer, raceFor, raceOdds, raceEnds, raceCard, offerCard, offerKinds, dealMonth, luck, luckMonth, luckSay, feedPage, rvRoom, BU, AP, EYE, SHUT, STRICT, CABLES, WARCARDS, access, chiefOf, chiefIn, bureauOf, burShut, strict, censored, postChief, postBar, burFree, bringHome, openBureau, closeBureau, burWeights, burEarns, burMo, fsvcIncome, bureauMonth, bureauDay, settleRisk, cableOf, isForeign, crisisOf, isPosted, coverer, statusOf, RIVALS, OWNERS, RV, YOU, owner, rivalMonth, rivalSync, rivalMove, rivalDay, suggestMove, rivalAct, courtStar, starOdds, starBar, moveScores, mains, relate, rvCred, rvPrice, rivalGain, signCon, conBar, findings, wontSell, DEBT, BACKERS, CREDITWHY, BOARDASK, DB, SH, credit, owedAll, owedFeels, bondRoom, bankLine, bondPay, sellBonds, canPay, props, sellProp, salePrice, takeBacker, crusadeBar, scandalBar, startCourt, courtCuts, inCourt, canCourt, lendersCard, debtMonth, stockMonth, ipoBar, paperValue, sellStock, buyBack, buybackCost, investorsRule, mine, moodWord, boardAsk, boardAnswer, boardNo, bureauBar, courtSays, moneyClick, buyWithBonds, trad, tradMonth, houseMonth, houseExit, pair, graduate, pairIdeas, careerDue, careerPair, setCareer, addTrait, tagsOf, perk, mark, byId, juniorsOf, canTeach, canLearn, offerCustom, keepCustom, custom, digsAll, fluDay, fluWeek, fluChoice, fluOn, fluState, FLU, FLUCARD, EARNED, LEARNED, CUSTOMS, CAREER, rollPage, openSheet, januaryDone, returned, perReader, deskSize, payMonth, readerCost, churnOf, appeal, pNow, PRICES, SLUMPS_:SLUMPS, failPaper, priceFeel, hireCub, nextCub, hireAsk, newsroom, quality, worth, skill, score, ageOf, makePerson, people, storyText, addStory, endanger, die, fallIll, planRetire, january, learn, teach, livesMonth, LINES, TRAITS, LIVES, PAGES, PAY, SLUMPS, HEARD, feed, bookkeeper, race, payTarget, real1877, retraction, get S() { return S; }, set S(v) { S = v; }, advanceDay, dispatch, printMajor, answerQuick, applyOpt, buy, ALL, MAJORS, QUICKS, EVENTS, SOFT, BAD, CHAPTERS, BUR, RIVALS, monthBooks, cred, sens, desk, CARDS, CONDS, LATER, hire, departRep, econ, allCirc, circ, dow, wireCost, trip, burFor, nextChapter, readyLead, endChapter, render, closeSheet, get sheet() { return sheet; }, set sheet(v) { sheet = v; }, chStats, exportCode, importCode, beginGame, cl, which, namedAfter, netTouch, netPush, save, get L() { return L; }, get netState() { return netState; }, get netAsk() { return netAsk; }, upList, newGame, D, openSheet, drawSheet, wage, era, WAGE_ERA, COST_ERA, PRESSES, pressCap, unitCost, marginMax, burOpenCost, bigness, holdCount, LGEV };
+window.__dl = { upFacts, wireItems, wireAlerts, LESSON, coach, NR, newsroomAds, closed, RIVALS, step, DEAL, LUCK, LUCKS, RBUR, RACES, UPS, truceWith, truceOdds, makeTruce, breakTruce, stakeIn, stakeVal, stakeCost, stakeBack, stakeBar, stakePays, buyStake, sellStake, takeOver, takePrice, mergeBar, mergedLine, leaveGap, rivBlock, blockMonth, blockCard, blockCost, clearBlock, rvIn, rvThere, rvCities, shareBar, shareBureau, unshare, sharer, raceFor, raceOdds, raceEnds, raceCard, offerCard, offerKinds, dealMonth, luck, luckMonth, luckSay, feedPage, rvRoom, BU, AP, EYE, SHUT, STRICT, CABLES, WARCARDS, access, chiefOf, chiefIn, bureauOf, burShut, strict, censored, postChief, postBar, burFree, bringHome, openBureau, closeBureau, burWeights, burEarns, burMo, fsvcIncome, bureauMonth, bureauDay, settleRisk, cableOf, isForeign, crisisOf, isPosted, coverer, statusOf, RIVALS, OWNERS, RV, YOU, owner, rivalMonth, rivalSync, rivalMove, rivalDay, suggestMove, rivalAct, courtStar, starOdds, starBar, moveScores, mains, relate, rvCred, rvPrice, rivalGain, signCon, conBar, findings, wontSell, DEBT, BACKERS, CREDITWHY, BOARDASK, DB, SH, credit, owedAll, owedFeels, bondRoom, bankLine, bondPay, sellBonds, canPay, props, sellProp, salePrice, takeBacker, crusadeBar, scandalBar, startCourt, courtCuts, inCourt, canCourt, lendersCard, debtMonth, stockMonth, ipoBar, paperValue, sellStock, buyBack, buybackCost, investorsRule, mine, moodWord, boardAsk, boardAnswer, boardNo, bureauBar, courtSays, moneyClick, buyWithBonds, trad, tradMonth, houseMonth, houseExit, pair, graduate, pairIdeas, careerDue, careerPair, setCareer, addTrait, tagsOf, perk, mark, byId, juniorsOf, canTeach, canLearn, offerCustom, keepCustom, custom, digsAll, fluDay, fluWeek, fluChoice, fluOn, fluState, FLU, FLUCARD, EARNED, LEARNED, CUSTOMS, CAREER, rollPage, openSheet, januaryDone, returned, perReader, deskSize, payMonth, readerCost, churnOf, appeal, pNow, PRICES, SLUMPS_:SLUMPS, failPaper, priceFeel, hireCub, nextCub, hireAsk, newsroom, quality, worth, skill, score, ageOf, makePerson, people, storyText, addStory, endanger, die, fallIll, planRetire, january, learn, teach, livesMonth, LINES, TRAITS, LIVES, PAGES, PAY, SLUMPS, HEARD, feed, bookkeeper, race, payTarget, real1877, retraction, get S() { return S; }, set S(v) { S = v; }, advanceDay, dispatch, printMajor, answerQuick, applyOpt, buy, ALL, MAJORS, QUICKS, EVENTS, SOFT, BAD, CHAPTERS, BUR, RIVALS, monthBooks, cred, sens, desk, CARDS, CONDS, LATER, hire, departRep, econ, allCirc, circ, dow, wireCost, trip, burFor, nextChapter, readyLead, endChapter, render, closeSheet, get sheet() { return sheet; }, set sheet(v) { sheet = v; }, chStats, exportCode, importCode, beginGame, cl, which, namedAfter, netTouch, netPush, save, get L() { return L; }, get netState() { return netState; }, get netAsk() { return netAsk; }, upList, newGame, D, openSheet, drawSheet, wage, era, WAGE_ERA, COST_ERA, PRESSES, pressCap, unitCost, marginMax, burOpenCost, bigness, holdCount, LGEV };
 window.claude?.hot?.snapshot?.(() => S ? { ...S, seed } : {});
 const boot = data => { if (data && data.v >= 7 && typeof data.d === "number") { S = migrate(data); seed = S.seed || seed; S.speed = 0; render(); } else startScreen(); requestAnimationFrame(frame); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
