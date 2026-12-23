@@ -17,9 +17,9 @@ body[data-era="deco"]{--desk:#1f2f3d;--desk2:#121d27;--wood:#15161a;--tab:#d3d0c
 body{margin:0;background:var(--desk2);color:var(--ink);font:16px/1.4 var(--read);overflow-x:clip;-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{height:100%}
 button{font:700 15px/1.2 var(--read);cursor:pointer;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:2px;padding:7px 12px;min-height:36px}
-button:hover{background:#fff}
+button:hover:not([disabled]){background:#fff}
 button.primary{background:var(--ink);color:var(--paper);box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 3px rgba(242,240,232,.4)}
-button.primary:hover{background:#333}
+button.primary:hover:not([disabled]){background:#333}
 button[disabled]{color:#77726a;background:var(--paper2);border-color:#a8a294;box-shadow:none;cursor:not-allowed}
 .mini{padding:4px 10px!important;min-height:30px!important}
 .sub{font:15px/1.4 var(--read);color:var(--mute)}
@@ -82,7 +82,7 @@ label{font:600 15px var(--read);display:block;margin:10px 0 4px}
 .etile{border:1px solid var(--line);background:#fffdf6;padding:7px 10px;font:15px/1.35 var(--read)}
 .etile b{display:block;font:700 19px/1.2 var(--read)}
 .echart{height:230px;position:relative}
-.echart.small{height:130px}
+#ec1{height:300px}.echart.small{height:130px}
 .echart svg{display:block;width:100%;height:100%}
 .eul{margin:4px 0 10px;padding-left:18px;font-size:15px}
 .eul li{margin:0 0 6px}
@@ -106,20 +106,22 @@ details summary{cursor:pointer;font:600 15px var(--read);margin:8px 0 4px}
 .helpgrid p:not(.step){margin:0 0 10px;font-size:15px}
 @media(max-width:899px){.helpgrid{grid-template-columns:minmax(0,1fr)}}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.deskgrid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:14px;align-items:start}
-.stance{display:block;width:100%;text-align:left;padding:9px;border:2px solid var(--ink);background:#fff;min-height:0;margin-bottom:7px}
-.stance .h{font:700 16px/1.15 var(--read);display:block}
+.stance{display:flex;flex-direction:column;justify-content:flex-start;width:100%;text-align:left;padding:9px;border:2px solid var(--ink);background:#fff;min-height:0}
+.stance .h{font:700 18px/1.2 var(--read);display:block}
 .stance .d{font:400 15px/1.3 var(--read);display:block;margin-top:3px;color:var(--mute)}
 .stance.sel{border-color:var(--pencil);box-shadow:inset 0 0 0 2px var(--pencil);background:#eef2ff}
 .step{font:700 16px var(--read);margin:0 0 5px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.cards.five{grid-template-columns:repeat(5,minmax(0,1fr))}
-.card{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:#fffdf6;border:1px solid var(--line);box-shadow:0 2px 3px rgba(0,0,0,.14);padding:8px 9px;font:14px/1.35 "Special Elite","Courier New",monospace;min-height:120px;transform:rotate(var(--r,0deg))}
+/* evidence: --c is cards to a row. A short last row widens to fill the line */
+.evi{display:grid;gap:9px}.evi>*{margin:0}.evi .step{margin-top:3px}.brief{font-size:17px;line-height:1.4}
+.stances{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards{display:flex;flex-wrap:wrap;gap:10px}.cards .card{flex:1 1 calc((100% - (var(--c) - 1) * 10px) / var(--c) - 1px)}
+.evifoot{display:flex;justify-content:flex-end;align-items:center;gap:14px;position:sticky;bottom:-14px;background:var(--paper);padding:9px 0 12px;margin-bottom:-14px!important;border-top:1px solid var(--line)}.evifoot button{min-width:220px;min-height:42px;font-size:17px}
+.card{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:#fffdf6;border:1px solid var(--line);box-shadow:0 2px 3px rgba(0,0,0,.14);padding:10px 12px;font:16px/1.35 "Special Elite","Courier New",monospace;min-height:110px;transform:rotate(var(--r,0deg))}
 .card.sel{outline:3px solid var(--pencil);outline-offset:1px;background:#f2f5ff}
 .card .unc{color:var(--stamp);font-weight:700}
 .card .note{margin-top:6px;font:600 15px var(--read);color:var(--pencil)}
 .split{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;align-items:start}
-.paper{background:#f7f5ee;border:1px solid #bbb;padding:10px 14px;font:14px/1.4 var(--read)}
+.paper{background:#f7f5ee;border:1px solid #bbb;padding:14px 18px;font:16px/1.45 var(--read)}
 .paper .masthead{text-align:center;font:clamp(28px,3.6vw,42px)/1 "UnifrakturMaguntia",Georgia,serif;border-bottom:3px double var(--ink);padding-bottom:4px}
 .paper .dl{display:flex;justify-content:space-between;gap:6px;font:700 14px var(--read);border-bottom:1px solid var(--ink);padding:3px 0;margin-bottom:7px}
 .paper .hl{font:700 clamp(19px,2.2vw,28px)/1.05 var(--read);text-align:center;margin:4px 0 2px;text-transform:uppercase}
@@ -199,7 +201,7 @@ table.t .n{font:14px var(--fig);text-align:right;font-variant-numeric:tabular-nu
 .small{font-size:15px}
 hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 textarea{min-height:64px;font:14px/1.3 "Courier New",monospace}
-@media(max-width:899px),(max-height:520px){#app{height:auto;min-height:100%}.deskgrid,.split{grid-template-columns:minmax(0,1fr)}.cards,.cards.five{grid-template-columns:repeat(2,minmax(0,1fr))}.art{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:899px),(max-height:520px){#app{height:auto;min-height:100%}.split,.stances{grid-template-columns:minmax(0,1fr)}.evi{--c:2!important}.evifoot{justify-content:space-between}.art{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.sheet .stampmark{animation:stampin .45s cubic-bezier(.2,1.6,.4,1) .25s both}}
 @keyframes stampin{0%{opacity:0;transform:rotate(-14deg) scale(2.6)}70%{opacity:1}100%{opacity:1;transform:rotate(-4deg) scale(1)}}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none!important}}
@@ -207,7 +209,8 @@ textarea{min-height:64px;font:14px/1.3 "Courier New",monospace}
 .pulse{animation:pulse 1.4s ease-in-out infinite}
 .menu>button{width:100%}
 .sndrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;margin:4px 0}
-.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mgrid button:last-child:nth-child(odd){grid-column:1/-1}
+.rcard td:first-child{width:46%}.rcard td.n{white-space:normal!important}.split.life2{grid-template-columns:auto minmax(0,1fr);gap:28px}
 .postal{margin:6px 0 0;padding:6px 8px;border:2px solid var(--stamp);color:var(--stamp);background:#fbebeb;font:700 15px/1.35 var(--read)}
 .spectag{display:inline-block;background:var(--ink);color:#fff;font:800 14px var(--read);padding:2px 7px;vertical-align:middle;margin-right:4px}
 .mchart{display:block;margin-top:6px;font:15px/1.3 var(--read)}
@@ -312,18 +315,22 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 .toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:40;display:grid;gap:5px;width:min(560px,calc(100vw - 32px));pointer-events:none}
 .toast{background:var(--ink);color:var(--paper);padding:10px 14px;font:16px/1.35 var(--read);box-shadow:0 6px 18px rgba(0,0,0,.4)}
 /* pages and cards */
-.scrim{position:fixed;inset:0;z-index:30;background:rgba(10,20,16,.74);display:flex;align-items:flex-start;justify-content:center;padding:max(8px,calc((100vh - 760px)/2)) 10px 8px}
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(10,20,16,.55)}
 .sheet{background:var(--paper);width:min(1100px,100%);height:min(760px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.5);position:relative}
-.sheet.narrow,.start .sheet{width:min(740px,100%);height:auto}
+.scrim .sheet{position:absolute;left:0;right:0;margin:0 auto;width:min(1100px,calc(100% - 20px));height:auto;max-height:calc(100% - 16px)}
+.sheet.narrow,.start .sheet{width:min(740px,100%);height:auto}.scrim .sheet.narrow{right:auto;margin:0}
+.scrim .sheet:has(.evi){width:min(100% - 20px,1300px)}.scrim .sheet:has(.evi[style*="--c:3"]){width:min(100% - 20px,900px)}.scrim .sheet:has(.evi[style*="--c:4"]){width:min(100% - 20px,1100px)}
+.when{display:none;font:400 15px/1.3 var(--read);color:var(--mute)}
+#app[inert] .speeds{opacity:.5}
 .shead{margin:0 20px;padding:12px 0 7px;border-bottom:3px double var(--ink);flex:none;display:flex;gap:10px;align-items:center}
 .shead h2{font:700 24px/1.15 var(--read);margin:0;flex:1}
 .shead .close{order:3}
 .sbody{padding:12px 20px 14px;overflow:auto;min-height:0;flex:1}
 .fam{display:flex;flex-wrap:wrap;gap:0 4px;border-bottom:2px solid var(--ink);margin:0 0 12px}.fam button{border-bottom:0;border-radius:3px 3px 0 0;background:var(--tab)}.fam button.on{background:var(--ink);color:var(--paper)}
 .merged{text-align:center;font:italic 14px var(--read);margin:-2px 0 4px}
-.replist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
+.replist{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:9px}
 .repopt{border:1px solid var(--line);background:var(--card);padding:9px 11px;font:15px/1.35 var(--read);display:flex;flex-direction:column;gap:3px}
-.repopt b{font-weight:700}.repopt>b:first-child{font-size:17px}
+.replist>.repopt{max-width:520px}.repopt b{font-weight:700}.repopt>b:first-child{font-size:17px}
 .ups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.upc{border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column}.upc.own{background:transparent}
 .uppic{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;background:var(--paper2);height:136px;overflow:hidden}.uppic img{display:block;width:100%;height:100%;object-fit:cover}.upbody{flex:1;display:flex;flex-direction:column;gap:3px;padding:8px 12px 10px}
 .upname{border:0;background:none;padding:2px 0 4px;min-height:0;text-align:left;font:700 18px/1.2 var(--read);text-decoration:underline;text-decoration-color:var(--bar);text-underline-offset:3px;text-decoration-thickness:1px}.bigfx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline}.bigfx b{font-size:22px;line-height:1.2}.bigfx span,.upw{font:15px/1.3 var(--read)}
@@ -335,8 +342,10 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 .lnote .row{margin-top:8px}
 /* small screens */
 @media(max-width:1240px){.main{grid-template-columns:250px minmax(0,1fr) 316px}.bar{gap:12px}.date{font-size:16px;min-width:138px}.speeds{grid-template-columns:repeat(7,32px)}.nums b{font-size:16px}.nums button{padding:1px 5px}.tab{padding:6px 8px;font-size:16px}.tab span{font-size:14px}.tabbar{grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,.7fr) 184px;gap:6px}}
+@media(min-width:900px) and (max-height:860px){.evi{gap:6px}.evi .step{margin-top:1px}.brief{font-size:16px}.stance{padding:6px 10px}.cards{gap:8px}.cards .card{font-size:15px;line-height:1.3;padding:7px 9px;min-height:90px}.evi[style*="--c:5"] .card,.evi[style*="--c:6"] .card{font-size:14px}.evifoot{padding:7px 0 9px}.evifoot button{min-height:38px}}
+@media(min-width:900px) and (max-width:1199px){.evi[style*="--c:5"],.evi[style*="--c:6"]{--c:4!important}}
 @media(min-width:900px) and (max-height:700px){.panel{padding:8px 12px}.tab{min-height:52px;padding-top:4px;padding-bottom:4px}.desk{gap:8px}}
-@media(max-width:899px),(max-height:520px){.bar{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.speeds{grid-column:1/-1;grid-template-columns:repeat(7,minmax(0,1fr))}.nums{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}.main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;overflow:visible;border-width:6px}.pile{max-height:none}.mapbox{flex:none}.month{flex:none}.month .log{flex:none;height:260px}.mapbox svg{height:auto;aspect-ratio:975/610}.econ{flex-wrap:wrap;margin:0;gap:4px 12px}.tabbar{grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr))}#player{grid-column:1/-1}.dept{grid-row:4}.coach{position:fixed;z-index:20}.scrim{overflow:auto}.sheet{max-height:none;height:auto}.ups,.staffrow{grid-template-columns:minmax(0,1fr)}.notyet{display:none!important}}
+@media(max-width:899px),(max-height:520px){.bar{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.speeds{grid-column:1/-1;grid-template-columns:repeat(7,minmax(0,1fr))}.nums{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}.main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;overflow:visible;border-width:6px}.pile{max-height:none}.mapbox{flex:none}.month{flex:none}.month .log{flex:none;height:260px}.mapbox svg{height:auto;aspect-ratio:975/610}.econ{flex-wrap:wrap;margin:0;gap:4px 12px}.tabbar{grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr))}#player{grid-column:1/-1}.dept{grid-row:4}.coach{position:fixed;z-index:20}.scrim{overflow:auto;padding:8px 10px}.sheet,.scrim .sheet,.scrim .sheet.narrow{position:relative;width:min(740px,100%);max-height:none;height:auto;margin:0 auto}.when{display:block}.ups,.staffrow{grid-template-columns:minmax(0,1fr)}.notyet{display:none!important}}
 </style>
 
 <div id="app"></div>
@@ -8954,6 +8963,7 @@ function render() {
   if (!S) return;
   if (!built) shell();
   document.body.dataset.era = eraOf();
+  $("#app").inert = !!sheet; /* an open window blocks the office behind it, for the keyboard too */
   people(); race(); /* both draw luck the first time they are asked: always here, always in this order, or an open tab could change the game */
   $("#mast").textContent = S.paper;
   document.querySelectorAll("[data-speed]").forEach(b => b.classList.toggle("on", +b.dataset.speed === S.speed));
@@ -9072,13 +9082,14 @@ function drawChart(k) {
   const ys = v => m.t + ih - (v - lo) / (hi - lo || 1) * ih;
   const ticks = 4, tv = Array.from({ length:ticks + 1 }, (_, i) => lo + (hi - lo) * i / ticks);
   const fmtV = v => k === "cash" || k === "profit" ? money(v) : num(v);
+  const fmtT = v => Math.abs(v) >= 1e6 ? `${v < 0 ? "-" : ""}${k === "cash" || k === "profit" ? "$" : ""}${(Math.abs(v) / 1e6).toFixed(1)}M` : fmtV(v); /* the whole figure does not fit beside the chart */
   let marks = "";
   if (stack) { marks = keys.map((g, gi) => { const top = stack.map((s, i) => `${xs(i)},${ys(s[gi])}`), bot = stack.map((s, i) => `${xs(i)},${ys(gi ? s[gi - 1] : 0)}`).reverse(); return `<polygon points="${top.join(" ")} ${bot.join(" ")}" fill="${kc[g]}" opacity=".85" stroke="#f2f0e8" stroke-width="1"/>`; }).join(""); }
   else if (lines) marks = lines.map(([n, c, v]) => `<polyline points="${v.map((x, i) => `${xs(i)},${ys(x)}`).join(" ")}" fill="none" stroke="${c}" stroke-width="2"/>`).join("");
   else if (k === "profit") { const bw = Math.max(1, iw / H.length - 1); marks = vals.map((v, i) => `<rect x="${xs(i) - bw / 2}" y="${Math.min(ys(v), ys(0))}" width="${bw}" height="${Math.abs(ys(v) - ys(0))}" fill="${v < 0 ? "#b8322a" : "#6b665a"}"/>`).join(""); }
   else { marks = `<polyline points="${vals.map((v, i) => `${xs(i)},${ys(v)}`).join(" ")}" fill="none" stroke="${"#1a1a18"}" stroke-width="2"/>${k === "sens" ? `<line x1="${m.l}" x2="${m.l + iw}" y1="${ys(40)}" y2="${ys(40)}" stroke="#c0392b" stroke-dasharray="4 4"/>` : ""}`; }
   const years = []; const step = H.length > 240 ? 10 : H.length > 96 ? 5 : 1; H.forEach((h, i) => { const yy = dt(h.d).getUTCFullYear(); if (dt(h.d).getUTCMonth() === 0 && yy % step === 0) years.push(i); });
-  box.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${CHARTS[k][0]} by month">${tv.map(v => `<line x1="${m.l}" x2="${m.l + iw}" y1="${ys(v)}" y2="${ys(v)}" stroke="#d8d3c2"/><text x="${m.l - 6}" y="${ys(v) + 4}" text-anchor="end" font-size="14" fill="#5d5a52" ${FONT}>${fmtV(v)}</text>`).join("")}${years.map(i => `<text x="${xs(i)}" y="${Hh - 8}" text-anchor="middle" font-size="14" fill="#5d5a52" ${FONT}>${dt(H[i].d).getUTCFullYear()}</text>`).join("")}${marks}<line id="xh" y1="${m.t}" y2="${m.t + ih}" stroke="#1a1a18" opacity="0"/><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" id="hit"/></svg>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${CHARTS[k][0]} by month">${tv.map(v => `<line x1="${m.l}" x2="${m.l + iw}" y1="${ys(v)}" y2="${ys(v)}" stroke="#d8d3c2"/><text x="${m.l - 6}" y="${ys(v) + 4}" text-anchor="end" font-size="14" fill="#5d5a52" ${FONT}>${fmtT(v)}</text>`).join("")}${years.map(i => `<text x="${xs(i)}" y="${Hh - 8}" text-anchor="middle" font-size="14" fill="#5d5a52" ${FONT}>${dt(H[i].d).getUTCFullYear()}</text>`).join("")}${marks}<line id="xh" y1="${m.t}" y2="${m.t + ih}" stroke="#1a1a18" opacity="0"/><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" id="hit"/></svg>`;
   $("#hit").addEventListener("mousemove", ev => { const r = box.getBoundingClientRect(), i = clamp(Math.round((ev.clientX - r.left - m.l) / iw * (H.length - 1)), 0, H.length - 1), h = H[i]; const xh = $("#xh"); xh.setAttribute("x1", xs(i)); xh.setAttribute("x2", xs(i)); xh.setAttribute("opacity", .4);
     showTip(ev, `<b>${MONTHS[dt(h.d - 1).getUTCMonth()]} ${dt(h.d - 1).getUTCFullYear()}</b><br>${k === "readers" ? G.map(g => `${GN[g]}: ${num(h.R[g])}`).join("<br>") + `<br>Out of town: ${num(h.out || 0)}<br>Total: ${num(G.reduce((t, g) => t + h.R[g], 0) + (h.out || 0))}` : k === "rivals" ? lines.map(l => `${l[0]}: ${num(l[2][i])}`).join("<br>") : fmtV(h[CHARTS[k][1]])}`); });
   $("#hit").addEventListener("mouseleave", () => { hideTip(); $("#xh").setAttribute("opacity", 0); });
@@ -9133,7 +9144,7 @@ var PEOPLE_SHEETS = {
   <p class="small muted">Reporters learn the beat they work, quickly at first and then slowly. Change the beat, and they start over with doors that don't open yet. Big stories teach the most. Experienced people look for work only a few times a year, and more often in a slump.</p>`]; },
  person: id => { people(); const r = S.staff.find(x => x.id === id); if (!r) return [true, "No longer on staff", ""]; const y = Math.floor(r.tenure / 12), ask = Math.round(wage() * worth(r)), fair = fairPay(r);
   return [true, `${esc(r.name)}, ${ageOf(r)}`, `<p style="margin:0 0 4px"><b>${typeOf(r)}</b> · ${y ? `${y} ${y > 1 ? "years" : "year"} with you` : "new here"} · ${r.wins ? r.wins + (r.wins > 1 ? " good stories · " : " good story · ") : ""}from ${esc(homeOf(r))}</p><p style="margin:0 0 8px">${esc(bioOf(r))}</p><p class="small tagl" style="margin:0 0 8px">${traitLine(r)}</p>${(r.pk || []).length ? `<p class="small" style="margin:0 0 8px">${r.pk.map(k => `<b>${CAREER[k].n}.</b> ${CAREER[k].d}`).join("<br>")}</p>` : ""}${tieLine(r) ? `<p class="small" style="margin:0 0 8px">${tieLine(r)}</p>` : ""}
-  <div class="split"><div>${skillGrid(r)}<p class="small muted" style="margin:6px 0 0">Promise: ${promise(r)}</p></div><div><p class="step">Life story</p><ul class="life">${(r.st || []).map(x => `<li><b>${dt(Math.max(0, x[0])).getUTCFullYear()}</b><span>${esc(storyText(x))}</span></li>`).join("")}</ul></div></div>
+  <div class="split life2"><div>${skillGrid(r)}<p class="small muted" style="margin:6px 0 0">Promise: ${promise(r)}</p></div><div><p class="step">Life story</p><ul class="life">${(r.st || []).map(x => `<li><b>${dt(Math.max(0, x[0])).getUTCFullYear()}</b><span>${esc(storyText(x))}</span></li>`).join("")}</ul></div></div>
   <p class="small" style="margin:12px 0 4px">Loyalty: <b>${loyOf(r)}</b>, ${LOYWORD(r)}. Earns $${r.salary} a week${deskSize() > 1.5 ? `, and the desk costs ${money(payMonth(r.salary))} a month` : ""}. Other papers would pay about $${ask}.${r.con > S.d ? ` <b>Under contract until ${fmtM(r.con)}.</b>` : ""}${r.retire ? ` <b>Retires in ${fmtM(r.retire)}.</b>` : ""}${r.trip ? ` ${esc(statusOf(r))}.` : ""}</p>${loyBar(r)}
   ${pairPick(r)}<div class="row" style="margin-top:10px">${fair > r.salary ? `<button class="primary" data-raiseto="${r.id}">Raise to $${fair}, a fair wage</button>` : ""}<button data-raise="${r.id}">Raise $1 a week</button>${r.con > S.d ? "" : `<button data-con="${r.id}" ${conBar(r) ? `disabled title="${esc(conBar(r))}"` : `title="No other paper can hire ${esc(r.name)} away while it lasts"`}>Three-year contract (${money(conCost(r))})</button>`}${S.staff.length > 1 && !r.trip ? `<button data-fire="${r.id}">${sheet.fireOk === r.id ? "Click again to let go" : "Let go"}</button>` : ""}<button data-open="staff">All staff</button></div>`]; },
  /* every question shows both answers. Raises and offers must be answered: a skipped one used to count as a refusal */
@@ -9352,6 +9363,20 @@ function openSheet(kind, arg) {
   if (!sheet) trail = []; else if (trail.length && trail[trail.length - 1].kind === kind) trail.pop(); else if (sheet.kind !== kind && !(famOf(kind) || []).some(x => x[0] === sheet.kind)) trail.push(sheet);
   sheet = { kind, arg }; drawSheet();
 }
+/* where a window goes. The top bar, with the date, always stays in view. A small window (an event, a story, a quick question) sits over the middle of the map; a page takes the space under the bar. Small screens place it with CSS instead */
+let sheetTop = null;
+function placeSheet() {
+  const s = $("#scrim"); $("#app").inert = !!sheet; if (!s || !sheet) return;
+  const w = s.querySelector(".sheet"), bar = $(".bar"), mid = $(".mid"); w.style.cssText = ""; s.style.top = "";
+  if (!bar || !mid || matchMedia("(max-width:899px),(max-height:520px)").matches) return;
+  const top = Math.max(0, bar.getBoundingClientRect().bottom), room = innerHeight - top, m = mid.getBoundingClientRect(), small = w.classList.contains("narrow");
+  s.style.top = top + "px";
+  if (small) { const wide = clamp(m.width - 48, 580, 740); w.style.width = wide + "px"; w.style.left = clamp(m.left + (m.width - wide) / 2, 8, innerWidth - wide - 8) + "px"; }
+  const h = w.offsetHeight, mid2 = small ? m.top - top + m.height / 2 : room / 2, best = !small && (w.querySelector(".fam,.tabs") || ["bureaus", "rival"].includes(sheet.kind)) ? 24 : mid2 - h / 2;
+  /* the same window keeps its place when an answer makes it longer, unless it would run off the screen. A page with tabs hangs from the top, so the tabs stay under the mouse */
+  sheetTop = clamp(sheetTop == null ? best : sheetTop, 8, Math.max(8, room - h - 8)); w.style.top = sheetTop + "px";
+}
+addEventListener("resize", () => { sheetTop = null; placeSheet(); });
 function closeSheet() { lastSheetKind = null; sheet = null; trail = []; hideTip(); const s = $("#scrim"); if (s) s.remove(); render(); }
 function backSheet() { sheet = trail.pop() || sheet; drawSheet(); }
 /* Close and Esc. A chapter's report card can't be lost by closing a page opened from it */
@@ -9359,14 +9384,18 @@ function leaveSheet() { const f = trail.find(x => FIXED.includes(x.kind)); if (f
 function drawSheet() {
   let s = $("#scrim"); if (!s) { s = document.createElement("div"); s.id = "scrim"; s.className = "scrim"; document.body.appendChild(s); }
   const [narrow, title, body] = SHEETS[sheet.kind](sheet.arg), fam = famOf(sheet.kind), old = s.querySelector(".sbody"), top = old && s.dataset.kind === sheet.kind ? old.scrollTop : 0;
-  s.dataset.kind = sheet.kind;
-  s.innerHTML = `<div class="sheet ${narrow ? "narrow" : ""}" role="dialog" aria-modal="true"><div class="shead"><h2>${title}</h2>${trail.length ? `<button data-back>Back</button>` : ""}${FIXED.includes(sheet.kind) ? "" : `<button class="close" data-close>Close</button>`}</div><div class="sbody">${fam && fam.length > 1 ? `<div class="fam" role="tablist">${fam.map(([k, l]) => `<button role="tab" data-open="${k}" class="${k === sheet.kind ? "on" : ""}" aria-selected="${k === sheet.kind}">${l}</button>`).join("")}</div>` : ""}${body}</div></div>`;
+  if (s.dataset.kind !== sheet.kind || s.dataset.small !== String(!!narrow)) sheetTop = null;
+  s.dataset.kind = sheet.kind; s.dataset.small = !!narrow;
+  s.innerHTML = `<div class="sheet ${narrow ? "narrow" : ""}" role="dialog" aria-modal="true"><div class="shead"><h2>${title}<span class="when">${fmtS(S.d)}</span></h2>${trail.length ? `<button data-back>Back</button>` : ""}${FIXED.includes(sheet.kind) ? "" : `<button class="close" data-close>Close</button>`}</div><div class="sbody">${fam && fam.length > 1 ? `<div class="fam" role="tablist">${fam.map(([k, l]) => `<button role="tab" data-open="${k}" class="${k === sheet.kind ? "on" : ""}" aria-selected="${k === sheet.kind}">${l}</button>`).join("")}</div>` : ""}${body}</div></div>`;
+  placeSheet();
   if (top) s.querySelector(".sbody").scrollTop = top;
   if (sheet.kind === "chart") drawChart(sheet.arg);
   if (sheet.kind === "economy") drawEconomy();
   if (sheet.kind !== lastSheetKind) { if (["chapterEnd","final","report"].includes(sheet.kind)) sfx("stamp"); lastSheetKind = sheet.kind; }
 }
 let lastSheetKind = null;
+/* the evidence page, for real stories and for the practice: what happened, two stances side by side, then the cards in two even rows, then the button. The window is as wide as its cards need */
+const evidence = (n, o) => { const c = clamp(Math.ceil(n / 2), 3, 6); return `<div class="evi" style="--c:${c}">${o.brief}${o.note || ""}<p class="step">1. Choose the paper's stance</p><div class="stances">${o.stances}</div>${o.extra || ""}<p class="step">${o.pick}</p><div class="cards">${o.cards}</div>${o.foot ? `<div class="evifoot">${o.foot}</div>` : ""}</div>`; };
 const chartCard = c => { if (!c.chart || !Array.isArray(c.chart.rows)) return ""; const rows = c.chart.rows.filter(r => Array.isArray(r) && typeof r[1] === "number"), mx = Math.max(...rows.map(r => r[1]), 1); return `<span class="mchart"><b>${esc(c.chart.title || "")}</b>${rows.map(r => `<span class="mrow"><span>${esc(r[0])}</span><i style="width:${r[1] / mx * 100}%"></i><span>${num(r[1])}</span></span>`).join("")}</span>`; };
 const SHEETS = {
  lead: id => { const st = ALL[id], L = S.leads.find(l => l.id === id), bk = burFor(st.city), order = sendOrder(st), free = order.filter(r => !r.trip), out = order.filter(r => r.trip), show = bk ? 1 : 3;
@@ -9381,16 +9410,13 @@ const SHEETS = {
   const stance = L.draft && L.draft.stance, picks = (L.draft && L.draft.picks) || [], max = L.digger ? 4 : 3;
   const warn = st.censor && inEspionage() ? `<div class="postal">POST OFFICE NOTICE. Under the Espionage Act, a paper that prints “${esc(st[st.censor].head)}” risks ${S.postal ? "losing its mailing privileges" : "an official warning"}.</div>` : "";
   const cru = st.crusade && S.d >= D(1898,1,1) && TRACKS[st.crusade.track] ? `<p class="small muted" style="margin:6px 0 0">Crusade issue: ${esc(TRACKS[st.crusade.track])}. “${esc(st[st.crusade.side].head)}” builds influence.</p>` : "";
-  return [false, (st.special ? `<span class="spectag">Special edition · ${esc(st.special)}</span> ` : "") + esc(st.title), `<div class="deskgrid"><div>
-   <p class="small" style="margin:0 0 8px">${esc(st.brief)} <span class="muted">Filed by ${L.src === "wire" ? "wire service" : L.src === "bureau" ? `${coverer(L) ? esc(coverer(L).name) + ", " : ""}your ${esc(burName(L.bur))} bureau` : esc(repName(L.rep))}. Deadline ${fmtS(L.deadline)}.</span></p>
-   ${!S.morgue.length && !taught() ? `<div class="lnote" style="margin-bottom:8px">Your first real editorial works like the practice: pick a side, then three cards that back it. A card marked UNCONFIRMED is a rumor. This one counts.</div>` : ""}<p class="step">1. Choose the paper's stance</p>
-   ${["A","B"].map(k => `<button class="stance ${stance === k ? "sel" : ""}" data-stance="${k}"><span class="h">${esc(st[k].head)}</span><span class="d">${esc(st[k].deck)}</span></button>`).join("")}
-   ${warn}${cru}
-   <p class="step" style="margin-top:8px">2. Pick ${max === 4 ? "3 or 4" : "3"} cards that support it (${picks.length}/${max})</p>
-   <button class="primary" style="width:100%" data-print="${id}" ${stance && picks.length >= 3 ? "" : "disabled"}>Send to press</button>
-  </div>
-  <div class="cards ${L.cards.length > 8 ? "five" : ""}">${L.cards.map((i, n) => { const c = st.cards[i], sel = picks.includes(i);
-    return `<button class="card ${sel ? "sel" : ""}" style="--r:${(n % 3 - 1) * .5}deg" data-card="${i}" ${stance ? "" : `disabled title="Choose a stance first"`} aria-pressed="${sel}">${c.r ? `<span><span class="unc">UNCONFIRMED:</span>${esc(c.t.replace("UNCONFIRMED:", ""))}</span>` : `<span>${esc(c.t)}</span>`}${c.eye ? `<span class="eye">Seen by your ${esc(burName(c.eye))} bureau</span>` : ""}${chartCard(c)}${L.hint === i ? `<span class="note">${esc((coverer(L) || { name:"Your reporter" }).name)}: this backs "${esc(st[c.s].head)}"</span>` : ""}${S.legal && c.r ? (L.bad || []).includes(i) ? `<span class="warn">Your lawyer: this one won't hold up.</span>` : `<span class="safe">Your lawyer: risky, but defensible.</span>` : ""}</button>`; }).join("")}</div></div>`]; },
+  return [false, (st.special ? `<span class="spectag">Special edition · ${esc(st.special)}</span> ` : "") + esc(st.title), evidence(L.cards.length, { brief:`<p class="brief">${esc(st.brief)} <span class="muted">Filed by ${L.src === "wire" ? "wire service" : L.src === "bureau" ? `${coverer(L) ? esc(coverer(L).name) + ", " : ""}your ${esc(burName(L.bur))} bureau` : esc(repName(L.rep))}. Deadline ${fmtS(L.deadline)}.</span></p>`,
+   note:!S.morgue.length && !taught() ? `<div class="lnote">Your first real editorial works like the practice: pick a side, then three cards that back it. A card marked UNCONFIRMED is a rumor. This one counts.</div>` : "",
+   stances:["A","B"].map(k => `<button class="stance ${stance === k ? "sel" : ""}" data-stance="${k}"><span class="h">${esc(st[k].head)}</span><span class="d">${esc(st[k].deck)}</span></button>`).join(""), extra:warn + cru,
+   pick:`2. Pick ${max === 4 ? "3 or 4" : "3"} cards that support it`,
+   foot:`<span><b>${picks.length} of ${max}</b> picked</span><button class="primary" data-print="${id}" ${stance && picks.length >= 3 ? "" : "disabled"}>Send to press</button>`,
+   cards:L.cards.map((i, n) => { const c = st.cards[i], sel = picks.includes(i);
+    return `<button class="card ${sel ? "sel" : ""}" style="--r:${(n % 3 - 1) * .5}deg" data-card="${i}" ${stance ? "" : `disabled title="Choose a stance first"`} aria-pressed="${sel}">${c.r ? `<span><span class="unc">UNCONFIRMED:</span>${esc(c.t.replace("UNCONFIRMED:", ""))}</span>` : `<span>${esc(c.t)}</span>`}${c.eye ? `<span class="eye">Seen by your ${esc(burName(c.eye))} bureau</span>` : ""}${chartCard(c)}${L.hint === i ? `<span class="note">${esc((coverer(L) || { name:"Your reporter" }).name)}: this backs "${esc(st[c.s].head)}"</span>` : ""}${S.legal && c.r ? (L.bad || []).includes(i) ? `<span class="warn">Your lawyer: this one won't hold up.</span>` : `<span class="safe">Your lawyer: risky, but defensible.</span>` : ""}</button>`; }).join("") })]; },
  quick: L => { const st = ALL[L.id], done = L.status === "printed" ? S.quick.find(q => q.id === L.id) : null;
   let opts = "", prompt = "";
   if (st.f === "hl") { prompt = st.sw ? "Pick the headline. One of these may claim more than the wire did, so check every word." : "Pick the headline. It has to fit the facts as well as the column."; if (L.order && st.sw && !L.order.includes("sw")) L.order = shuffle([...L.order, "sw"]);
@@ -9456,7 +9482,7 @@ const SHEETS = {
  savenum: () => numberPage(),
  menu: () => { const row = (k, l) => `<div class="sndrow"><button data-mtog="${k}" class="${AU.pref[k] > 0 ? "primary" : ""}" aria-pressed="${AU.pref[k] > 0}">${l}: ${AU.pref[k] > 0 ? "on" : "off"}</button><input type="range" min="0" max="1" step="0.05" data-vol="${k}" value="${AU.pref[k]}" aria-label="${l} volume"></div>`;
   return [true, "Paused", `<div class="menu"><button class="primary" data-close>▶ Back to the paper</button><p class="step" style="margin:8px 0 4px">Sound</p>${row("music", "Music")}${row("fx", "Sound effects")}<p class="small muted" style="margin:2px 0 0">Every piece of music is a real recording of a song from the era.</p><hr><div class="mgrid"><button data-open="help">How to play</button><button data-open="report">Report card</button><button data-open="morgue">Morgue (stories you ran)</button><button data-open="settings">Saving</button><button data-full>Full screen</button><button data-open="music">Song list</button><button data-open="credits">Music and picture credits</button></div><hr><label><input type="checkbox" id="ap" style="width:auto" ${S.autoPause ? "checked" : ""}> Pause automatically when news breaks or a story is filed</label><p class="small muted" style="margin:6px 0 0">Esc opens and closes this menu. Space pauses the clock. This is a ${MODES[S.mode].n} game.</p></div>`]; },
- music: () => [false, "Music", songPage()],
+ music: () => [true, "Music", songPage()],
  credits: () => [false, "Music and picture credits", `<p class="small" style="margin:0 0 8px">Every recording and picture in this game is in the public domain. All came from Wikimedia Commons.</p><table class="t"><tr><th>Where</th><th>What</th><th>Source</th></tr>${[...CREDITS, ...Object.entries(UPPIC).filter(([k]) => UPIMG[k]).map(([, p]) => ({ where:"Expansion page", what:p.cap, lic:p.lic || "Public domain", file:p.file }))].map(c => `<tr><td>${esc(c.where)}</td><td>${esc(c.what)}</td><td>${esc(c.lic)}, Wikimedia Commons: “${esc(c.file)}”</td></tr>`).join("")}</table>`],
  bureaus: k => { if (sheet && k && k !== "all") sheet.burAt = k; return bureauPage(k); },
  crusades: () => { const soft = SOFT.filter(s => S.d <= s.by || S.soft[s.id]);
@@ -9466,11 +9492,11 @@ const SHEETS = {
   ${Object.keys(TRACKS).some(crusadeBar) ? `<p class="small" style="margin:8px 0 0"><b>${Object.keys(TRACKS).filter(crusadeBar).map(t => `${esc(TRACKS[t])}: ${esc(crusadeBar(t).replace(/^./, c => c.toLowerCase()))}.`).join(" ")}</b> Your editorials are still your own.</p>` : ""}
   <p class="small" style="margin:8px 0 0">${S.crusade ? `This month's crusade: <b>${esc(TRACKS[S.crusade])}</b>. It costs about ${money((120 + allCirc() * .002) * econ.cost())} a month and moves your readers' opinions. <button data-crusade="none" class="mini">Stop crusading</button>` : "Pick one issue to crusade on. It costs money each month and shifts reader opinion: business readers dislike most crusades."}</p>`]; },
  stocks: () => { const p = dow(), v = S.stock.units * p, eq = v - S.stock.loan, step = Math.max(500, Math.round(Math.max(S.cash, 0) / 4 / 500) * 500), mm = Math.floor(marginMax() / 500) * 500, ms = Math.min(step, mm);
-  return [false, "Your broker", `<p style="margin:0 0 8px">The Dow Jones average is at <b>${p.toFixed(0)}</b>. ${S.stock.units ? `You own ${money(v)} of stock${S.stock.loan ? `, bought partly with ${money(S.stock.loan)} borrowed from your broker. Your share is ${money(eq)}` : ""}.` : "You own no stocks."}</p>
+  return [true, "Your broker", `<p style="margin:0 0 8px">The Dow Jones average is at <b>${p.toFixed(0)}</b>. ${S.stock.units ? `You own ${money(v)} of stock${S.stock.loan ? `, bought partly with ${money(S.stock.loan)} borrowed from your broker. Your share is ${money(eq)}` : ""}.` : "You own no stocks."}</p>
   <div class="row"><button data-stock="buy:${step}:1" ${S.cash < step ? "disabled" : ""}>Buy ${money(step)}</button>${S.d >= MARGIN_FROM ? `<button data-stock="buy:${ms}:4" ${ms < 500 ? "disabled" : ""}>Buy ${money(Math.max(ms, 500) * 4)} on margin (you put up ${money(Math.max(ms, 500))})</button>` : ""}<button data-stock="sell" ${S.stock.units ? "" : "disabled"}>Sell everything</button></div>
   <p class="small muted" style="margin:10px 0 0">Buying on margin means borrowing from your broker to buy more stock than you can pay for. If prices rise, you keep all the gains. If they fall far enough, the broker sells your stock to get the loan back, and your money is gone. Your broker charges 6% a year on the loan. ${S.d < MARGIN_FROM ? "Your broker starts lending for margin buying in 1924." : S.d >= SEC ? "After 1934 the new Securities and Exchange Commission limits margin buying." : mm < 500 ? "<b>Your broker won't lend you more.</b> He lends no more than your paper has in cash, or a year of its sales and ads." : `Right now he will lend you up to ${money(mm * 3)} more.`}</p>`]; },
  bank: () => { const step = Math.max(500, Math.round(Math.max(S.cash, S.safe, 0) / 4 / 500) * 500);
-  return [false, "The bank passbook", `<p style="margin:0 0 8px">In the bank: <b>${money(S.cash)}</b> (earns ${S.d >= FDIC ? "1.5" : "3"}% a year${S.d >= FDIC ? ", insured by the FDIC" : ", not insured"}). In the office safe: <b>${money(S.safe)}</b> (earns nothing).</p>${wdLeft() < Infinity ? `<p class="red" style="margin:0 0 8px"><b>Run on the banks.</b> Your bank is rationing withdrawals: you can move ${money(wdLeft())} more to the safe this month.</p>` : ""}
+  return [true, "The bank passbook", `<p style="margin:0 0 8px">In the bank: <b>${money(S.cash)}</b> (earns ${S.d >= FDIC ? "1.5" : "3"}% a year${S.d >= FDIC ? ", insured by the FDIC" : ", not insured"}). In the office safe: <b>${money(S.safe)}</b> (earns nothing).</p>${wdLeft() < Infinity ? `<p class="red" style="margin:0 0 8px"><b>Run on the banks.</b> Your bank is rationing withdrawals: you can move ${money(wdLeft())} more to the safe this month.</p>` : ""}
   <div class="row"><button data-bank="safe:${step}" ${S.cash < step ? "disabled" : ""}>Move ${money(step)} to the safe</button><button data-bank="safe:all" ${S.cash <= 0 ? "disabled" : ""}>Move it all to the safe</button><button data-bank="bank:all" ${S.safe <= 0 ? "disabled" : ""}>Put the safe back in the bank</button></div>
   <p class="small muted" style="margin:10px 0 0">Your bills are paid from the bank. If the bank runs short, money comes out of the safe automatically.${S.bankLost ? ` Bank failures have cost your paper ${money(S.bankLost)}.` : ""}</p>`]; }
 };
@@ -9483,7 +9509,7 @@ function bizRows(n, final) {
 }
 function reportCard(n, final) {
   const s = final && S.chRep[n] ? S.chRep[n] : chStats(n);
-  return `<table class="t"><tr><td>Editor</td><td class="n">${esc(S.name)}, Period ${esc(S.period)}</td></tr><tr><td>Newspaper</td><td class="n">${esc(S.paper)}</td></tr><tr><td>Chapter</td><td class="n">${n}. ${CHAPTERS[n - 1].name}</td></tr><tr><td>Stories run</td><td class="n">${s.ran} of ${s.total}</td></tr>
+  return `<table class="t rcard"><tr><td>Editor</td><td class="n">${esc(S.name)}, Period ${esc(S.period)}</td></tr><tr><td>Newspaper</td><td class="n">${esc(S.paper)}</td></tr><tr><td>Chapter</td><td class="n">${n}. ${CHAPTERS[n - 1].name}</td></tr><tr><td>Stories run</td><td class="n">${s.ran} of ${s.total}</td></tr>
   <tr><td>Editorial accuracy (cards that support the stance)</td><td class="n">${s.ed}%</td></tr><tr><td>Quick-story accuracy</td><td class="n">${s.qk}%</td></tr><tr><td>Art desk accuracy</td><td class="n">${s.ar != null ? s.ar + "%" : "—"}</td></tr><tr><td>Analyst hints used</td><td class="n">${s.hints}</td></tr>
   <tr><td>Readers · cash</td><td class="n">${final && S.chRep[n] ? `${num(S.chRep[n].readers)} · ${money(S.chRep[n].cash)}` : `${num(allCirc())} · ${money(S.cash + S.safe)}`}</td></tr><tr><td>That cash in 1877 money</td><td class="n">${money(final && S.chRep[n] ? real1877(S.chRep[n].cash, S.chRep[n].d) : real1877(S.cash + S.safe))}</td></tr>${bizRows(n, final)}${netOn() && S.num ? `<tr><td>Save number</td><td class="n allowcopy">${showNumber(S.num)}</td></tr>` : ""}<tr><td>Verification code</td><td class="n"><span class="stampmark">${final ? s.code : chStats(n).code}</span></td></tr></table><p class="small muted">Submit your name, period, chapter, the accuracy scores, and the code as your teacher directs.${final ? "" : " The code changes as you play; the one shown when the chapter ends is final."}</p>`;
 }
@@ -9600,10 +9626,9 @@ SHEETS.first = () => { const F = S.first, st = PRAC, h = F.side && st[F.side], n
       : n >= 3 ? pnote("Three cards that back your headline. That is a finished editorial.", next("print", "Send to press"))
       : n === 2 && !F.met ? pnote("One more. Before you choose, click the card marked <b>UNCONFIRMED</b> that is lit up.")
       : pnote(n ? `Good. That backs your headline. ${n === 1 ? "Two more." : "One more."}` : "Now pick three cards that back your headline.");
-    return [false, st.title, `${top}<div class="deskgrid"><div><p class="small" style="margin:0 0 8px">${esc(st.brief)}</p><p class="step">1. Choose the paper's stance</p>
-     ${["A", "B"].map(k => `<button class="stance ${F.side === k ? "sel" : ""}" data-first="side${k}" ${pick && n ? "disabled" : ""}><span class="h">${esc(st[k].head)}</span><span class="d">${esc(st[k].deck)}</span></button>`).join("")}
-     <p class="step" style="margin-top:8px">2. Pick 3 cards that support it (${n}/3)</p></div>
-     <div>${say}<div class="cards five" style="margin-top:10px">${st.cards.map((c, i) => `<button class="card ${F.picks.includes(i) ? "sel" : ""} ${pick && (F.note === "ask" ? F.at === i : n === 2 && !F.met && i === rum) ? "lit" : ""}" style="--r:${(i % 3 - 1) * .5}deg" data-first="card${i}" aria-pressed="${F.picks.includes(i)}" ${!pick || F.note === "ask" || n >= 3 && !F.picks.includes(i) ? "disabled" : ""}>${c.r ? `<span><span class="unc">UNCONFIRMED:</span> ${esc(c.t)}</span>` : `<span>${esc(c.t)}</span>`}</button>`).join("")}</div></div></div>`]; }
+    return [false, st.title, top + evidence(st.cards.length, { brief:`<p class="brief">${esc(st.brief)}</p>`, note:say,
+     stances:["A", "B"].map(k => `<button class="stance ${F.side === k ? "sel" : ""}" data-first="side${k}" ${pick && n ? "disabled" : ""}><span class="h">${esc(st[k].head)}</span><span class="d">${esc(st[k].deck)}</span></button>`).join(""), pick:`2. Pick 3 cards that support it (${n} of 3)`,
+     cards:st.cards.map((c, i) => `<button class="card ${F.picks.includes(i) ? "sel" : ""} ${pick && (F.note === "ask" ? F.at === i : n === 2 && !F.met && i === rum) ? "lit" : ""}" style="--r:${(i % 3 - 1) * .5}deg" data-first="card${i}" aria-pressed="${F.picks.includes(i)}" ${!pick || F.note === "ask" || n >= 3 && !F.picks.includes(i) ? "disabled" : ""}>${c.r ? `<span><span class="unc">UNCONFIRMED:</span> ${esc(c.t)}</span>` : `<span>${esc(c.t)}</span>`}</button>`).join("") })]; }
   if (F.s === "page") { const ran = F.picks.some(i => st.cards[i].r), up = G.filter(g => h.win[g] > 0), dn = G.filter(g => h.win[g] < 0);
     return [false, "Your front page", `${top}<div class="split"><div class="paper"><div class="masthead">${esc(S.paper)}</div><div class="dl"><span>PRACTICE EDITION, JANUARY 1877</span><span>TWO CENTS</span></div><div class="hl">${esc(h.head)}</div><div class="deck">${esc(h.deck)}</div><div class="cols"><div>${F.picks.map(i => `<p>${st.cards[i].r ? "It is reported that " + esc(st.cards[i].t.replace(/^A /, "a ")) : esc(st.cards[i].t)}</p>`).join("")}<p class="small"><i>From our correspondent, Walt Hennessey.</i></p></div><div class="side"><h4>Wanted</h4><span>Reliable newsboys, loud. Apply on Park Row.</span></div></div></div>
      <div class="result"><b>Who bought it</b>${G.map(g => `<div class="fb"><i class="sw" style="background:${GHEX[g]}"></i>${GN[g]} <b class="${h.win[g] > 0 ? "ok" : "no"}">${sgn(h.win[g])}</b></div>`).join("")}
