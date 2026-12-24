@@ -454,7 +454,8 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 #pause.on{opacity:1;visibility:visible;transition:opacity .7s ease}
 #pause .photo{position:absolute;inset:0 0 0 auto;width:66%;mix-blend-mode:screen;opacity:.34;filter:sepia(.5);-webkit-mask:linear-gradient(90deg,transparent,#000 38%);mask:linear-gradient(90deg,transparent,#000 38%)}
 #pause canvas{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1.2s ease}#pause canvas.in{opacity:1}
-.pview{position:absolute;inset:0;overflow:auto;padding:clamp(20px,7vh,64px) clamp(20px,6vw,96px);animation:pin .4s ease}@keyframes pin{from{opacity:0}}
+.pback{position:absolute;z-index:1;top:6px;left:14px;min-width:84px}#pause:is([data-kind=menu],.out,:not([data-kind])) .pback{display:none}.scrim.dark{z-index:36;background:none}.scrim.rise .sheet{animation:pin .4s ease}.scrim.gone{opacity:0;transition:opacity .28s ease}
+.pview{position:absolute;inset:0;overflow:auto;padding:max(66px,8vh) clamp(20px,6vw,96px) 20px;animation:pin .4s ease}@keyframes pin{from{opacity:0}}
 #pause.out .pview,#pause.out .photo{opacity:0;transition:opacity .4s ease}
 #pause h1{font:400 min(clamp(36px,9.2vh,72px),11vw)/1.05 "UnifrakturMaguntia",Georgia,serif;margin:0;max-width:16em;overflow-wrap:anywhere}#pause .dt{font-size:20px;color:var(--tab);margin:6px 0 0}
 #pause h2{font:700 clamp(30px,5.6vh,42px)/1.1 var(--read);margin:0 0 clamp(14px,3.5vh,28px)}
@@ -462,11 +463,11 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 #pause button:hover:not(:disabled),#pause .filebtn:hover{background:color-mix(in srgb,var(--paper) 20%,var(--night))}#pause button.ask,#pause [aria-checked=true],#pause button.ask:hover:not(:disabled),#pause [aria-checked=true]:hover:not(:disabled){background:var(--paper);color:var(--ink)}#pause button:disabled{border-color:var(--bar);color:var(--line);opacity:1;cursor:default}
 #pause :is(button,input):focus-visible,#pause .filebtn:focus-within:has(:focus-visible){outline:3px solid var(--line);outline-offset:3px}
 #pause nav{display:grid;justify-items:start;gap:4px;margin-top:clamp(16px,6vh,48px)}#pause nav button{background:none;border:0;font-size:clamp(23px,4.4vh,32px);padding:7px 16px;margin-left:-16px;transition:background .15s,color .15s}#pause nav button:is(:hover:not(:disabled),:focus-visible){background:var(--paper);color:var(--ink);outline:0}
-.slots{display:grid;gap:12px;max-width:680px}.slot{display:flex;gap:12px;align-items:center;border:1px solid var(--bar);padding:14px 16px}.slot>i{flex:none;width:26px;font:700 28px/1 var(--read)}.slot div{flex:1}.slot b,.slot span{display:block}.slot b{font-size:21px;line-height:1.2;overflow-wrap:anywhere}#pause .slot{background:rgba(15,21,18,.85)}#pause .slot span{color:var(--tab)}.slot button{min-width:104px}.home3 .slot{padding:8px 12px}
+.slots{display:grid;gap:12px;max-width:680px}.slot{display:flex;gap:12px;align-items:center;border:1px solid var(--bar);padding:14px 16px;min-height:80px}.slot>i{flex:none;width:26px;font:700 28px/1 var(--read)}.slot div{flex:1}.slot b,.slot span{display:block}.slot b{font-size:21px;line-height:1.2;overflow-wrap:anywhere}#pause .slot{background:rgba(15,21,18,.85)}#pause .slot span{color:var(--tab)}.slot button{width:116px;padding-inline:6px}.home3 .slot{padding:8px 12px;min-height:0}
 #pause .pends{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}#pause .pnum{margin:20px 0 0}.pnum b{letter-spacing:1px;margin:0 14px 0 6px}
 .pset{display:grid;grid-template-columns:minmax(0,250px) minmax(0,300px);gap:16px 20px;align-items:center;max-width:570px;font-size:21px;font-weight:700}#pause .pset label{font:inherit;margin:0}#pause .pset button{justify-self:start;min-width:84px}#pause input[type=range]{height:44px;padding:0;border:0;background:none;accent-color:var(--tab)}
 #pause :is(.numform,.pcode){max-width:480px}#pause :is(.numform,.pcode) label{font-size:18px}#pause .pcode textarea{height:90px;margin-bottom:8px}#pause .neterr{color:var(--paper)}
-@media(max-width:640px){#pause .photo{width:100%;opacity:.2;-webkit-mask:none;mask:none}#pause .slot{flex-wrap:wrap}#pause .slot div{flex:1 1 calc(100% - 38px)}#pause .slot button{flex:1}}
+@media(max-width:640px){#pause .photo{width:100%;opacity:.2;-webkit-mask:none;mask:none}#pause .slot{flex-wrap:wrap}#pause .slot div{flex:1 1 calc(100% - 38px);min-height:50px}#pause .slot button{flex:1}}
 /* The Morgue */
 .repc .ofp{grid-template-columns:minmax(0,1fr) auto}.repc .ofp b{min-width:0}.repc .ofp small{display:block;font:14px/1.3 var(--read);color:var(--mute)}.code{border:2px solid var(--ink);padding:9px 14px;background:var(--card);margin-top:6px}.code b{display:block;font:700 30px/1.2 var(--read);letter-spacing:.04em}.code small{font:14px/1.3 var(--read);color:var(--mute);display:block}.cd{font:700 17px/1 var(--read)}.past{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-top:3px double var(--ink)}.past>div{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:4px;font:14px/1.3 var(--read);color:var(--mute)}.past b{display:block;font-size:16px;color:var(--ink)}
 .flt{margin:0 0 8px;flex-wrap:wrap}.mor{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.6fr);gap:28px}.mr{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;padding:4px 2px}.mr b{display:block;font:700 15px/1.25 var(--read)}.mr small{font:14px/1.3 var(--read);color:var(--mute)}.mr:hover b{text-decoration:underline}.mq{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start}.art.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
@@ -10654,13 +10655,12 @@ var MENU_SHEETS = { help:() => helpPage(), music:() => songsPage() };
 /* its pages. The Morgue, Tutorial and the credits are ordinary windows opened from here, and Back or Esc returns */
 const PAUSE = {
   menu:() => `<h1>${esc(S.paper)}</h1><p class="dt">${fmt(S.d)}</p><nav><button data-close>Resume</button><button data-open="morgue">The Morgue</button><button data-open="help">Tutorial</button><button data-open="settings">Settings</button><button data-open="saves">Save and Load</button><button data-home>Save and Quit</button></nav>`,
-  settings:() => `<h2>Settings</h2><div class="pset">${[["music", "Music"], ["fx", "Effects"]].map(([k, l]) => `<label for="vol_${k}">${l}</label><input type="range" id="vol_${k}" min="0" max="1" step="0.05" data-vol="${k}" value="${AU.pref[k]}">`).join("")}${pswitch("full", "Full screen", !!document.fullscreenElement)}${pswitch("news", "Pause when news breaks", newsStop())}</div><div class="pends"><button data-p="credits">Credits</button>${pback}</div>`,
+  settings:() => `<h2>Settings</h2><div class="pset">${[["music", "Music"], ["fx", "Effects"]].map(([k, l]) => `<label for="vol_${k}">${l}</label><input type="range" id="vol_${k}" min="0" max="1" step="0.05" data-vol="${k}" value="${AU.pref[k]}">`).join("")}${pswitch("full", "Full screen", !!document.fullscreenElement)}${pswitch("news", "Pause when news breaks", newsStop())}</div><div class="pends"><button data-p="credits">Credits</button></div>`,
   saves:() => `<h2>Save and Load</h2><div class="slots">${isRec() ? [1, 2, 3].map(slotRow).join("") : `<div class="slot"><div><b>${esc(S.paper)}</b><span>${fmt(S.d)}</span></div></div>`}</div>
-    ${netOn() ? `<p class="pnum allowcopy">Save number <b>${showNumber(S.num)}</b> <span id="netstat" role="status">${netLine()}</span></p>` : ""}<div class="pends">${netOn() ? `<button data-open="number">Enter a number</button>` : ""}<button data-net="file">Save to a file</button><label class="filebtn">Open a file<input type="file" id="infile" accept=".txt,text/plain"></label>${netOn() ? "" : `<button data-open="code">Use a save code</button>`}</div><div class="pends">${pback}</div>`,
-  number:() => `<h2>Enter a number</h2>${openForm()}<div class="pends">${pback}</div>`,
-  code:() => `<h2>Save code</h2><div class="pcode"><label for="code">This paper's code</label><textarea id="code" readonly>${esc(exportCode())}</textarea><button data-copy>Copy code</button><label for="incode">Open another paper</label><textarea id="incode"></textarea><button data-import>Load this code</button></div><div class="pends">${pback}</div>`
+    ${netOn() ? `<p class="pnum allowcopy">Save number <b>${showNumber(S.num)}</b> <span id="netstat" role="status">${netLine()}</span></p>` : ""}<div class="pends">${netOn() ? `<button data-open="number">Enter a number</button>` : ""}<button data-net="file">Save to a file</button><label class="filebtn">Open a file<input type="file" id="infile" accept=".txt,text/plain"></label>${netOn() ? "" : `<button data-open="code">Use a save code</button>`}</div>`,
+  number:() => `<h2>Enter a number</h2>${openForm()}`,
+  code:() => `<h2>Save code</h2><div class="pcode"><label for="code">This paper's code</label><textarea id="code" readonly>${esc(exportCode())}</textarea><button data-copy>Copy code</button><label for="incode">Open another paper</label><textarea id="incode"></textarea><button data-import>Load this code</button></div>`
 };
-const pback = `<button data-p="back">Back</button>`;
 const pswitch = (k, l, on) => `<span id="sw_${k}">${l}</span><button role="switch" data-p="${k}" aria-checked="${on}" aria-labelledby="sw_${k}">${on ? "On" : "Off"}</button>`;
 
 /* whether news stops the clock. It is kept for the browser, so the start menu can change it with no paper open. Before anyone sets it there, the paper's own setting counts */
@@ -10702,16 +10702,26 @@ function plate(k) {
 }
 
 /* ---- showing and hiding ---- */
-let pauseGone = 0;
+let pauseGone = 0, windowGone = 0;
+/* Back is one button that belongs to the screen, so it stays in the top left corner whatever page or window is open. The list has none */
+function pauseBox() {
+  clearTimeout(pauseGone); clearTimeout(windowGone);
+  let e = $("#pause"); if (!e) { e = document.createElement("div"); e.id = "pause"; e.setAttribute("role", "dialog"); e.setAttribute("aria-modal", "true"); e.innerHTML = `<div class="photo"></div><button class="pback" data-p="back">Back</button>`; document.body.append(e); }
+  return e;
+}
 function showPause(k) {
-  let e = $("#pause"); if (!e) { e = document.createElement("div"); e.id = "pause"; e.setAttribute("role", "dialog"); e.setAttribute("aria-modal", "true"); e.innerHTML = `<div class="photo"></div>`; document.body.append(e); }
-  clearTimeout(pauseGone); const was = e.dataset.kind, on = e.classList.contains("on"), html = `<div class="pview">${PAUSE[k]()}</div>`, sc = $("#scrim"); if (k !== was || !on) pask = "";
+  const e = pauseBox(), was = e.dataset.kind, on = e.classList.contains("on"), html = `<div class="pview">${PAUSE[k]()}</div>`, sc = $("#scrim"); if (k !== was || !on) pask = "";
   if (k === was && on) { const f = document.activeElement, at = f && e.contains(f) && (f.id ? "#" + f.id : f.dataset.p ? `[data-p="${f.dataset.p}"]` : ""); e.querySelector(".pview").innerHTML = PAUSE[k](); if (at) e.querySelector(at)?.focus({ preventScroll:true }); return; }
   e.querySelectorAll(".pview").forEach(x => x.remove()); e.insertAdjacentHTML("beforeend", html); e.dataset.kind = k; e.setAttribute("aria-label", { menu:"Paused", settings:"Settings" }[k] || "Save and Load"); e.inert = false; $("#app").inert = true;
-  const y = S ? dt(S.d).getUTCFullYear() : 1877, p = plate(PHOTOS.find(x => y >= x[1])[0]), box = e.querySelector(".photo"); if (p && box.firstChild !== p) box.replaceChildren(p);
-  /* the window it came from stays until the dark has covered it */
-  if (sc) { sc.inert = true; pauseGone = setTimeout(() => { if (sheet && PAUSE[sheet.kind]) sc.remove(); }, 750); }
+  pausePhoto(e);
+  /* a window opened from here fades off the dark. One that was open before stays until the dark has covered it */
+  if (sc) { const dark = sc.classList.contains("dark"); sc.inert = true; sc.classList.toggle("gone", dark); windowGone = setTimeout(() => sc.remove(), dark ? 300 : 750); }
   e.offsetWidth; e.classList.add("on"); e.querySelector(".pview button,.pview input")?.focus({ preventScroll:true });
+}
+/* a window opened from here lies on the same dark screen, with the same Back */
+function holdPause() { const e = pauseBox(), on = e.classList.contains("on"); e.querySelectorAll(".pview").forEach(x => x.remove()); pask = ""; e.dataset.kind = "window"; e.inert = false; pausePhoto(e); if (!on) { e.offsetWidth; e.classList.add("on"); } }
+function pausePhoto(e) {
+  const y = S ? dt(S.d).getUTCFullYear() : 1877, p = plate(PHOTOS.find(x => y >= x[1])[0]), box = e.querySelector(".photo"); if (p && box.firstChild !== p) box.replaceChildren(p);
 }
 function hidePause() {
   const e = $("#pause"); if (!e || !e.classList.contains("on")) return; pask = ""; clearTimeout(pauseGone); e.classList.remove("on"); e.inert = true; if (!S) $("#app").inert = false;
@@ -10767,12 +10777,12 @@ function openSheet(kind, arg) {
 let sheetTop = null;
 function placeSheet() {
   const s = $("#scrim"); $("#app").inert = !!sheet; if (!s || !sheet) return;
-  const w = s.querySelector(".sheet"), bar = $(".bar"), mid = $(".mid"); w.style.cssText = ""; s.style.top = "";
+  const w = s.querySelector(".sheet"), bar = $(".bar"), mid = $(".mid"); w.style.cssText = ""; s.style.top = ""; const dark = s.classList.contains("dark"); if (dark) s.style.top = "56px";
   if (!bar || !mid || matchMedia("(max-width:899px),(max-height:520px)").matches) return;
-  const top = Math.max(0, bar.getBoundingClientRect().bottom), room = innerHeight - top, m = mid.getBoundingClientRect(), small = w.classList.contains("narrow");
+  const top = Math.max(dark ? 56 : 0, bar.getBoundingClientRect().bottom), room = innerHeight - top, m = mid.getBoundingClientRect(), small = w.classList.contains("narrow");
   s.style.top = top + "px";
   if (small) { const wide = clamp(m.width - 48, 580, 740); w.style.width = wide + "px"; w.style.left = clamp(m.left + (m.width - wide) / 2, 8, innerWidth - wide - 8) + "px"; }
-  const h = w.offsetHeight, mid2 = small ? m.top - top + m.height / 2 : room / 2, best = !small && w.querySelector(".fam,.tabs") ? 8 : mid2 - h / 2;
+  const h = w.offsetHeight, mid2 = small ? m.top - top + m.height / 2 : room / 2, best = !small && (dark || w.querySelector(".fam,.tabs")) ? 8 : mid2 - h / 2;
   /* the same window keeps its place when an answer makes it longer, unless it would run off the screen. A page with tabs hangs from the top, so the tabs stay under the mouse */
   sheetTop = clamp(sheetTop == null ? best : sheetTop, 8, Math.max(8, room - h - 8)); w.style.top = sheetTop + "px";
 }
@@ -10782,12 +10792,12 @@ function backSheet() { sheet = trail.pop() || sheet; drawSheet(); }
 /* Close and Esc. A chapter's report card can't be lost by closing a page opened from it */
 function leaveSheet() { const f = trail.find(x => FIXED.includes(x.kind)); if (f) { sheet = f; trail = []; drawSheet(); } else { resume(); closeSheet(); } }
 function drawSheet() {
-  if (PAUSE[sheet.kind]) { lastSheetKind = sheet.kind; return showPause(sheet.kind); } hidePause();
-  let s = $("#scrim"); if (!s) { s = document.createElement("div"); s.id = "scrim"; s.className = "scrim"; document.body.appendChild(s); } s.inert = false;
+  if (PAUSE[sheet.kind]) { lastSheetKind = sheet.kind; return showPause(sheet.kind); } const dark = underPause(), rise = dark && $("#pause.on")?.dataset.kind !== "window"; if (dark) holdPause(); else hidePause();
+  let s = $("#scrim"); if (!s) { s = document.createElement("div"); s.id = "scrim"; s.className = "scrim"; document.body.appendChild(s); } s.inert = false; clearTimeout(windowGone); s.className = `scrim${dark ? " dark" : ""}${rise ? " rise" : ""}`;
   const [narrow, page, body] = SHEETS[sheet.kind](sheet.arg), fam = famOf(sheet.kind), title = fam ? fam.n : page, at = sheet.kind === "rival" ? S.rvOpen : undefined, old = s.querySelector(".sbody"), top = old && s.dataset.kind === sheet.kind ? old.scrollTop : 0;
   if (s.dataset.kind !== sheet.kind || s.dataset.small !== String(!!narrow)) sheetTop = null;
   s.dataset.kind = sheet.kind; s.dataset.small = !!narrow;
-  s.innerHTML = `<div class="sheet ${narrow ? "narrow" : ""}" role="dialog" aria-modal="true"><div class="shead"><h2>${title}<span class="when">${fmtS(S.d)}</span></h2>${trail.length ? `<button data-back>Back</button>` : ""}${FIXED.includes(sheet.kind) ? "" : `<button class="close" data-close>Close</button>`}</div><div class="sbody">${fam && fam.L.length > 1 ? `<div class="fam" role="tablist">${fam.L.map(([k, l, , a]) => { const on = k === sheet.kind && a === at; return `<button role="tab" ${a ? `data-rival="${a}"` : `data-open="${k}"`} class="${on ? "on" : ""}" aria-selected="${on}">${l}</button>`; }).join("")}</div>` : ""}${body}</div></div>`;
+  s.innerHTML = `<div class="sheet ${narrow ? "narrow" : ""}" role="dialog" aria-modal="true"><div class="shead"><h2>${title}<span class="when">${fmtS(S.d)}</span></h2>${trail.length && !dark ? `<button data-back>Back</button>` : ""}${FIXED.includes(sheet.kind) ? "" : `<button class="close" data-close>Close</button>`}</div><div class="sbody">${fam && fam.L.length > 1 ? `<div class="fam" role="tablist">${fam.L.map(([k, l, , a]) => { const on = k === sheet.kind && a === at; return `<button role="tab" ${a ? `data-rival="${a}"` : `data-open="${k}"`} class="${on ? "on" : ""}" aria-selected="${on}">${l}</button>`; }).join("")}</div>` : ""}${body}</div></div>`;
   placeSheet();
   if (top) s.querySelector(".sbody").scrollTop = top;
   drawGraph();
