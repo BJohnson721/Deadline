@@ -347,7 +347,7 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 .fmot{display:grid;gap:6px;grid-auto-rows:1fr}.fmot button{font-style:italic;font-weight:400;font-size:20px}
 .ftwo{display:grid;grid-template-columns:2fr 1fr;gap:10px}
 .recpic{text-align:center}.recpic img{max-width:100%;height:clamp(120px,30vh,280px);object-fit:contain;background:#eee}.recpic .cap{margin:6px 0 0;font:15px/1.3 var(--read);color:var(--mute)}
-.fmodes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.fmodes button{text-align:left}.fmodes span{display:block;font-weight:400}
+.ftwo.one{grid-template-columns:minmax(0,1fr)}.found label.fclass{display:flex;align-items:center;gap:9px;margin:0;padding:8px 0;font-weight:400;cursor:pointer}.fclass input{width:18px;height:18px;margin:0;flex:none}
 .fvow{display:grid;grid-auto-rows:1fr;border:1px solid var(--line);background:var(--card);padding:2px 12px}
 .fvow div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);font-size:15px;line-height:1.15}.fvow div:last-child{border:0}
 .fside{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;height:100%}
@@ -371,7 +371,7 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 @media(prefers-reduced-motion:no-preference){.flipN>*{animation:flipn .22s ease-out}.flipB>*{animation:flipb .22s ease-out}}
 @keyframes flipn{from{opacity:0;transform:translateX(34px)}}@keyframes flipb{from{opacity:0;transform:translateX(-34px)}}
 @media(max-width:940px){.home{display:block}.home>.hmenu,.home>.sheet{margin:20px auto}.hmenu h1,.hmenu .by{margin-inline:0}.found{grid-template-columns:minmax(0,1fr);height:auto}.fbook{min-height:640px}.fside{height:auto}}
-@media(max-width:560px){.fg3 span{display:none}.fg3 button{font-size:15px}.frules,.fmodes{grid-template-columns:minmax(0,1fr)}.fq{grid-template-columns:minmax(0,1fr);gap:4px;padding:6px 0}.found .ftabs button{font-size:14px;padding:2px}.fpage,.fturn{padding-inline:12px}.fturn .primary{min-width:0}}
+@media(max-width:560px){.fg3 span{display:none}.fg3 button{font-size:15px}.frules{grid-template-columns:minmax(0,1fr)}.fq{grid-template-columns:minmax(0,1fr);gap:4px;padding:6px 0}.found .ftabs button{font-size:14px;padding:2px}.fpage,.fturn{padding-inline:12px}.fturn .primary{min-width:0}}
 /* small screens */
 @media(max-width:1240px){.main{grid-template-columns:250px minmax(0,1fr) 316px}.bar{gap:12px}.date{font-size:16px;min-width:138px}.speeds{grid-template-columns:repeat(7,32px)}.nums b{font-size:16px}.nums button{padding:1px 5px}.tab{padding:6px 8px;font-size:16px}.tab span{font-size:14px}.tabbar{grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,.7fr) 184px;gap:6px}}
 @media(min-width:900px) and (max-height:860px){.evi{gap:6px}.evi .step{margin-top:1px}.brief{font-size:16px}.stance{padding:6px 10px}.cards{gap:8px}.cards .card{font-size:15px;line-height:1.3;padding:7px 9px;min-height:90px}.evi[style*="--c:5"] .card,.evi[style*="--c:6"] .card{font-size:14px}.evifoot{padding:7px 0 9px}.evifoot button{min-height:38px}}
@@ -10485,7 +10485,7 @@ const savingPage = () => [false, "Menu", `${offTop(netOn() ? "Your paper saves b
 const numberPage = () => [true, "Your save number", `${numberCard(S.num)}<p class="small" style="margin:0 0 10px">You can see it again under Saving in the menu. The game saves by itself.</p><button class="primary" data-net="wrote">I wrote it down</button>`];
 const twoSaves = () => { const o = netAsk; if (!o) return savingPage(); return [true, "You have two saves", `<p style="margin:0 0 10px">There are two versions of your paper, one online and one on this computer, and only one can go to press. Pick the one to keep playing. The other will be replaced for good.</p><div class="modes"><button data-net="take"><span>Online</span>${saveOf({ paper:o.paper, d:o.day }, o.at)}</button><button data-net="keep"><span>This computer</span>${saveOf(S)}</button></div><p class="small" style="margin:10px 0 0">Not sure? <button class="linkbtn" data-net="file">Download this computer's save as a file</button> first.</p>`]; };
 /* the start screen */
-const openForm = () => `<div class="numform"><label for="sn">Save number</label><input id="sn" autocomplete="off" maxlength="16" placeholder="ABCDE-23456"><label for="snn">Your name</label><input id="snn" maxlength="40" autocomplete="off"><label for="snp">Class period (not for a Rec game)</label><input id="snp" maxlength="10" autocomplete="off"><button type="button" data-net="open" style="margin-top:8px">Open my paper</button><p id="netmsg" class="small neterr" role="alert"></p></div>`;
+const openForm = () => `<div class="numform"><label for="sn">Save number</label><input id="sn" autocomplete="off" maxlength="16" placeholder="ABCDE-23456"><label for="snn">Your name</label><input id="snn" maxlength="40" autocomplete="off"><label for="snp">Class period (for a class game)</label><input id="snp" maxlength="10" autocomplete="off"><button type="button" data-net="open" style="margin-top:8px">Open my paper</button><p id="netmsg" class="small neterr" role="alert"></p></div>`;
 const netStart = has => !netOn() ? "" : `<div id="netstart">${has && has.num ? `<p id="netstat" class="small" role="status" style="margin:0 0 6px"></p>` : ""}<details><summary>Have a save number?</summary>${openForm()}</details></div><hr>`;
 const netSay = m => { const e = $("#netmsg"); if (e) e.textContent = m; else if (m) say(m); };
 /* look for a newer save as soon as the start screen opens. Continue then opens whichever is right */
@@ -10627,7 +10627,7 @@ var RECORD_SHEETS = { report:() => reportPage(), morgue:() => storiesPage(), sma
 /* ---------- the Menu window: paused, saving, how to play, and the songs ---------- */
 const sndRow = (k, l) => `<div class="sndrow"><button data-mtog="${k}" class="${AU.pref[k] > 0 ? "primary" : ""}" aria-pressed="${AU.pref[k] > 0}">${l}: ${AU.pref[k] > 0 ? "on" : "off"}</button><input type="range" min="0" max="1" step="0.05" data-vol="${k}" value="${AU.pref[k]}" aria-label="${l} volume"></div>`;
 const bigBtn = (at, t, d, c = "") => `<button ${at} class="mb ${c}"><b>${t}</b><span>${d}</span></button>`;
-const pausedPage = () => [false, "Menu", `${offTop(`The clock is stopped at ${fmt(S.d)}.`, `This is a ${MODES[S.mode].n} game. Esc opens and closes this menu, and Space stops the clock.`)}
+const pausedPage = () => [false, "Menu", `${offTop(`The clock is stopped at ${fmt(S.d)}.`, `${isRec() ? "" : `This is a ${MODES[S.mode].n} game. `}Esc opens and closes this menu, and Space stops the clock.`)}
   <div class="mm"><section><h3>The paper</h3>${bigBtn("data-close", "Back to the paper", "Leave the menu", "primary")}${bigBtn('data-open="settings"', "Save and load", "Take the paper to another computer")}${bigBtn("data-home", "Leave for the start menu", "Your paper is saved first")}</section>
   <section><h3>Records</h3>${bigBtn('data-open="report"', isRec() ? "The paper so far" : "Report card", isRec() ? "What it has printed, earned and changed" : "Your scores and the code to hand in")}${bigBtn('data-open="morgue"', "Stories you ran", "Read any of them again")}${bigBtn('data-open="feed"', "The wire", "News and results, year by year")}</section>
   <section><h3>Sound and screen</h3>${sndRow("music", "Music")}${sndRow("fx", "Effects")}<label class="chk"><input type="checkbox" id="ap" ${S.autoPause ? "checked" : ""}> Stop the clock when news breaks or a story is filed</label><button data-full>Full screen</button></section></div>`];
@@ -11096,7 +11096,7 @@ function upgradeSheet(k) {
 function leaveGame() { save(); const go = () => location.reload(); if (netOn()) Promise.race([Promise.resolve(netTouch(1)), new Promise(r => setTimeout(r, 2500))]).then(go, go); else go(); }
 
 const H = { v:"menu" }, FPAGES = ["The past", "Positions", "House rule", "Name and motto", "Signature"];
-const freshFound = () => ({ pg:0, p:null, a:ASK.map(() => null), r:null, paper:"The Evening Clarion", m:"", nm:"", pd:"", gm:"class", warn:0 });
+const freshFound = () => ({ pg:0, p:null, a:ASK.map(() => null), r:null, paper:"The Evening Clarion", m:"", nm:"", pd:"", gm:"rec", warn:0 });
 let F0 = freshFound();
 function startScreen() { H.v = "menu"; F0 = freshFound(); homeDraw(); }
 const fbtn = (cmd, on, html, cls = "") => `<button type="button" data-f="${cmd}" aria-pressed="${!!on}"${cls ? ` class="${cls}"` : ""}>${html}</button>`;
@@ -11133,7 +11133,7 @@ const FPAGE = [
   () => `<h2>What does it believe?</h2><p class="muted">There is no right answer. The city will remember what you said.</p><div class="fqs fill">${ASK.map((q, i) => `<div class="fq" role="group" aria-label="${esc(q.t)}"><p>${q.t}</p><div class="fa4">${ANS.map((a, j) => fbtn(`a:${i}:${j}`, F0.a[i] === j, a)).join("")}</div></div>`).join("")}</div>`,
   () => `<h2>What is the rule of the house?</h2><p class="muted">Pick one. It helps you for as long as you keep it.</p><div class="frules fill">${RULES.map((r, i) => fbtn("r:" + i, F0.r === i, `<b>${r.n}</b><span class="up">▲ ${r.g}</span><span class="dn">▼ ${r.l}</span><span class="muted">Broken if ${r.b}.</span>`)).join("")}</div>`,
   () => `<h2>What goes at the top of the page?</h2><label for="pp">The name</label><div class="row" style="flex-wrap:nowrap"><input id="pp" maxlength="40" value="${esc(F0.paper)}" autocomplete="off"><button type="button" data-f="name" style="flex:none">Suggest one</button></div><label for="mo" style="margin-top:4px">The motto</label><p class="muted">It runs on every front page for sixty-four years. These suit your answers, or write your own.</p><div class="fmot fill" id="fmot"></div><input id="mo" maxlength="60" placeholder="Or write your own" value="${esc(F0.m)}" autocomplete="off" aria-label="Your own motto">`,
-  () => `<h2>Sign for it</h2><p class="muted">This is what the city will hold you to.</p><div class="fvow fill">${ASK.map((q, i) => `<div><span>${q.t}</span><b>${F0.a[i] == null ? "No answer yet" : ANS[F0.a[i]]}</b></div>`).join("")}<div><span>House rule</span><b>${F0.r == null ? "None yet" : RULES[F0.r].n}</b></div></div><div class="ftwo"><div><label for="nm">Publisher (your name)</label><input id="nm" maxlength="40" value="${esc(F0.nm)}" autocomplete="off"></div><div id="pdbox" ${F0.gm === "rec" ? "hidden" : ""}><label for="pd">Class period</label><input id="pd" maxlength="10" value="${esc(F0.pd)}" autocomplete="off"></div></div><div class="fmodes">${fbtn("gm:class", F0.gm === "class", "Class<span>Shorter, with gentler hard times.</span>")}${fbtn("gm:full", F0.gm === "full", "Full<span>Harder. A paper can close for good.</span>")}${fbtn("gm:rec", F0.gm === "rec", "Rec<span>Full, with no grades and nothing to hand in.</span>")}</div>`];
+  () => `<h2>Sign for it</h2><p class="muted">This is what the city will hold you to.</p><div class="fvow fill">${ASK.map((q, i) => `<div><span>${q.t}</span><b>${F0.a[i] == null ? "No answer yet" : ANS[F0.a[i]]}</b></div>`).join("")}<div><span>House rule</span><b>${F0.r == null ? "None yet" : RULES[F0.r].n}</b></div></div><div class="ftwo ${F0.gm === "rec" ? "one" : ""}" id="sign"><div><label for="nm">Publisher (your name)</label><input id="nm" maxlength="40" value="${esc(F0.nm)}" autocomplete="off"></div><div id="pdbox" ${F0.gm === "rec" ? "hidden" : ""}><label for="pd">Class period</label><input id="pd" maxlength="10" value="${esc(F0.pd)}" autocomplete="off"></div></div><label class="chk fclass"><input type="checkbox" id="cls" data-f="gm:tick" ${F0.gm === "class" ? "checked" : ""}><span><b>This is for a class.</b> Shorter and gentler, with a report card to hand in.</span></label>`];
 const tabsDraw = () => { $("#ftabs").innerHTML = FPAGES.map((n, i) => `<button type="button" data-f="pg:${i}" class="${pageDone(i) ? "ok" : ""}" ${i === F0.pg ? 'aria-current="page"' : ""}>${n}</button>`).join(""); };
 const mottoDraw = () => { const m = $("#fmot"); if (m) m.innerHTML = mottoes().map((t, i) => fbtn("m:" + i, F0.m === t, esc(t))).join(""); };
 function flip(dir) {
@@ -11144,7 +11144,7 @@ const goPage = n => { const o = F0.pg; if (n === o || n < 0 || n > 4) return; F0
 function foundLive() {
   tabsDraw(); mottoDraw(); $("#fside").innerHTML = foundSide(); const on = { p:F0.p, r:F0.r, gm:F0.gm };
   document.querySelectorAll(".fpage [data-f]").forEach(b => { const [k, x, y] = b.dataset.f.split(":"); if (k in on) b.setAttribute("aria-pressed", String(on[k]) === x); if (k === "a") b.setAttribute("aria-pressed", F0.a[+x] === +y); });
-  if ($("#pdbox")) $("#pdbox").hidden = F0.gm === "rec";
+  if ($("#pdbox")) { $("#pdbox").hidden = F0.gm === "rec"; $("#sign").classList.toggle("one", F0.gm === "rec"); }
   if ($("#told")) $("#told").innerHTML = pastBox(); for (const [id, k] of [["pp", "paper"], ["mo", "m"]]) if ($("#" + id) && $("#" + id).value !== F0[k]) $("#" + id).value = F0[k];
 }
 const need = t => { $("#needs").textContent = t; };
@@ -11165,7 +11165,7 @@ $("#app").addEventListener("click", ev => {
   if (k === "pg") return goPage(+x);
   if (k === "open") return openPaper();
   F0.warn = 0; need("");
-  if (k === "p") F0.p = +x; else if (k === "a") F0.a[+x] = +y; else if (k === "r") F0.r = +x; else if (k === "gm") F0.gm = x; else if (k === "m") F0.m = mottoes()[+x];
+  if (k === "p") F0.p = +x; else if (k === "a") F0.a[+x] = +y; else if (k === "r") F0.r = +x; else if (k === "gm") F0.gm = F0.gm === "class" ? "rec" : "class"; else if (k === "m") F0.m = mottoes()[+x];
   else if (k === "name") { let n; do n = PAPERS[any(PAPERS.length)]; while (n === F0.paper); F0.paper = n; }
   else if (k === "rand") { F0.p = any(PAST.length); F0.a = ASK.map(() => any(4)); F0.r = any(RULES.length); F0.paper = PAPERS[any(PAPERS.length)]; F0.m = mottoes()[any(4)]; }
   foundLive();
@@ -12150,7 +12150,8 @@ setInterval(() => { if (S && S.speed) save(); }, 20000);
 addEventListener("online", () => { if (netDirty) netTouch(1); });
 addEventListener("pagehide", () => { if (S) save(); });
 
-const MODES = { class:{ n:"Class", d:"Shorter. Fewer decisions, gentler hard times, and somebody always turns up to rescue the paper." }, full:{ n:"Full", d:"Harder. More decisions, real slumps, and nobody has to rescue you. A paper that runs out of money can close for good." }, rec:{ n:"Rec", d:"The Full game, with no grades and nothing to hand in." } };
+const MODES = { class:{ n:"Class", d:"Shorter. Fewer decisions, gentler hard times, and somebody always turns up to rescue the paper." }, full:{ n:"Full", d:"Harder. More decisions, real slumps, and nobody has to rescue you. A paper that runs out of money can close for good." } };
+/* new papers are "rec", which needs no name on screen, or "class". "full" is only for papers opened before December 24, 2026 */
 /* the first page of a new paper: the chapter's introduction */
 function firstSheet() { if (S.first) openSheet("first"); else if (S.d === 0 && !S.tutSeen.intro) { S.tutSeen.intro = 1; openSheet("chapterIntro", 1); } else if (S.done) openSheet("final"); coach(); }
 function beginGame(st) { auInit(); S = st; seed = S.seed || seed; S.speed = 0; built = false; const fresh = netBegin(); goFull(); save(); render(); if (fresh) openSheet("savenum"); else firstSheet(); }
