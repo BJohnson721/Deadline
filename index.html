@@ -346,7 +346,11 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 .frules button{text-align:left;font-weight:400;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:4px 12px}.frules b{font-size:18px}
 .fmot{display:grid;gap:6px;grid-auto-rows:1fr}.fmot button{font-style:italic;font-weight:400;font-size:20px}
 .ftwo{display:grid;grid-template-columns:2fr 1fr;gap:10px}
-.fmodes{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fmodes button{text-align:left}.fmodes span{display:block;font-weight:400}
+.recpic{text-align:center}.recpic img{max-width:100%;height:clamp(120px,30vh,280px);object-fit:contain;background:#eee}.recpic .cap{margin:6px 0 0;font:15px/1.3 var(--read);color:var(--mute)}
+.fslip{display:flex;flex-wrap:wrap;align-items:center;gap:14px;min-height:50px;padding:0 12px;border:1px solid var(--line);background:var(--card)}.found label.fclass{display:flex;align-items:center;gap:12px;flex:1 1 230px;min-width:0;margin:0;font-weight:400;line-height:1.2;cursor:pointer}
+/* the class box is a printed square, ticked in ink. The real checkbox lies over it, unseen, so keys and screen readers still work */
+.fclass{position:relative}.fclass input{position:absolute;z-index:1;left:0;width:22px;height:22px;margin:0;opacity:0;cursor:pointer}.fclass i{position:relative;flex:none;width:22px;height:22px;border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-4px}.fclass svg{position:absolute;left:-3px;top:-9px;width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:46;stroke-dashoffset:46}.fclass input:checked+i svg{stroke-dashoffset:0;transition:stroke-dashoffset .22s ease-out}.fclass input:checked+i{outline-color:transparent}.fclass:hover b{text-decoration:underline}.fclass input:focus-visible+i{box-shadow:0 0 0 3px var(--pencil)}
+#pdbox{display:flex;align-items:center;gap:8px}#pdbox[hidden]{display:none}.found #pdbox label{margin:0}#pdbox input{width:84px;height:30px;min-height:0;padding:3px 6px;border:0;border-radius:0;border-bottom:1px solid var(--ink);background:none}@media(prefers-reduced-motion:reduce){.fclass input:checked+i svg{transition:none}}
 .fvow{display:grid;grid-auto-rows:1fr;border:1px solid var(--line);background:var(--card);padding:2px 12px}
 .fvow div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);font-size:15px;line-height:1.15}.fvow div:last-child{border:0}
 .fside{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;height:100%}
@@ -370,7 +374,7 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 @media(prefers-reduced-motion:no-preference){.flipN>*{animation:flipn .22s ease-out}.flipB>*{animation:flipb .22s ease-out}}
 @keyframes flipn{from{opacity:0;transform:translateX(34px)}}@keyframes flipb{from{opacity:0;transform:translateX(-34px)}}
 @media(max-width:940px){.home{display:block}.home>.hmenu,.home>.sheet{margin:20px auto}.hmenu h1,.hmenu .by{margin-inline:0}.found{grid-template-columns:minmax(0,1fr);height:auto}.fbook{min-height:640px}.fside{height:auto}}
-@media(max-width:560px){.fg3 span{display:none}.fg3 button{font-size:15px}.frules,.fmodes{grid-template-columns:minmax(0,1fr)}.fq{grid-template-columns:minmax(0,1fr);gap:4px;padding:6px 0}.found .ftabs button{font-size:14px;padding:2px}.fpage,.fturn{padding-inline:12px}.fturn .primary{min-width:0}}
+@media(max-width:560px){.fg3 span{display:none}.fg3 button{font-size:15px}.frules{grid-template-columns:minmax(0,1fr)}.fq{grid-template-columns:minmax(0,1fr);gap:4px;padding:6px 0}.found .ftabs button{font-size:14px;padding:2px}.fpage,.fturn{padding-inline:12px}.fturn .primary{min-width:0}}
 /* small screens */
 @media(max-width:1240px){.main{grid-template-columns:250px minmax(0,1fr) 316px}.bar{gap:12px}.date{font-size:16px;min-width:138px}.speeds{grid-template-columns:repeat(7,32px)}.nums b{font-size:16px}.nums button{padding:1px 5px}.tab{padding:6px 8px;font-size:16px}.tab span{font-size:14px}.tabbar{grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,.7fr) 184px;gap:6px}}
 @media(min-width:900px) and (max-height:860px){.evi{gap:6px}.evi .step{margin-top:1px}.brief{font-size:16px}.stance{padding:6px 10px}.cards{gap:8px}.cards .card{font-size:15px;line-height:1.3;padding:7px 9px;min-height:90px}.evi[style*="--c:5"] .card,.evi[style*="--c:6"] .card{font-size:14px}.evifoot{padding:7px 0 9px}.evifoot button{min-height:38px}}
@@ -3954,12 +3958,12 @@ const econ = {
   /* what this paper pays for a ton: the market price, unless it signed a contract */
   paperBill:() => S.contract && S.contract.until > S.d ? S.contract.ton : econ.newsprint(),
   /* Class games soften every slump by a third */
-  soft:() => S.mode === "full" ? 1 : .67,
+  soft:() => fullRules() ? 1 : .67,
   cost:() => era(COST_ERA),          // departments, bureaus, upgrades, fees
   plant:() => era(PLANT_ERA),        // building, machines, plant wages
   wage:() => era(WAGE_ERA),          // going rate for reporters
   ads:(d = S.d) => econ.adCurve(YR(d)) * (1 - econ.slumpCut(d)) * econ.shocks("ads"), // advertising per reader
-  adCurve:y => { const a = lerpT(AD_ERA, y); return S.mode === "full" || y < 1929 ? a : a + (5 - a) * .33 * clamp((1941 - y) / 4, 0, 1); },
+  adCurve:y => { const a = lerpT(AD_ERA, y); return fullRules() || y < 1929 ? a : a + (5 - a) * .33 * clamp((1941 - y) / 4, 0, 1); },
   pages:() => era(PAGE_ERA),         // how thick papers are
   price:(d = S.d) => lerpT(PRICE_LEVEL, YR(d)) / 100,
   newsprint:(d = S.d) => lerpT(NEWSPRINT, YR(d)) * 20, // dollars a ton.
@@ -3986,6 +3990,375 @@ const econ = {
   dollars:(n, basis, ch) => basis === "1877" ? n * era(COST_ERA) : basis === "then" ? n * econ.size(ch) : n * econ.unit(),
   unit:() => { const B = S.books; return Math.round(Math.max(25 * era(COST_ERA), B ? (B.sales + B.ads) * .08 : 0)); }
 };
+/* ---------- the Rec game: the Full game with nothing graded ----------
+   S.mode is "rec". Money, rivals and hard times are Full's. What changes: no scores and no code to hand in, no "What really happened", and every story is a choice with consequences and no wrong answer.
+   Everything Rec does differently is here, or behind isRec(). Class and Full never read this file's numbers */
+/* The Rec game's small stories. Every one is a choice of headlines, and none of them is wrong: each says something the wire says, to somebody.
+   After the bar: who it speaks to (w workers, i immigrants, b business, r reformers), * plain, ! loud.
+   A story with one line here also offers its own plain and loud headlines from content/ch1.js to ch6.js. A story with three lines uses only these.
+   Rules: nothing the wire doesn't say, no blaming the dead, no history lesson, and no headline that is there to be avoided */
+const ANGLES = {
+/* chapter 1 */
+q_commission:["Merchants Ask Only That Somebody Be President by March|b"],
+q_hayes:["Hayes Is President, 185 to 184|*","Eight Men Outvote Seven, and Hayes Outvotes Tilden|r","The Count Is Over; Business May Resume|b"],
+q_mollies:["Detective in the Owners' Pay Was the Chief Witness|wi"],
+q_bell:["Boston Company Will Rent Talking Wires to Homes and Shops|*","A Merchant May Now Shout at His Warehouse From His Desk|b","A Teacher of the Deaf Makes the Wires Speak|r"],
+q_crazyhorse:["He Surrendered in May and Was Dead by September|r"],
+q_phonograph:["Edison Builds a Machine That Repeats What It Hears|*","It Talks! Jersey Wizard's Machine Answers Back!|!w","Clerks, Beware: A Machine That Takes Dictation|b"],
+q_silver:["Congress Passes the Silver Bill Over the President's Veto|*","More Money for the Man Who Owes It|w","A Dollar Made of Silver, and Worth Watching|b"],
+q_fever:["Who Will Nurse the Poor Who Could Not Leave Memphis?|r"],
+q_edisonco:["Morgan's Firm Puts Money Into Edison's Electric Light|*","A Lamp That Will Not Stay Lit Finds Bankers Who Will Wait|b","Gas Companies Doomed! Edison to Light Whole Districts!|!w"],
+q_calconst:["California Bars Chinese Workers From Company and State Jobs|*","Jobless Men of California Vote Themselves Protection|w","A Constitution Written Against One People|ir"],
+q_carlisle:["Old Barracks at Carlisle Opens as an Indian School|*","Children Taken Far From Home to Be Taught English|ir","A Trade and a Schoolroom for the Indian Child|b"],
+q_menlo:["Edison Lights His Laboratory and the Streets Around It|*","Night Is Abolished in One New Jersey Village|!w","What Is a Share in the Gas Company Worth This Morning?|b"],
+q_census:["Census Finds More Than Fifty Million Americans|*","Three Million of Us Came by Ship|i","Eleven Million New Customers in Ten Years|b"],
+q_garfieldwins:["Fewer Than Ten Thousand Votes: Did You Cast Yours?|wr"],
+q_redcross:["Clara Barton Founds a Society for Victims of War and Disaster|*","She Came to Antietam, and She Will Come Again|r","Old Soldiers Know Her Name|w"],
+q_garfieldshot:["He Wanted a Government Job: the Spoils System Draws Blood|r"],
+q_tuskegee:["A School for Black Teachers Opens in Alabama|*","Booker Washington Teaches Farming, Trades and Patience|b","Black Alabama Builds Its Own Schoolhouse|r"],
+q_sittingbull:["A Hundred and Eighty Hungry People Ride In From Canada|ir"],
+q_garfielddies:["Garfield Is Dead; Arthur Takes the Oath|*","Eleven Weeks of Pain End for the President|w","Can Mr. Arthur, a Machine Man, Clean the Machine?|r"],
+q_trust:["Nine Trustees Bring Order to a Quarrelsome Trade|b"],
+q_laborday:["Ten Thousand March Up Broadway for the Eight-Hour Day|*","They Gave Up a Day's Pay to Ask for a Shorter One|w","Employers Count the Empty Benches|b"],
+q_bridge:["The Brooklyn Bridge Is Open|*","Hung on Steel: a Triumph of the Mills|b","Walk to Brooklyn! It Belongs to Everybody!|!wi"],
+q_civilrights:["Turned Away at the Hotel Door, and Now at the Court's|r"],
+q_time:["Clocks Reset at Noon to Four Standard Times|*","The Railroads Now Own the Hour Too|w","At Last, a Timetable a Man Can Believe|b"],
+q_buffalo:["Hunters Report the Northern Herd Is Gone|*","The Plains Nations Have Lost Their Food|ir","The Last Hide Has Been Sold|b"],
+q_skyscraper:["Chicago Office Tower Will Hang on a Metal Frame|*","Ten Stories! Chicago Builds a Tower With No Use for Walls!|!w","More Offices on the Same Lot: Landlords Take Note|b"],
+q_cleveland:["Democrats Come In From Twenty-Eight Years in the Cold|wi"],
+q_monument:["Washington's Monument Is Dedicated at Last|*","It Took Thirty-Six Years and Two Colors of Stone|w","A Government Job, Finished Only Decades Late|b"],
+q_liberty:["Statue of Liberty Reaches the Harbor in 214 Crates|*","She Is an Immigrant Too, and Came by Ship|i","The Pedestal Is Nearly Paid For. Nearly.|w"],
+q_grant:["The Old Soldiers Fall In Once More for Grant|w"],
+q_rocksprings:["Twenty-Eight Chinese Miners Killed by the Men Beside Them|*","Burned Out and Murdered: Who Will Answer at Rock Springs?|ir","A Company Set One Low Wage Against Another|w"],
+c1_s_munn:["Court Says Illinois May Cap Grain Storage Rates|*","The Farmer Gets a Hand on the Elevator Door|r","If a State May Price Grain Bins, What Else May It Price?|b"],
+c1_s_anthony:["Senator Offers an Amendment for Woman Suffrage|*","Miss Anthony Was Arrested for This Sentence|r","No Citizen, on Account of Sex: Our Shopgirls Read It Twice|w"],
+c1_s_woolworth:["Nothing Over a Dime, and You May Touch It|wi"],
+c1_s_jacobs:["State's High Court Strikes Down the Tenement Cigar Law|*","They Will Go On Rolling Cigars Where They Sleep|r","A Workingman May Earn His Living in His Own Rooms|b"],
+c1_s_saltwar:["Texas Rangers Surrender to Townspeople at San Elizario|*","The Salt Was Free Until a Politician Claimed It|w","A Promise Made in 1848, and a Fence Around the Salt|ir"],
+c1_s_standingbear:["He Went Home to Bury His Son|w"],
+/* chapter 2 */
+c2_q_southwest:["Fire One Man and They All Go Home|w"],
+c2_q_geronimo:["Thousands of Soldiers, One Small Band, and No Last Battle|r"],
+c2_q_afl:["Craft Unions Form a Federation Under Gompers|*","A Cigar Maker Gathers Twenty-Five Trades Under One Roof|wi","One Letterhead Now Speaks for Twenty-Five Unions|b"],
+c2_q_hanged:["Four Haymarket Men Are Hanged in Chicago|*","The Police Dead Are Answered For|b","Four Ropes, and the Question of Who Threw the Bomb|wr"],
+c2_q_blizzard:["Snow Stops New York and Brings Down the Wires|*","City Buried! Wires Down and Thousands Stranded!|!w","Put the Wires Underground Before the Next One|rb"],
+c2_q_harrison:["More Votes for Cleveland, and a House for Harrison|r"],
+c2_q_landrun:["Fifty Thousand Settlers Enter Oklahoma at Noon|*","They're Off! Fifty Thousand Race for Free Land!|!wi","Unassigned Lands: Ask the Nations Who Knew Them First|r"],
+c2_q_johnstown:["The Dam Was Private. The Water Was Not.|r"],
+c2_q_hullhouse:["Two Women Open a Settlement House in Chicago|*","They Moved to the West Side on Purpose|r","The Door Is Open to the Newcomer|i"],
+c2_q_states:["Four New Stars: Two Dakotas, Montana, Washington|*","The Railroad Laid the Track and the States Followed|b","Farm Families Get Their Own Stars on the Flag|w"],
+c2_q_blytrip:["Steamships and Railroads Have Made the World Small|b"],
+c2_q_wyoming:["Wyoming Becomes the 44th State|*","In Wyoming the Women Vote, and the Sky Has Not Fallen|r","No Votes for Women, No State, Said Wyoming's Law. It Is a State|w"],
+c2_q_mississippi:["Mississippi Sets a Poll Tax and a Reading Test|*","One Man Behind a Desk Will Choose the Voters|r","Pay to Vote, Says Mississippi. Can You?|w"],
+c2_q_riis:["Reporter's Camera Goes Into the Tenements|*","Look at These Rooms, and Then at Your Own|r","We Did Not Need a Photograph; We Live There|wi"],
+c2_q_neworleans:["The Jury Cleared Them. The Mob Did Not Wait|ir"],
+c2_q_census:["Census Office Can Find No Frontier Line|*","The West Is Full. Where Does a Poor Man Go Now?|w","From Sea to Sea, and Every Mile of It for Sale|b"],
+c2_q_ellis:["New Immigrant Station Opens on Ellis Island|*","Welcome! The Harbor Has a New Front Door|i","Uncle Sam Takes Over the Counting|b"],
+c2_q_geary:["Congress Shuts Out Chinese Laborers for Ten More Years|*","One People Must Now Carry Papers|ir","Low Wages Kept Out at the Dock, Say Labor Men|w"],
+c2_q_plessyarrest:["He Bought a Ticket and Meant to Be Arrested|r"],
+c2_q_wells:["Ida B. Wells Publishes Her Findings on Lynching|*","She Went Case by Case, and She Names Them|r","Read This Pamphlet, If You Can Bear It|wi"],
+c2_q_greatnorthern:["Last Spike Driven on the Great Northern|*","Mr. Hill Reaches the Pacific|b","Workmen Beat the Cascades, and Mr. Hill Gets the Railroad|w"],
+c2_q_fair:["President Opens the Chicago Fair With One Key|*","Westinghouse Wins the Lights|b","Thousands of Electric Lights at the Touch of a Key!|!w"],
+c2_q_fongyueting:["They Refused to Carry the Papers|ir"],
+c2_q_silver:["Sound Money Men Breathe Easier; Colorado Doesn't|b"],
+c2_q_coxey:["They Walked From Ohio to Ask for Work|w"],
+c2_q_cripple:["Cripple Creek Miners Win Eight Hours at $3|*","The Militia Came, and for Once It Left the Strike Alone|w","A Governor Picks a Side in Colorado|b"],
+c2_q_laborday:["The Nation Keeps Its First Labor Day|*","The Holiday Is Ours. Now for the Eight Hours|w","A Day of Rest, Signed by Mr. Cleveland|b"],
+c2_q_knight:["Court Lets the Sugar Trust Stand, 8 to 1|*","Making Sugar Is Not Commerce. Selling It Dear Is Not a Crime|r","A Good Day for Men Who Make Things|b"],
+c2_q_incometax:["Income Tax Falls, 5 to 4|*","One Judge Saves the Rich a Tax|w","The Constitution Protects the Purse|b"],
+c2_q_atlanta:["Tuskegee's President Addresses Atlanta's Exposition|*","Cast Down Your Bucket, He Says, and Go to Work|b","Separate as the Fingers. Are We Content With That?|r"],
+c2_q_utah:["One Wife Apiece, and a Star on the Flag|w"],
+c2_q_crossofgold:["The Banks Have an Enemy, and He Has a Voice|b"],
+c2_q_rfd:["Post Office Begins Carrying Mail to the Farm Gate|*","A Letter at the Gate, and It Costs the Farmer Nothing|w","The Catalog Will Now Find Every Farm|b"],
+c2_q_mckinley:["McKinley Beats Bryan|*","Business Paid for It, and Business Got It|w","The Dollar Is Safe|b"],
+c2_q_subway:["Boston Runs Streetcars Underground|*","Boston Did It First. New York Is Still Stuck Behind a Horse|w","Clear Streets Upstairs, Fares Downstairs|b"],
+c2_s_seedbill:["Cleveland Vetoes Seed Grain for Drought-Stricken Texas|*","Ten Thousand Dollars Was Too Much for Hungry Farmers|w","The President Guards the Treasury's Door|b"],
+c2_s_nawsa:["One Society, One Demand: the Ballot|r"],
+c2_s_mulberry:["City Tears Down Mulberry Bend and Plants a Park|*","The Pen Pulled Down the Bend|r","A Park Where Our Rooms Were. And Where Are We?|i"],
+c2_s_lattimer:["They Were Walking on a Public Road|wi"],
+c2_s_basketball:["Springfield Teacher Invents an Indoor Game|*","All You Need Is a Ball and Two Peach Baskets|w","Healthy Evenings for Clerks and Factory Hands|r"],
+c2_s_kinetoscope:["Is a Nickel Peep Good for the Young?|r"],
+/* chapter 3 */
+c3_q_war:["Congress Declares War on Spain|*","WAR! Congress Turns the Guns on Spain!|!w","We Have Promised Not to Keep Cuba. Hold Us to It|r"],
+c3_q_dewey:["Now What Do We Do With Manila?|r"],
+c3_q_sanjuan:["The 9th and 10th Cavalry Were on That Hill|r"],
+c3_q_newsboys:["Two Rich Papers Quarrel With Boys Over Pennies|r"],
+c3_q_hawaiiterr:["Hawaii Becomes a Territory Under Governor Dole|*","Sugar Has a Flag Over It|b","Nobody Asked the Hawaiians|r"],
+c3_q_galveston:["Send Food, Send Water, Send Boats to Galveston|r"],
+c3_q_spindletop:["Great Oil Well Comes In Near Beaumont|*","It Won't Stop! Texas Gusher Towers Over Its Derrick!|!w","Cheap Oil Is Coming. Who Will Burn It?|b"],
+c3_q_platt:["Congress Sets Its Terms for Leaving Cuba|*","Cuba Is Free, With Conditions|r","A Naval Base Next Door, and Order in Havana|b"],
+c3_q_tenement:["New Tenements Must Have Windows, Toilets and Fire Escapes|*","A Window in Every Room!|wi","Landlords Ask Who Will Pay for the Air|b"],
+c3_q_mckinleyshot:["The Country Prays at Buffalo's Bedside|wr"],
+c3_q_watercure:["Who Gave the Order in the Philippines?|r"],
+c3_q_oregon:["Oregon Voters May Now Write Their Own Laws|*","The Bosses Have Lost Their Pencil in Oregon|r","Any Man With a Petition Can Now Make a Law|b"],
+c3_q_coal:["There Will Be Coal in the Cellar This Winter|bi"],
+c3_q_northern:["Supreme Court Breaks Up the Northern Securities Trust|*","Roosevelt Beats Morgan!|!wr","What Railroad Is Safe to Own Now?|b"],
+c3_q_dominican:["American Agents Take Over Dominican Customs Houses|*","The Creditors Will Be Paid|b","Somebody Else's Country, Our Cash Drawer|r"],
+c3_q_gorgas:["Gorgas Reports Yellow Fever Gone From the Canal Zone|*","The Men Who Dig May Live to Finish It|w","The Fever Is Beaten, and the Canal Is a Sound Bet|b"],
+c3_q_sfquake:["Whole Neighborhoods Homeless Tonight in San Francisco|ir"],
+c3_q_pfda:["Roosevelt Signs Food, Drug and Meat Laws|*","Now They Must Tell You What Is in the Bottle|wr","Honest Packers Have Nothing to Fear From a Label|b"],
+c3_q_atlanta:["Atlanta's Newspapers Printed the Rumors First|r"],
+c3_q_brownsville:["167 Men, One Shooting, and No Witness Heard in Court|r"],
+c3_q_ellis:["Ellis Island Admits a Record 11,747 in One Day|*","Eleven Thousand Hopes Come Down the Gangplank|i","Eleven Thousand Pairs of Hands for the Factories|b"],
+c3_q_panic:["Mr. Morgan Holds the Country in His Library|b"],
+c3_q_fleet:["Sixteen Battleships, and Who Asked for the Bill?|r"],
+c3_q_gentlemen:["Japan Will Stop Issuing Passports to Laborers|*","San Francisco's Schools Open the Door; the Harbor Shuts|ir","Coast Labor Men Get Their Way, Quietly|w"],
+c3_q_conservation:["Governors Meet at the White House on Saving Resources|*","Leave Some Trees for the Children|r","How Much Coal Is Left? Business Wants the Figure|b"],
+c3_q_hine:["Photographer Records Children at Work in Carolina Mills|*","Look at Their Hands|r","The Smallest Hands in the Mill, and the Smallest Pay|w"],
+c3_q_hullhouse:["Hull House Marks Its Twentieth Year|*","Thousands Learned Their English at Miss Addams's Table|i","Twenty Years of Good Works, and the Slum Is Still There|r"],
+c3_q_shirtwaist:["Low Pay and Unsafe Rooms Empty the Garment Shops|wi"],
+c3_q_mexrev:["Madero Calls Mexicans to Rise Against Díaz|*","Revolution on the Rio Grande!|!w","American Money in Mexico Has Reason to Worry|b"],
+c3_q_standard:["Supreme Court Orders Standard Oil Broken Up|*","The Octopus Is Carved!|!wr","Many Oil Companies Where There Was One; Buy or Sell?|b"],
+c3_q_factorycomm:["State Commission Will Inspect Factories|*","Come and Look at Where We Work|w","More Inspectors, More Rules, More Cost|b"],
+c3_q_titanic:["Were There Boats Enough for Everyone?|r"],
+c3_q_bullmoose:["A Split Party Is a Gift to the Democrats|b"],
+c3_q_nicaragua:["Marines Land in Nicaragua|*","Marines Guard American Loans and Railroads|b","Whose Quarrel Are the Marines Fighting?|r"],
+c3_q_suffrage:["Where Were the Police on Monday?|r"],
+c3_s_fordco:["Henry Ford and a Dozen Investors Form a Motor Company|*","A Motor Car for the Man Who Builds One|w","A Dozen Investors Bet on a Plain Car|b"],
+c3_s_millchildren:["Sixty Hours a Week, and Some Are Short a Finger|r"],
+c3_s_wright:["Ohio Brothers Report Flight in a Powered Machine|*","They Flew! Bicycle Men Leave the Ground at Kitty Hawk!|!w","Twelve Seconds in the Air. What Is It Good For?|b"],
+c3_s_nclc:["Reformers Form a National Child Labor Committee|*","One and Three-Quarter Million Children Went to Work Today|r","And What Will Their Families Eat Without the Wages?|w"],
+c3_s_portsmouth:["War Is Bad for Trade, and Peace Is Signed in a Navy Yard|b"],
+c3_s_countrylife:["Commission Reports Poor Roads and Schools in Farm Country|*","The Farm Wife's Day Has No End|r","Why the Farm Boy Moves to Town|w"],
+c3_s_johnson:["Johnson Won in the Ring. His Neighbors Paid in the Street|r"],
+c3_s_garment:["Chicago Garment Workers Walk Out Over Cut in Piece Rates|*","A Few Young Women Put Down Their Needles|wi","One Shop's Quarrel Could Stop a City's Clothing Trade|b"],
+c3_s_timesbomb:["Before You Hang Anyone, Find Out Who Did It|w"],
+c3_s_woolworthbldg:["World's Tallest Building Lights Up on Broadway|*","Built of Nickels and Dimes, and Paid For in Cash|b","Ours! New York Has the Tallest Tower on Earth!|!w"],
+c3_s_underwood:["Wilson Signs Law Cutting Tariff and Taxing Incomes|*","Make Under $3,000? You May Stop Reading|w","The Tax Collector Comes to Fifth Avenue|b"],
+c3_s_fed:["Wilson Signs Law Creating Twelve Regional Reserve Banks|*","No More Waiting on Mr. Morgan's Library|r","Bankers Get a Bank of Their Own|b"],
+c3_s_wongkimark:["Court Rules San Francisco-Born Cook Is a Citizen|*","Born Here Means American|i","The Parents May Not; the Son Already Is|r"],
+c3_s_williams:["Supreme Court Upholds Mississippi's Voting Rules|*","The Law Never Says Whom It Means|r","Could You Explain a Constitution to Keep Your Vote?|w"],
+c3_s_worldseries:["A Hundred Thousand Paid to Watch; Somebody Is Getting Rich|b"],
+c3_s_defender:["New Weekly for Black Readers Appears in Chicago|*","Three Hundred Copies and a Landlady's Kitchen|w","A Printer From Georgia Will Say What Others Won't|r"],
+c3_s_nickelodeon:["Five Cents, a Chair, and You Needn't Know English|i"],
+c3_s_muller:["Court Upholds Ten-Hour Day for Women in Oregon|*","Ten Hours Is Enough|w","Lawyer Brings Doctors Instead of Precedents, and Wins|r"],
+c3_s_angelisland:["New Immigration Station Opens on Angel Island|*","Weeks of Waiting Behind a View of the Bay|i","Officials Promise Careful Questions at the Western Gate|b"],
+/* chapter 4 */
+c4_q_ludlow:["Whose Guards Were They at Ludlow?|w"],
+c4_q_sarajevo:["Heir to Austrian Throne Shot Dead in Sarajevo|*","Vienna, Belgrade, Berlin, St. Petersburg: Watch the Alliances|br","Our Austrian and Serbian Readers Wait for News|i"],
+c4_q_panama:["Eight Thousand Miles Off the Voyage West|b"],
+c4_q_clayton:["Wilson Signs the Clayton Antitrust Act|*","A Union Is Not a Crime, and It Took a Law to Say So|w","More Rules for Honest Business to Read|b"],
+c4_q_trenches:["Trench Lines Now Run From the Sea to Switzerland|*","Every Village in Europe Has a Son in Those Ditches|i","The War Has Stopped Moving. The Orders for Shells Have Not|b"],
+c4_q_gas:["Is There Anything They Will Not Use?|r"],
+c4_q_haiti:["Marines Land in Haiti After President Is Killed|*","American Money Is Safe in Port-au-Prince|b","When Do They Come Home From Haiti?|r"],
+c4_q_kkk:["New Ku Klux Klan Announced Near Atlanta|*","The Picture House Gave Them the Idea|r","Black, Catholic, Jewish and Immigrant Readers, Take Note|i"],
+c4_q_villa:["Punish Villa, and Leave His Neighbors Alone|i"],
+c4_q_sussex:["Germany Promises to Warn Ships Before Attack|*","Peace by Promise: the Notes Have Worked|r","Shippers Will Believe It When They See It|b"],
+c4_q_bomb:["No Arrests Yet. Do Not Blame the Nearest Union Man|w"],
+c4_q_blacktom:["What Was It Doing So Close to Our Homes?|wi"],
+c4_q_adamson:["Congress Gives Railroad Men the Eight-Hour Day|*","Eight Hours! They Only Had to Threaten|w","Congress Settles a Strike With the Owners' Money|b"],
+c4_q_election:["He Kept Us Out of War. Now Keep It Up, Mr. President|ri"],
+c4_q_breaks:["There Is Still Time to Stay Out|ri"],
+c4_q_jones:["Congress Makes Puerto Ricans Citizens|*","Welcome, Fellow Citizens|i","Citizens, With No Vote in Congress|r"],
+c4_q_draft:["No Rich Man Can Buy His Way Out of This One|w"],
+c4_q_eaststl:["They Came North for Factory Jobs|r"],
+c4_q_silent:["Ten Thousand March in Silence Down Fifth Avenue|*","Mr. President, Why Not Here?|r","Drums, Feet, and Not One Word|w"],
+c4_q_russia:["Bolsheviks Seize Power in Russia|*","Bread and Peace, They Say, and the War Is Over for Them|wi","A Government Without Property: What Becomes of Our Loans?|b"],
+c4_q_storyville:["New Orleans Closes Its Vice District|*","The Doors Are Shut. The Music Has to Go Somewhere|w","The Navy Cleans Up What the City Would Not|r"],
+c4_q_rails:["The Owners Will Be Paid Rent, They Hope|b"],
+c4_q_fourteen:["Wilson Lays Out Fourteen Points for Peace|*","Your Old Country May Get a Flag of Its Own|i","A League to End This Kind of Thing|r"],
+c4_q_sedition:["We Have Read the New Law, and Will Be Careful What We Say|r"],
+c4_q_belleau:["Three Weeks, One Forest, and Ten Thousand Casualties|r"],
+c4_q_flu:["Stay Home, Philadelphia, and So Should We|r"],
+c4_q_18th:["Nebraska Makes It 36, and the Country Goes Dry|*","Last Call! One Year Left!|!wi","The Saloon Is Beaten|r"],
+c4_q_seattle:["Sixty Thousand Out, and the Hospitals Are Staffed|w"],
+c4_q_hellfighters:["Black Veterans Come Home. To What?|r"],
+c4_q_redsummer:["Witnesses Named a Man. The Policeman Shook His Head|r"],
+c4_q_police:["The Police Asked for a Union and Got the State Guard|w"],
+c4_q_palmer:["Where Were the Warrants, Mr. Palmer?|ir"],
+c4_q_league:["Senate Rejects the Treaty for the Last Time|*","Seven Votes Short of a League|r","We Won the War and Kept Our Hands Free|b"],
+c4_q_wallst:["The Noon Crowd Paid for It|w"],
+c4_q_harding:["Business Has Its Man in the White House|b"],
+c4_s_ftc:["Wilson Signs Law Creating a Federal Trade Commission|*","Somebody Will Now Read the Advertisements|r","Five Men to Decide What Is Fair|b"],
+c4_s_nps:["New Federal Bureau Will Run the National Parks|*","Yellowstone Belongs to You|w","Saved, and Unimpaired, We Hope|r"],
+c4_s_keating:["Mill Owners Say Washington Has No Business Here|b"],
+c4_s_piggly:["The Grocer Fires His Clerks and Hires His Customers|w"],
+c4_s_coastcall:["Bell and Watson Talk From New York to San Francisco|*","Close the Deal From Coast to Coast by Lunch|b","Hello, Frisco! Voices Leap 3,400 Miles!|!w"],
+c4_s_porvenir:["They Were Farmers, Say the Families|i"],
+/* chapter 5 */
+c5_q_harding:["Good-bye to Crusades|b"],
+c5_q_quota21:["New Law Limits Immigrants by Nation|*","If Your Mother Is Still in Naples, Read This|i","Fewer Arrivals, Fewer Men at the Gate for Your Job|w"],
+c5_q_tulsa:["White Mob Burns Tulsa's Greenwood; Dozens Dead|*","They Had Built Banks, Theaters and Stores|r","Thousands Homeless in Tulsa Tonight; Where to Send Help|wi"],
+c5_q_naval:["Hughes Proposes That Navies Scrap Dozens of Warships|*","Sink Them All, and Save the Taxes|b","The Man Who Sank More Ships Than Any Admiral|r"],
+c5_q_sheppard:["Doctors and Taxpayers Ask Where It Ends|b"],
+c5_q_dyer:["The Senate Is Next, and It Has Not Promised|r"],
+c5_q_lincoln:["Lincoln Memorial Is Dedicated|*","At Lincoln's Feet, a Separate Section for Black Guests|r","A Marble President for the Old Soldiers|w"],
+c5_q_radio:["Ten Minutes of Real Estate: Is Nothing Free?|r"],
+c5_q_tariff:["Harding Signs Law Raising Tariffs|*","Protection for American Mills|b","The Tariff Goes Shopping With You|w"],
+c5_q_ozawa:["Supreme Court Bars Japanese From Citizenship|*","Twenty-Eight Years an American, Until Yesterday|i","Nine Judges Define White|r"],
+c5_q_yankee:["Boston Sold Him. Boston Watched|w"],
+c5_q_garvey:["Jury Convicts Garvey of Mail Fraud|*","Harlem Bought His Ships and Still Believes in Him|r","Read the Prospectus Before You Buy the Boat|b"],
+c5_q_coolidge:["A Quiet Man, a Farmhouse, and a Steady Market|b"],
+c5_q_citizenship:["American Indians Are Made Citizens|*","The First Americans Are Admitted|r","Citizens, If Their States Will Let Them Vote|i"],
+c5_q_klanbake:["Say Its Name, Democrats|ir"],
+c5_q_leopold:["Would Two Poor Boys Have Had Mr. Darrow?|w"],
+c5_q_ma:["Mr. Ferguson May Not Run. Mrs. Ferguson Has Won|r"],
+c5_q_gatsby:["Fitzgerald Publishes a Novel of Long Island|*","Is This What We Fought For? A Young Man's Book|r","We Know That Party. We Have Parked the Cars|w"],
+c5_q_klanmarch:["They Marched With Their Faces Bare, and We Looked|ir"],
+c5_q_stephenson:["Indiana Klan Leader Convicted of Murder|*","He Preached Virtue, and Madge Oberholtzer Is Dead|r","Klan Boss Guilty! Ruler of Indiana Falls!|!wi"],
+c5_q_mellon:["Coolidge Signs Income Tax Cut|*","Mr. Mellon Helps Those Who Have Helped Themselves|w","More Money to Invest|b"],
+c5_q_ederle:["A New York Girl Did It Two Hours Faster Than Any Man|wi"],
+c5_q_miami:["Hurricane Strikes a Falling Florida Land Market|*","The Lot You Bought by Mail Is Under Water|w","What the Boom Began, the Wind Finished|b"],
+c5_q_farm:["Prices Are Not a Government's Business, Says Coolidge|b"],
+c5_q_flood:["Mississippi Flood Drives Hundreds of Thousands From Homes|*","Mr. Hoover Will Handle It|b","Seven States Under Water, and the Poorest Lowest Down|r"],
+c5_q_execution:["Massachusetts Executes Sacco and Vanzetti|*","The World Protested, and Boston Went Ahead|ir","The Case Is Closed|b"],
+c5_q_jazzsinger:["Theater Musicians Hear It Too, and Count Their Jobs|w"],
+c5_q_earhart:["Two Men Flew. She Was the Passenger. Next Time?|r"],
+c5_q_kellogg:["Fifteen Nations Sign Pact Against War|*","Peace, Signed and Sealed|r","No War, They Promise. Nobody Asked Who Will Check|b"],
+c5_q_hoover:["Al Smith of the East Side Went Further Than Any of Us|i"],
+c5_q_margin:["Loan Rates Touch 20 Percent and Stocks Fall|*","If You Owe Your Broker, Sit Down First|w","A Shakeout, Say the Brokers, and a Healthy One|b"],
+c5_q_peak:["How Much of It Was Borrowed?|r"],
+c5_s_rhapsody:["Gershwin Plays His New Piece at Aeolian Hall|*","Jazz Puts On a Dinner Jacket|b","It Came From Our Streets, and Now They Clap for It|wi"],
+c5_s_nbc:["One Announcement, Heard From Here to Kansas City|b"],
+c5_s_lulac:["Latin American Citizens Form a League in Texas|*","No Mexicans Allowed, Say the Signs. See You in Court|i","Citizens First: a New League Takes On the Schools|r"],
+/* chapter 6 */
+c6_q_bottom:["Hold On to What You Have, If You Have It|b"],
+c6_q_tariff:["American Jobs First, Say the Bill's Friends|w"],
+c6_q_scottsboro:["Eight Lives, and a Trial That Took a Day|r"],
+c6_q_capone:["They Could Not Prove the Bodies, So They Added Up the Books|r"],
+c6_q_rfc:["Hoover Signs Law Creating Lending Agency|*","Loans for Banks. And for the Man in the Bread Line?|w","Washington Shores Up the Banks|b"],
+c6_q_lindbergh:["Every Mother in New York Checked the Window Last Night|wi"],
+c6_q_hunger:["They Asked Ford for Work|w"],
+c6_q_fdrwins:["What Will He Do, and Will He Do It to Business?|b"],
+c6_q_inaug:["Roosevelt Takes Office as Banks Close|*","Nothing to Fear, He Says, but Fear|w","Will He Open the Banks?|b"],
+c6_q_reopen:["Banks Reopen in Many Cities|*","They Are Putting It Back!|!w","Inspected, Approved, Open|b"],
+c6_q_tva:["Law Creates a Tennessee Valley Authority|*","Light for the Hills|w","The Government Goes Into the Power Business|b"],
+c6_q_repeal:["Back to Work for Brewers, Barmen and Bottlers|wi"],
+c6_q_fdic:["Bank Deposits Now Insured Up to $2,500|*","You May Take It Out of the Mattress|wi","Sound Banks Will Pay for the Shaky Ones|b"],
+c6_q_sec:["New Commission Will Police Stock Sales|*","Now They Have to Tell the Truth|w","Will Honest Paper Sell Better? Wall Street Waits|b"],
+c6_q_ira:["Law Ends the Sale of Reservation Land to Outsiders|*","The Land Stays With the Tribes|r","Washington Changes Its Mind About the Indian Again|i"],
+c6_q_sfstrike:["A Whole City Stops for Two Dead Dockworkers|w"],
+c6_q_wpa:["New Agency Will Hire the Jobless for Public Works|*","A Paycheck Beats a Handout|w","And Who Will Pay for the Shovels?|b"],
+c6_q_schechter:["Brooklyn Chickens Come Home to Roost in Washington|b"],
+c6_q_wagner:["Roosevelt Signs the Wagner Labor Act|*","They Can't Fire You for It Anymore|w","Employers Must Now Bargain by Law|b"],
+c6_q_long:["Louisiana's Poor Have Lost Their Loudest Voice|w"],
+c6_q_owens:["So Much for the Theory, Says the Stopwatch|r"],
+c6_q_flint:["General Motors Recognizes the Auto Workers|*","They Sat Down and Won!|!w","Forty-Four Days Without a Car Off the Line|b"],
+c6_q_newlondon:["Who Checks the Pipes in Your Child's School?|r"],
+c6_q_hindenburg:["Would You Still Buy a Ticket?|b"],
+c6_q_memorial:["They Brought Their Families to the March|w"],
+c6_q_panay:["What Is a Gunboat of Ours Doing on the Yangtze?|r"],
+c6_q_flsa:["Law Sets a Minimum Wage of 25 Cents an Hour|*","Two Bits an Hour, and It's the Law|w","What It Will Cost the Small Employer|b"],
+c6_q_kristall:["Our Readers Have Family There|i"],
+c6_q_anderson:["Marian Anderson Sings to 75,000 at Lincoln Memorial|*","No Wall Could Have Held Them|r","She Sang, and Seventy-Five Thousand Stood Still|wi"],
+c6_q_grapes:["Steinbeck Publishes a Novel of Oklahoma Migrants|*","The Joads Are on the Road, and We Have Met Them|w","A Book California's Growers Will Not Enjoy|r"],
+c6_q_poland:["Keep Our Boys Out of It|r"],
+c6_q_france:["Britain Stands Alone. How Long Do We Watch?|bi"],
+c6_q_draft:["Men 21 to 35 Must Register for the Draft|*","Your Number, Please|w","A Draft in Peacetime. Whose War Is It For?|r"],
+c6_q_third:["Two Terms Were Enough for Washington|b"],
+c6_q_freedoms:["Roosevelt Names Four Freedoms|*","The Fourth One Is Supper|w","Words Worth Arming For|r"],
+c6_q_8802:["Order Bans Discrimination in Defense Industries|*","Randolph Asked, and Organized, and Got It|r","A Defense Job, and Nobody May Say You Can't|w"],
+c6_q_freeze:["Roosevelt Freezes Japan's Money|*","No Cash, No Oil|b","A Pen Can Start a War Too|r"],
+c6_s_unemployday:["They Asked City Hall for Work|w"],
+c6_s_farmholiday:["Iowa Farmers Block Roads and Turn Back Trucks|*","It Costs Them More to Raise It Than We Pay|w","Milk in the Ditch, and Hungry Children in Town|r"],
+c6_s_harlemriot:["Harlem May Shop There but May Not Work There|r"],
+c6_s_myday:["Mrs. Roosevelt Will Write a Daily Column|*","The First Lady Joins the Working Press|w","Women Reporters Only, Gentlemen|r"],
+c6_s_moderntimes:["Chaplin Returns in a Picture About a Factory|*","Every Man on the Line Will Know That Wrench|w","Mr. Chaplin Is Rude About Efficiency|b"],
+c6_s_rea:["The Power Companies Said It Wouldn't Pay|r"],
+c6_s_cantHappen:["Federal Theatre Opens One Play in Twenty Cities at Once|*","A Dictator in America? Only on the Stage, So Far|r","Your Taxes Raise the Curtain|b"],
+c6_s_life:["Pictures Sell. This Office Has Noticed|b"],
+c6_s_snowwhite:["Disney's Feature Cartoon Opens to Cheers|*","For a Quarter, an Evening Without the Bills|w","They Called It Folly. Count the Quarters|b"],
+c6_s_recession:["Roosevelt Asks Billions as Jobs Vanish Again|*","Four Million More Out of Work|w","He Balanced the Budget, and Look|r"],
+c6_s_cashcarry:["Congress Lifts the Arms Embargo|*","Cash Down, and Bring Your Own Boat|b","It Is Still Selling Guns|r"],
+c6_s_nylon:["Made in a Laboratory, and Not in Japan|b"],
+c6_s_flyingtigers:["American Volunteer Fliers Train in Burma|*","Sharks' Teeth Over Burma!|!w","Volunteers, With Washington Looking the Other Way|r"],
+c6_s_pecan:["What Your Pecan Pie Costs in San Antonio|r"],
+c6_s_louis:["Joe Louis Knocks Out Schmeling in One Round|*","Two Minutes! Louis Flattens Schmeling!|!wi","Two Minutes Settle a Question Berlin Raised|r"],
+};
+const isRec = () => !!S && S.mode === "rec";
+/* the rules a Class game softens: true in Full and in Rec */
+const fullRules = () => S.mode !== "class";
+/* card: credibility for each card that backs the headline, argues the other side, or only describes. force: how much each one adds to the argument, which decides the readers it wins and how hard it pushes a crusade.
+   lean: how strongly a small headline speaks to its readers, and what it costs with the rest. plain, warm, loud: credibility. pic: what a picture is worth */
+const RECN = { card:{ sup:1.2, opp:2.6, neu:1.5 }, force:{ sup:1, opp:.35, neu:.45 }, push:{ sup:1, opp:-.5, neu:0 }, lean:7, off:-2, plain:2, warm:.8, loud:-1.5, pic:.6 };
+
+/* ---- small stories: three headlines each ---- */
+const ANGLEG = { w:"workers", i:"immigrants", b:"business", r:"reformers" };
+function anglesOf(st) {
+  const own = (ANGLES[st.id] || []).map(t => { const [h, k = ""] = t.split("|"); return { h, k }; });
+  return st.f === "hl" ? [{ h:st.ok, k:"*" }, { h:st.sens, k:"!" }, ...own] : own;
+}
+const angleTo = a => Object.keys(ANGLEG).filter(c => a.k.includes(c)).map(c => ANGLEG[c]);
+const groupsSaid = L => andList(L.map((g, i) => i ? GN[g].toLowerCase() : GN[g]));
+const angleSay = a => { const t = angleTo(a); return [a.k.includes("*") ? "Plain. Builds credibility" : a.k.includes("!") ? "Loud. Builds sensation, costs a little credibility" : "", t.length ? `Speaks to ${groupsSaid(t).replace(/^./, c => c.toLowerCase())}` : ""].filter(Boolean).join(". "); };
+function answerAngle(L, i) {
+  const st = ALL[L.id], rep = coverer(L), a = anglesOf(st)[i], to = angleTo(a), loud = a.k.includes("!"), plain = a.k.includes("*"), hk = heatK(st), h = heatOf(st), wk = L.src === "wire" ? .5 : 1;
+  const lean = to.length ? Object.fromEntries(G.map(g => [g, to.includes(g) ? RECN.lean : RECN.off])) : null;
+  if (loud) { yrec(1.5); addSens(7, 6); S.O.business = clamp(S.O.business - 1, -50, 50); S.O.reformers = clamp(S.O.reformers - 1, -50, 50); }
+  if (rep && rep.type === "sensational") addSens(3, 4);
+  for (const g of to) S.O[g] = clamp(S.O[g] + .5, -50, 50);
+  const gains = gainReaders((70 + circ() * .025) * hk, lean, 1, { wire:L.src === "wire", sensational:loud || rep && rep.type === "sensational", hype:loud ? 1 + (5 - h) * .2 : 1, photo:rep && rep.type === "photographer" && S.halftone, rep });
+  addCred(loud ? RECN.loud : (plain ? RECN.plain : RECN.warm) * wk * (.5 + hk / 2), 6, loud ? 1 : undefined);
+  S.mPrinted = (S.mPrinted || 0) + 1;
+  if (rep) { rep.wins++; rep.loyalty = clamp(rep.loyalty + 1, 0, 100); storyDone(rep, st, false); }
+  L.status = "printed"; const q = { id:L.id, ch:st.ch, d:S.d, res:loud ? "sens" : "ok", choice:i, gains }; S.quick.push(q);
+  if (S.tut === 4) S.tut = 5;
+  save(); return q;
+}
+/* the page for a small story: the wire, the three headlines, and what the chosen one did */
+function anglePage(L) {
+  const st = ALL[L.id], done = L.status === "printed" ? S.quick.find(q => q.id === L.id) : null, past = L.past, A = anglesOf(st), more = st.art && IMGS[st.art] && !S.art.some(a => a.k === st.art);
+  const gl = done ? G.filter(g => done.gains[g]).map(g => `${GN[g]} ${sgn(done.gains[g])}`).join(", ") : "";
+  return [true, esc(ttl(L.id)), `${st.wire ? `<div class="wirecopy">${esc(st.wire)}</div>` : ""}<p class="step" style="margin:9px 0 0">${done ? "What we printed" : "What does our headline say?"}</p><div class="opts">${A.map((a, i) => `<button class="opt ${done && done.choice === i ? "sel" : ""}" data-qa="${i}" ${done ? "disabled" : ""}>${esc(a.h)}<small class="lockwhy">${angleSay(a)}</small></button>`).join("")}</div>
+  ${done && !past ? `<div class="feedback">${gl ? `<b>New readers next month:</b> ${gl}.` : "No new readers this time."}${allCirc() >= pressCap() * .98 ? ` <span class="no">Your press is full, so new readers can't get a copy. Add press capacity under Expansion.</span>` : ""}<div class="row" style="margin-top:8px"><button class="primary" data-after="${L.id}">${more ? "Next: the picture" : "Done"}</button></div></div>` : ""}`];
+}
+
+/* ---- big stories: any card may run. What the mix does ---- */
+/* sup, opp, neu: how many cards of each kind */
+const recForce = (sup, opp, neu) => (sup * RECN.force.sup + opp * RECN.force.opp + neu * RECN.force.neu) / Math.max(1, sup + opp + neu) * Math.min(1, (sup + opp + neu) / 3);
+const recPush = (sup, opp, neu) => Math.max(0, sup * RECN.push.sup + opp * RECN.push.opp + neu * RECN.push.neu) / Math.max(1, sup + opp + neu);
+/* cards for the other side bring in some of the readers who like the other headline */
+function recLean(st, stance, opp, n) { const a = st[stance].readers || {}, b = st[stance === "A" ? "B" : "A"].readers || {}, w = opp / Math.max(1, n) * .6; return Object.fromEntries(G.map(g => [g, (a[g] || 0) * (1 - w) + (b[g] || 0) * w])); }
+const recMix = ed => ed.opp >= ed.sup && ed.opp ? "Mostly their side" : ed.opp ? "Both sides heard" : ed.neu >= ed.sup ? "Mostly color" : ed.neu ? "A case, with color" : "One side, hard";
+const recCard = (ed, i) => { const c = ALL[ed.id].cards[i]; return c.s === "N" ? "Color. It argues nothing, and careful readers like it." : c.s === ed.stance ? c.r ? "Makes our case, if it's true. It sells, and it adds sensation." : "Makes our case." : c.r ? "The other side's rumor. It adds sensation." : "Gives the other side its say. A weaker argument, and a more trusted paper."; };
+const recResult = ed => `<div class="stat"><div>The argument<strong style="font-size:18px">${recMix(ed)}</strong></div><div>New readers<strong>${sgn(G.reduce((t, g) => t + ed.gains[g], 0))}</strong></div><div>Credibility<strong>${ed.rum ? "Shaky" : ed.opp ? "Rising fast" : "Rising"}</strong></div></div>
+   ${ed.picks.map(i => { const t = ALL[ed.id].cards[i].t.replace("UNCONFIRMED: ", ""); return `<div class="fb">${esc(t.slice(0, 80))}${t.length > 80 ? "…" : ""} <i>${recCard(ed, i)}</i></div>`; }).join("")}`;
+
+/* ---- the picture: how much room it gets ---- */
+const spaceAd = () => nice(econ.unit() * .3);
+const RECPIC = [
+  { n:"Run it across the page", s:"Workers and immigrants buy it for the picture. Adds sensation", done:"Across the page" },
+  { n:"Run it small, beside the story", s:"Readers can see for themselves. Builds credibility", done:"Beside the story" },
+  { n:"Leave it out, and sell the space", s:"An advertiser takes the corner", done:"Left out" }];
+const recArt = a => [true, "The picture desk", `<p style="margin:0 0 8px">The engraver has a picture for <b>${esc(ALL[a.next].title)}</b>. How much of the page does it get?</p><div class="recpic"><img src="${imgSrc(a.k)}" alt="${esc(IMGS[a.k].cap)}"><p class="cap">${esc(IMGS[a.k].cap)}</p></div><div class="opts">${RECPIC.map((o, i) => `<button class="opt" data-artsize="${i}">${o.n}<small class="lockwhy">${o.s}${i === 2 ? ` (+${money(spaceAd())})` : ""}</small></button>`).join("")}</div>`];
+function placeArt(k, size) {
+  const n = unitReaders() * RECN.pic; S.art.push({ k, pick:k, right:true, size, d:S.d, ch:S.ch });
+  if (size === 0) { S.P.workers += Math.round(n); S.P.immigrants += Math.round(n); addSens(3, 4); toast("The picture runs across the page. People who can't read the story buy the paper anyway."); }
+  if (size === 1) { addCred(1.5, 6); toast("The picture runs beside the story, about the size of a playing card."); }
+  if (size === 2) { const c = spaceAd(); S.cash += c; toast(`The picture stays in the drawer, and an advertiser pays ${money(c)} for the corner.`); }
+  save();
+}
+
+/* ---- the record of the paper, where Class and Full have a report card ---- */
+const recCount = f => ({ M:S.morgue.filter(f), Q:S.quick.filter(f) });
+function recTraits(f) {
+  const { M, Q } = recCount(f), A = Q.map(q => (anglesOf(ALL[q.id] || {})[q.choice] || { k:"" }).k), said = {}; for (const k of A) for (const c in ANGLEG) if (k.includes(c)) said[ANGLEG[c]] = (said[ANGLEG[c]] || 0) + 1;
+  const top = Object.entries(said).sort((a, b) => b[1] - a[1])[0];
+  return { M, Q, fair:M.filter(e => e.opp).length, hardL:M.filter(e => e.sup === e.picks.length).length, rum:M.reduce((t, e) => t + (e.rum || 0), 0), loud:A.filter(k => k.includes("!")).length, plain:A.filter(k => k.includes("*")).length, top:top ? top[0] : null, topN:top ? top[1] : 0 };
+}
+const recFigs = t => figs([["Editorials", t.M.length || "None yet", t.M.length ? `${t.hardL} argued one side, ${t.fair} gave both` : "No big story yet"], ["Small stories", t.Q.length || "None yet", t.Q.length ? `${t.plain} plain, ${t.loud} loud` : "No small story yet"], ["We spoke most to", t.top ? GN[t.top] : "Nobody yet", t.top ? `in ${many(t.topN, "headline")}` : "Every headline speaks to somebody"], ["Rumors", t.rum, "printed as news"]], 4);
+function recReport() {
+  const C = CHAPTERS[S.ch - 1], inCh = e => (e.ch || 1) === S.ch, st = (S.chStart || {})[S.ch], g = st && st.readers ? Math.round((allCirc() - st.readers) / st.readers * 100) : null, f = (l, sub, v) => `<div class="ofp"><span>${l}${sub ? `<small>${sub}</small>` : ""}</span><b>${v}</b></div>`, old = Object.keys(S.chRep).map(Number).sort(), t = recTraits(inCh), ch = S.div.slice().reverse();
+  return [false, "Records", `${offTop(`${esc(S.paper)} has printed ${many(S.morgue.length + S.quick.length, "story", "stories")}.`, `This is chapter ${S.ch}, ${C.name}. ${esc(S.name)}, publisher. ${fmt(S.d)}.`)}
+  ${recFigs(t)}
+  <div class="ofneed half repc"><div><h3>The business</h3>${f("Readers", g == null ? "" : g ? `${g > 0 ? "Up" : "Down"} ${Math.abs(g)}% this chapter` : "The same as when the chapter began", num(allCirc()))}${f("Cash", S.d > 365 ? `${mny(real1877(S.cash + S.safe))} in 1877 money` : "", mny(S.cash + S.safe))}${f("Place on Park Row", "", `${race().findIndex(p => p.me) + 1} of ${race().length}`)}${f("Stories taken back", "", (S.retN || {})[S.ch] || 0)}${(S.expN || {})[S.ch] ? f("Caught taking a bribe", "", S.expN[S.ch]) : ""}</div>
+  <div><h3>What the paper has changed</h3>${ch.length ? ch.slice(0, 5).map(d => `<p style="margin:0 0 6px"><b>${fmtM(d.d)}.</b> ${esc(d.yours)}</p>`).join("") : `<p>Nothing yet. A crusade that pushes hard enough changes how things turn out.</p>`}${netOn() && S.num ? `<div class="code"><small>Save number</small><b class="allowcopy">${showNumber(S.num)}</b><small>It opens this paper on any computer.</small></div>` : ""}</div></div>
+  ${old.length ? `<h3 class="hh">Earlier chapters</h3><div class="past">${old.map(n => `<div><span><b>${n}. ${CHAPTERS[n - 1].name}</b>${many(S.chRep[n].ran, "story", "stories")}</span><b class="cd">${num(S.chRep[n].readers)} readers</b></div>`).join("")}</div>` : ""}`];
+}
+/* the end of a chapter */
+function recChapter(n) {
+  const t = recTraits(e => (e.ch || 1) === n), R = S.chRep[n], D0 = S.div.filter(d => d.d >= CHAPTERS[n - 1].start && d.d <= CHAPTERS[n - 1].end + 1), row = (a, b) => `<tr><td>${a}</td><td class="n">${b}</td></tr>`;
+  return [true, `The end of chapter ${n}: ${CHAPTERS[n - 1].name}`, `<p style="margin:0 0 10px">${esc(S.paper)} is still printing on ${fmt(S.d)}, which is more than several of its neighbors can say.</p>
+  <table class="t rcard">${row("Editorials", t.M.length ? `${t.M.length} (${t.hardL} argued one side, ${t.fair} gave both)` : "None")}${row("Small stories", t.Q.length ? `${t.Q.length} (${t.plain} plain, ${t.loud} loud)` : "None")}${t.top ? row("We spoke most to", GN[t.top]) : ""}${row("Readers · cash", `${num(R.readers)} · ${money(R.cash)}`)}${bizRows(n, true)}</table>
+  ${D0.length ? `<p class="step" style="margin-top:10px">What the paper changed</p>${D0.map(d => `<p style="margin:4px 0">${esc(d.yours)}</p>`).join("")}` : ""}
+  <div class="row" style="margin-top:12px"><button class="primary" data-nextch>Go on to Chapter ${n + 1}: ${CHAPTERS[n].name}</button><button data-open="settings">Check your save first</button></div>`];
+}
+/* the last page's two parts that differ */
+const recAmerica = () => `<h3 class="vs">The America we helped make</h3>${S.div.length ? S.div.map(d => `<div class="vsrow"><b>${fmtM(d.d)}</b> ${esc(d.yours)}</div>`).join("") : `<p class="small">We reported what happened and left it where it was. That was a decision too.</p>`}`;
+const recLast = () => `<p class="step">What we printed</p>${recFigs(recTraits(() => true))}`;
+const angleHead = q => (anglesOf(ALL[q.id])[q.choice] || { h:ALL[q.id].ok || ALL[q.id].title }).h;
+/* a stray "(In our timeline, ...)" inside another sentence */
+const strayNote = t => isRec() && t ? t.replace(/ ?\(In our timeline[^)]*\)/g, "") : t;
 /* ---------- reporters ---------- */
 const TYPES = {
  generalist:{n:"Generalist", t:"Goes where you point and comes back with a full report."},
@@ -4517,7 +4890,7 @@ function january() {
     else if (up >= (has(r, "early") || r.tl && r.tl[0] === "notebook" ? .14 : .24) && Math.round(wage() * w * tradPay() * payPolicy().x) > r.salary) asks.push([r.id, w]); }
   { const off = [...offers, ...gone].map(x => x[0]); for (const L of [car, prs]) for (let i = L.length; i--;) if (off.includes(L[i][0]) || L === prs && off.includes(L[i][1])) L.splice(i, 1); }
   asks.sort((a, b) => b[1] - a[1]); asks.splice(5); /* a meeting with little to decide waits a year, and in Class it is held every other year. Nobody waits twice: the careers and the raises are still due next January */
-  { const n = car.length + offers.length + gone.length + asks.length; const full = S.mode === "full"; if (!n && !req) { S.janSkip = 0; return; } if (!S.janSkip && (full ? !req && n < 3 : true)) { S.janSkip = 1; return; } S.janSkip = 0; }
+  { const n = car.length + offers.length + gone.length + asks.length; const full = fullRules(); if (!n && !req) { S.janSkip = 0; return; } if (!S.janSkip && (full ? !req && n < 3 : true)) { S.janSkip = 1; return; } S.janSkip = 0; }
   desk.offer({ id:"january" + S.d, title:"The January meeting", sheet:"january", jan:{ asks, offers, gone, car, prs, req, str:Math.round(newsroom().strength * 100) }, text:"Pay and people for the new year.", opts:[
     { l:"Agree to everything", fx:{ jan:"all" }, msg:"The meeting is short and cheerful." }, { l:"Refuse everything", fx:{ jan:"none" }, msg:"The meeting is short." }, { l:"Follow the pay policy", fx:{ jan:"policy" }, msg:"The pay policy settles it." }] }, "people");
 }
@@ -4815,10 +5188,10 @@ function fluDay() {
   const pick = b => S.staff.filter(r => !r.trip && r.beat === b).sort((a, z) => (z.ct[b] || 0) - (a.ct[b] || 0))[0], any = () => S.staff.filter(r => !r.trip && !onDesk(r)).sort((a, z) => (z.ct.docks || 0) - (a.ct.docks || 0) || a.exp - z.exp)[0];
   if (S.d === D(1918,9,18) && !F.ship) { const r = pick("docks") || any(); if (r) fluCard("pier", r); }
   if (S.d === D(1918,10,4)) fluCard("desks", null, 7);
-  if (S.d === D(1918,10,12) && (S.mode === "full" || pick("docks"))) fluCard("docks", pick("docks") || pick("police"), 7);
+  if (S.d === D(1918,10,12) && (fullRules() || pick("docks"))) fluCard("docks", pick("docks") || pick("police"), 7);
   if (S.d === D(1918,10,21)) fluCard("pay", null, 5);
   if (S.d === D(1918,11,11)) fluCard("crowd", null, 2);
-  if (S.d === D(1919,1,7) && S.mode === "full") fluCard("home", S.staff.find(r => mark(r, "soldier") && !r.trip), 7);
+  if (S.d === D(1919,1,7) && fullRules()) fluCard("home", S.staff.find(r => mark(r, "soldier") && !r.trip), 7);
   if (S.d >= FLU.week0 && S.d <= FLU.last && (S.d - FLU.week0) % 7 === 0) fluWeek((S.d - FLU.week0) / 7);
   if (S.d >= FLU.end && (!S.staff.some(r => r.trip && r.trip.flu) || S.d === FLU.end + 60)) { F.done = 1; desk.offer({ id:"flu_end", title:"After the Influenza", text:"", flu:1, opts:[{ l:"Go back to work", msg:"The windows stay open a little longer than they need to." }] }, "flu"); }
 }
@@ -4837,7 +5210,7 @@ function fluPage() {
   const F = fluState(), C = F.c, dead = C.filter(c => c.x), first = C[0], row = c => `<li><b>${fmtS(c.d).replace(/, \d+$/, "")}</b><span>${esc(c.n)} caught it ${c.by ? `at work from ${esc(c.by)}` : FLUHOW[c.how] || c.how}${c.x ? ` and <b>died</b>` : " and got well"}.</span></li>`;
   return `<p style="margin:0 0 8px">${!C.length ? "No one on your staff caught it. In a city this sick, that took care, and some luck." : `${C.length === 1 ? "One person" : C.length + " people"} on your staff caught influenza. ${dead.length ? `${dead.map(c => esc(c.n)).join(" and ").replace(/ and (?=.* and )/g, ", ")} did not live.` : "All of them lived."}`}</p>${C.length ? `<ul class="life flul">${C.map(row).join("")}</ul>` : ""}
   <p class="step" style="margin-top:10px">What you decided</p><ul class="flud">${F.said.map(([k, v, n]) => `<li>${esc(FLUSAID[k][v](n || "a reporter"))}</li>`).join("")}</ul>
-  <div class="really"><b>What really happened</b>About 21,000 New Yorkers died of influenza or pneumonia in the fall of 1918. Six in ten of the extra deaths were people aged 20 to 39. People over 50 were mostly spared. The game exaggerates two things. About 4 New Yorkers in 1,000 died that fall, so most offices this size lost nobody. And no single ship brought the flu: by October it was everywhere.</div>`;
+  ${isRec() ? "" : `<div class="really"><b>What really happened</b>About 21,000 New Yorkers died of influenza or pneumonia in the fall of 1918. Six in ten of the extra deaths were people aged 20 to 39. People over 50 were mostly spared. The game exaggerates two things. About 4 New Yorkers in 1,000 died that fall, so most offices this size lost nobody. And no single ship brought the flu: by October it was everywhere.</div>`}`;
 }
 /* ---------- state ---------- */
 let S = null, sheet = null, autoFrom = 0, built = false;
@@ -5221,7 +5594,7 @@ const libelRisk = () => clamp(((S.yrec || 0) - 8) / 110, 0, .4) * (S.legal ? .55
 function lawsuit(second, claim) {
   S.suits++;
   const cost = Math.round((200 + allCirc() * .15) * (S.legal ? .5 : 1) * econ.cost());
-  const hot = claim ? [S.d, claim] : [...S.morgue.filter(e => e.rum).map(e => [e.d, ALL[e.id] && ALL[e.id][e.stance].head]), ...S.quick.filter(q => q.res === "sens" || q.sw).map(q => [q.d, ALL[q.id] && ALL[q.id][q.sw ? "sw" : "sens"]])].filter(x => x[1]).sort((a, b) => b[0] - a[0])[0];
+  const hot = claim ? [S.d, claim] : [...S.morgue.filter(e => e.rum).map(e => [e.d, ALL[e.id] && ALL[e.id][e.stance].head]), ...S.quick.filter(q => q.res === "sens" || q.sw).map(q => [q.d, ALL[q.id] && (isRec() ? angleHead(q) : ALL[q.id][q.sw ? "sw" : "sens"])])].filter(x => x[1]).sort((a, b) => b[0] - a[0])[0];
   desk.offer({ id:"libel" + S.d + (second ? "b" : "") + (claim ? "r" : ""), title:"See You in Court", text:`${claim ? "Your retraction is proof for the other side." : "Your paper has been loud, and somebody has been taking notes."}${hot ? ` A man named in your story "${hot[1]}"${claim ? "" : ` (${fmtS(hot[0])})`} is suing.` : " A man you accused in print is suing."} ${S.legal ? "Your lawyers say" : "With no lawyers of your own, the best advice you can get is to"} settle for ${money(cost)}, or fight it in court and risk twice that.`, opts:[
     {l:`Settle (${money(cost)})`, cost, fx:{cred:[-2,6]}, msg:"We pay, and print a correction. He frames both."},
     {l:`Fight it in court (${S.legal ? "your lawyers give you 7 in 10 odds" : "without lawyers, 4 in 10 odds"})`, fx:{gamble:cost * 2, cred:[-3,6]}, msg:"The trial drags on, and every other paper in the city covers it."}] });
@@ -5567,11 +5940,11 @@ function debtMonth(b) {
   if (S.cash >= 0) { if (S.notice90) { S.notice90 = 0; feed("We have paid what we owed, and the creditors have gone home.", "book"); } return; }
   if (S.events.some(e => e.lend)) return;
   /* Class: a paper that keeps failing is carried by patient creditors, so the same cards don't come back every year */
-  if (S.mode !== "full" && D.recvN && S.d - D.asked < 1500 * D.recvN) { S.cash = 0; say("carry", 700, "We can't pay our bills this month. Our creditors have agreed to wait, but they are tired of waiting. A paper needs stories to win readers."); return; }
+  if (!fullRules() && D.recvN && S.d - D.asked < 1500 * D.recvN) { S.cash = 0; say("carry", 700, "We can't pay our bills this month. Our creditors have agreed to wait, but they are tired of waiting. A paper needs stories to win readers."); return; }
   if (S.d - (D.asked == null ? -999 : D.asked) >= DEBT.cardGap) lendersCard(b); else say("wait", 60, `We are overdrawn by ${money(-S.cash)}, and the bank will not lend more. Sell something or cut costs soon.`);
 }
 const avgLoss = b => Math.max(0, -((S.hist.slice(-2).reduce((t, h) => t + h.net, 0) + b.net) / Math.min(3, S.hist.length + 1)));
-const canCourt = () => S.ch > 1 && !inCourt() && (S.mode !== "full" || !DEBT.onePerGame || !(S.db || {}).recvN);
+const canCourt = () => S.ch > 1 && !inCourt() && (!fullRules() || !DEBT.onePerGame || !(S.db || {}).recvN);
 const courtWord = () => S.d >= DATE(1934,6,7) ? "a reorganization under the new bankruptcy law" : "a receiver";
 /* the one card a paper in trouble gets. The bookkeeper's pick is last, because that is what happens if nobody chooses */
 function lendersCard(b) {
@@ -5583,8 +5956,8 @@ function lendersCard(b) {
   D.asked = S.d;
   if (canCourt()) L.push({ good:1, l:`Ask the court for ${courtWord()}. Your debts stop for a year, and someone else controls the money`, fx:{ db:["court"] }, msg:"The judge signs the order." });
   if (!L.length) return ninety(gap);
-  const i = L.findIndex(o => o.good), best = L.splice(i < 0 ? 0 : i, 1)[0]; if (S.mode !== "full") best.l = "Your bookkeeper's advice: " + best.l.replace(/^(Sell|Ask) /, m => m.toLowerCase());
-  if (S.mode === "full") L.unshift({ l:"Turn them all away, and find the money yourself within ninety days", fx:{ db:["refuse"] }, msg:"Ninety days. The bookkeeper hangs up a calendar." });
+  const i = L.findIndex(o => o.good), best = L.splice(i < 0 ? 0 : i, 1)[0]; if (!fullRules()) best.l = "Your bookkeeper's advice: " + best.l.replace(/^(Sell|Ask) /, m => m.toLowerCase());
+  if (fullRules()) L.unshift({ l:"Turn them all away, and find the money yourself within ninety days", fx:{ db:["refuse"] }, msg:"Ninety days. The bookkeeper hangs up a calendar." });
   desk.offer({ id:"lenders" + S.d, lend:1, title:"Meet Your Lenders", text:`The paper owes ${money(gap)} that it doesn't have, and the bank won't lend more.${avgLoss(b) > 0 ? ` You have been losing about ${money(nice(avgLoss(b)))} a month.` : ""} ${L.length > 1 ? "These people are willing to talk." : "There is still a way out."}`, opts:[...L, best] }, "lenders");
 }
 function ninety(gap) {
@@ -5600,7 +5973,7 @@ function ninetyUp() {
 
 /* ---- receivership: the court freezes the debts, and someone else controls the money for a year ---- */
 function startCourt(forced) {
-  const D = DB(), full = S.mode === "full", H = SH();
+  const D = DB(), full = fullRules(), H = SH();
   S.events = S.events.filter(e => !e.lend); S.notice90 = 0;
   if (S.stock.units) { const eq = S.stock.units * dow() - S.stock.loan; S.stock = { units:0, loan:0, paid:0 }; S.cash += Math.max(0, eq); }
   D.recvN = (D.recvN || 0) + 1; D.recv = S.d + DEBT.court; D.recv0 = S.d; D.thrift = S.d + 365 * DEBT.thriftYears; D.net3 = []; D.cert = 0;
@@ -5615,11 +5988,11 @@ function courtCuts(keep) {
   let got = 0, sold = 0; for (const [k, , n] of props()) for (let i = 0; i < n - (keep === "m:" + k ? 1 : 0); i++) { const v = sellProp(k); got += v; sold++; S.cash -= v; }
   for (const k of Object.keys(S.bur)) if (isForeign(k) && keep !== "b:" + k) closeBureau(k);
   for (const k of Object.keys(S.stakes || {})) { const v = sellStake(k); got += v; sold++; S.cash -= v; } const D = DB(); D.frozen = Math.max(0, D.frozen - got); D.cut = 1; S.crusade = null; netKey = "";
-  const out = S.staff.filter(r => !r.trip).sort((a, b) => quality(b) - quality(a)).slice(S.mode === "full" ? 6 : 8); for (const r of out) departRep(r, "creditors");
+  const out = S.staff.filter(r => !r.trip).sort((a, b) => quality(b) - quality(a)).slice(fullRules() ? 6 : 8); for (const r of out) departRep(r, "creditors");
   if (sold || out.length) feed(`${sold ? `The court sold ${sold} of your properties for ${money(got)}, all of it for the people you owe.` : ""}${out.length ? ` ${out.length} reporter${out.length > 1 ? "s were" : " was"} let go.` : ""}`.trim());
 }
 function courtMonth(b) {
-  const D = DB(), full = S.mode === "full"; S.pages = "thin"; D.net3 = [...(D.net3 || []), Math.round(b.net)].slice(-3);
+  const D = DB(), full = fullRules(); S.pages = "thin"; D.net3 = [...(D.net3 || []), Math.round(b.net)].slice(-3);
   if (S.cash < 0) { D.cert = (D.cert || 0) - S.cash; S.cash = 0; }
   if (S.d < D.recv) return;
   if (!D.cut) courtCuts(""); const t = D.net3.reduce((a, x) => a + x, 0); D.recv = 0; D.cut = 0;
@@ -5650,7 +6023,7 @@ function buyBack(p) { const H = SH(), c = buybackCost(p); if (S.cash < c || H.ou
 function checkVote() { const H = SH(); if (H.vote && !investorsRule()) { H.vote = 0; H.bad = 0; S.events = S.events.filter(e => !e.boardvote); feed("You hold at least half of the votes again. The investors have called off their vote."); } }
 /* reasons for the mood, from last month */
 function stockMonth(b) {
-  const H = SH(), full = S.mode === "full"; ipoCards();
+  const H = SH(), full = fullRules(); ipoCards();
   if (!H.out && !H.staff && !H.pref) return; const hard = hardTimes() ? .5 : 1, why = [], N = [...S.hist.map(h => h.net), b.net], sum = (a, z) => N.slice(a, z).reduce((t, x) => t + x, 0), now = sum(-12), was = sum(-24, -12), mgr = (H.mgr || 0) > S.d; let m = 0;
   if (mgr) { H.payout = "normal"; S.pages = pagesGain("thin") > 0 ? "thin" : "standard"; }
   /* shares without a vote: 7% a year, already in the books. A year of missed payments hands their owners the votes */
@@ -5673,7 +6046,7 @@ function stockMonth(b) {
 }
 function voteCard(bad) {
   const H = SH(), over = Math.ceil((against() - .5) * 100 + .001) / 100, c = buybackCost(over); H.vote = S.d + DEBT.voteDays;
-  desk.offer({ id:"vote" + S.d, boardvote:1, title:"The Board Calls a Vote", text:`Your investors hold most of the votes, and they are angry: ${bad || "they expected more from you"}. They will vote on ${fmt(H.vote)}. ${S.mode === "full" ? "If they are still unhappy, they will take the paper away from you." : "If they are still unhappy, they will send in a manager to run the business."} You have six months to win them over, or to own half of the votes again.`, opts:[
+  desk.offer({ id:"vote" + S.d, boardvote:1, title:"The Board Calls a Vote", text:`Your investors hold most of the votes, and they are angry: ${bad || "they expected more from you"}. They will vote on ${fmt(H.vote)}. ${fullRules() ? "If they are still unhappy, they will take the paper away from you." : "If they are still unhappy, they will send in a manager to run the business."} You have six months to win them over, or to own half of the votes again.`, opts:[
     ...(!H.prefCtl && H.out > over && S.cash >= c * .5 ? [{ l:`Buy back enough stock to stop them (${money(c)})`, cost:c, fx:{ db:["vback", over] }, msg:"You hold half of the votes, and no one can throw you out." }] : []),
     { l:"Promise a high dividend", fx:{ db:["div", "high"] }, msg:"The next checks will be bigger. One investor is seen to smile." }, { l:"Let them vote", msg:"You go back to work. The date stays circled on the calendar." }] }, "lenders");
 }
@@ -5725,7 +6098,7 @@ function debtFx([k, a, b]) {
 function clearDebt() { const D = DB(); S.db = { bonds:[], recvN:D.recvN, shares:D.shares, thrift:D.thrift, said:{} }; }
 /* ---------- local luck: small, named turns that help or hurt every paper in the city for a few months. They arrive in the feed and never stop the clock. The words are in content/deals.js ---------- */
 /* S.luck: { i:which one, k, pct, until } */
-const LUCK = { p:.055, rest:240, get soft() { return S.mode === "full" ? 1 : .67; } };
+const LUCK = { p:.055, rest:240, get soft() { return fullRules() ? 1 : .67; } };
 const luck = k => S.luck && S.luck.k === k && S.luck.until > S.d ? 1 + S.luck.pct : 1;
 function luckMonth() {
   if (S.luck && S.luck.until > S.d - LUCK.rest || S.d < 400 || fluOn()) return; if (draw("luck") > LUCK.p) return;
@@ -5849,8 +6222,8 @@ function fightDay() {
     if (S.d >= f.from && S.d < f.to && !F) { fightRec(f); S.inf[f.t] = 0; if (f === FIGHTS[0]) notice("crusade"); else S.notices.push(`${FIGHTNEWS} ${f.n}. ${f.q}`); }
   }
   for (const s of SOFT) {
-    const f = s.f, v = S.inf[s.track] * s.side; if (S.soft[s.id] || S.d < s.from || !(S.fights || {})[f.id] || !goalsLeft(f, s.side).includes(s)) { if (S.d === s.by + 1 && !S.soft[s.id] && v >= 3 && S.d <= f.to) S.notices.push(`Your crusade has run out of time. You wanted this: ${s.goal.charAt(0).toLowerCase() + s.goal.slice(1)}. ${s.ours}`); continue; }
-    if (v >= s.need) { S.soft[s.id] = S.d; const F = fightRec(f); F.won = s.side; addDivergence({ id:s.id, city:s.city, ours:s.ours, yours:s.yours }); desk.offer({ id:"soft_" + s.id, title:"History bends", text:`${s.news} (In our timeline: ${s.ours})`, opts:[{l:"Pin it on the map", msg:"A new divergence is pinned on your map. Students in one other America will have to learn it your way."}] }); S.inf[s.track] *= .6;
+    const f = s.f, v = S.inf[s.track] * s.side; if (S.soft[s.id] || S.d < s.from || !(S.fights || {})[f.id] || !goalsLeft(f, s.side).includes(s)) { if (S.d === s.by + 1 && !S.soft[s.id] && v >= 3 && S.d <= f.to) S.notices.push(`Your crusade has run out of time. You wanted this: ${s.goal.charAt(0).toLowerCase() + s.goal.slice(1)}.${isRec() ? "" : " " + s.ours}`); continue; }
+    if (v >= s.need) { S.soft[s.id] = S.d; const F = fightRec(f); F.won = s.side; addDivergence({ id:s.id, city:s.city, ours:s.ours, yours:s.yours }); desk.offer({ id:"soft_" + s.id, title:"History bends", text:isRec() ? s.news : `${s.news} (In our timeline: ${s.ours})`, opts:[{l:"Pin it on the map", msg:isRec() ? "The clipping is pinned to our map. We did that, or at least we were shouting when it happened." : "A new divergence is pinned on your map. Students in one other America will have to learn it your way."}] }); S.inf[s.track] *= .6;
       if (!goalsLeft(f, s.side).length) { F.done = 1; if (S.crusade === f.t) S.crusade = null; } }
   }
   for (const f of FIGHTS) { const F = (S.fights || {})[f.id]; if (S.d >= f.to && F && F.at === 1) { F.at = 2; if (S.crusade === f.t) { S.crusade = null; S.notices.push(`The fight is over: ${f.n}. Your crusade has ended with it.`); } S.inf[f.t] = 0; } }
@@ -8514,7 +8887,7 @@ const meetsAll = L => (L || []).every(meets);
 
 /* the card limit: rate is optional cards a year, and never more than `most` in 365 days. Class games get fewer of each. Follow-ups use up the month's place.
    readers: each card moves this many times the readers an old beat tip did, because there are far fewer of them */
-const DESK = { get rate() { return S.mode === "full" ? 2.8 : 1; }, optional:["pool", "followup", "reputation", "cable"], counts:["pool", "followup", "reputation", "rival", "cable"], hold:2, clear:5, subject:180, get hot() { return S.mode === "full" ? .6 : .25; }, get most() { return S.mode === "full" ? 6 : 3; }, readers:2 };
+const DESK = { get rate() { return fullRules() ? 2.8 : 1; }, optional:["pool", "followup", "reputation", "cable"], counts:["pool", "followup", "reputation", "rival", "cable"], hold:2, clear:5, subject:180, get hot() { return fullRules() ? .6 : .25; }, get most() { return fullRules() ? 6 : 3; }, readers:2 };
 const desk = {
   /* put a card on the desk. src says which system sent it; key is what the paper remembers it by */
   offer(e, src = "system", key) {
@@ -8621,7 +8994,7 @@ function draw(name) {
 /* ---------- rival papers: owners with money, habits and a memory. Each follows its real history, pushed up or down by what happens between you ---------- */
 /* S.rivals[k]: on, circ, gone, perf (1 = history), chest (months of income), cred, sens (points above or below the usual), rel (-100 to 100), why (reasons), goal, stars, war, act (what it did lately) */
 const RV = { pull:.8, drift:.025, take:.2, give:.6, cool:.03, raidGap:365, inv:45, con:1096,
-  gap0:[480, 290], get gap() { return RV.gap0[S.mode === "full" ? 1 : 0]; }, get busy() { return S.mode === "full" ? 1 : .8; } };
+  gap0:[480, 290], get gap() { return RV.gap0[fullRules() ? 1 : 0]; }, get busy() { return fullRules() ? 1 : .8; } };
 const step = (t, y) => { let v = t[0][1]; for (const x of t) if (y >= x[0]) v = x[1]; return v; };
 const rvC = (k, y = YR(S.d)) => { const c = RIVALS[k].c; return y < c[0][0] ? 0 : lerpT(c, y); };
 const owner = k => OWNERS[step(RIVALS[k].owners, desk.now())];
@@ -8852,7 +9225,7 @@ const wontSell = k => { const v = S.rivals[k], o = owner(k); return o.keep === 2
 /* ---------- deals with rival papers: truces, favors, shares in them, mergers, their shares in you, races for a story, and the new papers that fill a gap ---------- */
 /* S.truce {k, until}. S.stakes[k] [share, paid]. S.up[k] { d:when it opens, of:the paper it replaces, c:how many it can sell, n:0 }. S.merged [names]. S.db.shares.riv { k, ow, p, d }: a rival's block of your stock. S.bur[city].sh: the paper that shares that bureau */
 const DEAL = { truce:1096, rest:1000, trust:.18, stakes:[.1, .2, .4], maxStake:.4, months:18, buy:1.1, sell:.92, margin:.1, inside:.2, merge:1.3, keep:.6, clash:.25, gap:[640, 520], fill:.6,
-  block:[.1, .05, .6], get blockP() { return S.mode === "full" ? .014 : .006; }, shareCost:.55, shareEarn:.85, shareHelp:6, maxShare:2 };
+  block:[.1, .05, .6], get blockP() { return fullRules() ? .014 : .006; }, shareCost:.55, shareEarn:.85, shareHelp:6, maxShare:2 };
 
 /* ---- papers that open after one closes. They use the same record as any other rival ---- */
 const UPKEYS = Object.keys(UPS), upOf = k => S && S.up && S.up[k];
@@ -9144,7 +9517,7 @@ const breaks = k => rule(k) ? `This breaks our rule: ${RULES[S.fd.r].n}` : "";
 const optBreaks = o => { const f = o.fx || {}; return f.risk ? breaks("who") : f.buried ? breaks("correct") : f.bribe || f.takes ? breaks("adv") : f.turn && (S.fd && S.fd.turn || 0) === 2 ? breaks("door") : ""; };
 
 /* ---- each day: the cards the founding promised ---- */
-const DOORRATE = { full:.045, class:.03 };
+const DOORRATE = { full:.045, rec:.045, class:.03 };
 function foundDay() {
   const F = S.fd; if (!F) return;
   for (const [id, d, wait, past] of RETURNS) if (S.d >= d && !F.done[id]) {
@@ -9214,7 +9587,7 @@ function retraction(r) {
   const title = ["Retraction", "Eating Our Words", "The Claim Falls Apart"][k];
   const text = [`The claim that ${claim} turned out to be false${where}. You must print a correction.`, `A visitor lays papers on our desk, one at a time. They prove it was never true that ${claim}${r.from ? `, as we printed in "${r.from}"` : ""}. We owe readers a correction.`, `Rival papers have checked the claim that ${claim}, and it is false${where}. Everyone is waiting for your correction.`][k];
   S.lastRet = { d:S.d, t:r.t.replace(/^UNCONFIRMED: /, "") };
-  desk.offer({ id:"retract" + S.d + Math.floor(rnd() * 1e4), title, text:`${text} Credibility drops and some readers leave${S.legal ? ", though your lawyers word it carefully" : ""}. On your report card, a retracted rumor no longer counts as accurate.`, opts:[
+  desk.offer({ id:"retract" + S.d + Math.floor(rnd() * 1e4), title, text:`${text} Credibility drops and some readers leave${S.legal ? ", though your lawyers word it carefully" : ""}.${isRec() ? "" : " On your report card, a retracted rumor no longer counts as accurate."}`, opts:[
     { l:"Put it on the front page and explain the mistake", fx:{ cred:[4, 14], sens:[-4, 6], lose:.7 }, msg:"Rivals frame it. The next week, a man brings us a true story because we admitted a false one." },
     { l:"Hide it in small type on page nine", fx:{ cred:[-3, 8], op:{ reformers:-2 }, gain:{ workers:Math.round(S.R.workers * .003) }, ...(S.fd ? { buried:1 } : {}) }, msg:"Most readers miss it. The man we wronged does not." },
     { l:"Print the usual correction", msg:"It runs small. Our rivals reprint it large." }] }, "retraction");
@@ -9275,7 +9648,7 @@ function bankWave(w) {
 function applyOpt(e, o, silent) {
   const f = o.fx || {};
   desk.decided(e, o); desk.after(f); if (e.race) { const say = raceEnds(e, o); o.msg = `${o.msg} ${say}`; }
-  const own = foundFx(f); if (own) o.msg = `${o.msg} ${own}`;
+  const own = foundFx(f); if (own) o.msg = `${o.msg} ${own}`; if (isRec()) o.msg = strayNote(o.msg);
   if (o.cost) S.cash -= o.cost;
   if (f.cash) S.cash += f.cash;
   if (f.bribe) { S.bribes = S.bribes || []; S.bribes.push({ d:S.d + 60 + Math.floor(rnd() * 300), amt:f.bribe[0], ex:f.bribe[1] }); S.took = (S.took || 0) + 1; }
@@ -9315,31 +9688,34 @@ const inEspionage = () => S.d >= ESPIONAGE[0] && S.d < ESPIONAGE[1];
 function printMajor(L) {
   const st = ALL[L.id], rep = coverer(L), stance = L.draft.stance, picks = L.draft.picks.slice();
   let sup = 0, opp = 0, neu = 0, rum = 0, score = 0;
-  const fb = picks.map(i => { const c = st.cards[i];
+  const rec = isRec(), fb = picks.map(i => { const c = st.cards[i];
+    /* a Rec game counts the same kinds of card and grades none of them */
+    if (rec && c.s !== stance) { if (c.s === "N") neu++; else opp++; if (c.r) { rum++; yrec(3); addSens(12, 8); addCred(-2, 14, 4); if (L.bad ? L.bad.includes(i) : rnd() < .35) S.retract.push({ d:S.d + 30 + Math.floor(rnd() * 100), t:c.t, ch:S.ch, from:st[stance].head, ...(rep ? { by:rep.id } : {}) }); } return null; }
     if (c.s === "N") { neu++; score += .15; return [i, "meh", "True, and beside the point. It proves nothing about your claim."]; }
     if (c.s !== stance) { opp++; score -= .7; return [i, "no", "The other side would thank you for this one."]; }
     sup++; score += 1;
     if (c.r) { rum++; score -= .15; yrec(3); addSens(12, 8); addCred(-2, 14, 4); if (L.bad ? L.bad.includes(i) : rnd() < .35) S.retract.push({ d:S.d + 30 + Math.floor(rnd() * 100), t:c.t, ch:S.ch, from:st[stance].head, ...(rep ? { by:rep.id } : {}) }); return [i, "hot", "Supports your stance, if it's true. It's unconfirmed: it sells, and it adds sensationalism."]; }
     return [i, "ok", "Supports your stance."]; });
-  score = Math.max(-1, score / 3);
+  score = rec ? recForce(sup, opp, neu) : Math.max(-1, score / 3);
   const sensational = rep && rep.type === "sensational";
   if (sensational) { addSens(4, 5); yrec(1); }
   const hk = heatK(st); let base = (260 + circ() * .09) * hk;
   if (picks.length === 4 && sup === 4) base *= 1.25;
   let gains;
   const photo = rep && rep.type === "photographer" && S.halftone;
-  if (score > 0) gains = gainReaders(base, st[stance].readers, score, { wire:L.src === "wire", sensational, photo, rep, special:!!st.special });
+  if (score > 0) gains = gainReaders(base, rec ? recLean(st, stance, opp, picks.length) : st[stance].readers, score, { wire:L.src === "wire", sensational, photo, rep, special:!!st.special });
   else { loseReaders(2); gains = Object.fromEntries(G.map(g => [g, -Math.round(S.R[g] * .02)])); }
   if (L.src !== "wire" && score > 0) for (const k of mains()) rivalGain(k, -base * .3);
-  if (sup >= 2) addCred((rule("who") && !picks.some(i => st.cards[i].r) ? 1.25 : 1) * sup * 1.6 * (L.src === "wire" ? .5 : 1) * (.6 + .4 * hk), 10);
+  if (rec) addCred((rule("who") && !rum ? 1.25 : 1) * (sup * RECN.card.sup + opp * RECN.card.opp + neu * RECN.card.neu) * (L.src === "wire" ? .5 : 1) * (.6 + .4 * hk), 10);
+  else if (sup >= 2) addCred((rule("who") && !picks.some(i => st.cards[i].r) ? 1.25 : 1) * sup * 1.6 * (L.src === "wire" ? .5 : 1) * (.6 + .4 * hk), 10);
   S.mPrinted = (S.mPrinted || 0) + 1;
-  if (opp) addCred(-4 * opp, 8, 1);
-  if (neu) addCred(-1 * neu, 4, 1);
+  if (opp && !rec) addCred(-4 * opp, 8, 1);
+  if (neu && !rec) addCred(-1 * neu, 4, 1);
   // crusades and influence
   let infl = null;
   /* a headline on either side of an open fight moves it. only: the other headline doesn't take the other side */
   const cr0 = st.crusade && fightOn(st.crusade.track), lean = st.crusade ? (stance === st.crusade.side ? 1 : -1) : 0;
-  if (cr0 && !(lean < 0 && st.crusade.only)) { const amt = sway(cr0.t, lean * (sup >= 2 && !opp ? CRU.story : sup >= 1 ? CRU.story * .375 : 0) * (.6 + cred() / 100)); if (amt && sideOf(cr0, lean)) infl = { t:cr0.t, amt, s:sideOf(cr0, lean).n }; }
+  if (cr0 && !(lean < 0 && st.crusade.only)) { const amt = sway(cr0.t, lean * (rec ? CRU.story * recPush(sup, opp, neu) : sup >= 2 && !opp ? CRU.story : sup >= 1 ? CRU.story * .375 : 0) * (.6 + cred() / 100)); if (amt && sideOf(cr0, lean)) infl = { t:cr0.t, amt, s:sideOf(cr0, lean).n }; }
   for (const r of S.staff.filter(r => r.type === "crusader" && r.cause)) {
     const [t, sd] = causeSide(r.cause), other = st.crusade ? (st.crusade.side === "A" ? "B" : "A") : null; let side = null;
     if (st.crusade && st.crusade.track === t) side = sd > 0 ? st.crusade.side : other;
@@ -9355,10 +9731,10 @@ function printMajor(L) {
     if (S.postal === 1) { postal = "warning"; desk.offer({ id:"postal1", title:"A Letter From the Post Office", text:"The Postmaster General has read our antiwar editorial. He warns that it may violate the Espionage Act, and that another one could cost this paper its mailing privileges.", opts:[{l:"File the letter", msg:"Socialist papers like The Masses have already been banned from the mail."}] }); }
     else { postal = "ban"; S.mailban = 6; desk.offer({ id:"postal" + S.d, title:"Return to Sender", text:"The Post Office has revoked our second-class mailing privileges for six months under the Espionage Act. The mail sacks have come back. Out-of-town sales and subscriptions collapse until the ban ends.", opts:[{l:"Keep publishing", msg:"We sell what we can on the street. Many papers have chosen to tone down their criticism instead."}] }); }
   }
-  if (rep && sup >= 2) { rep.wins++; rep.loyalty = clamp(rep.loyalty + 2, 0, 100); }
+  if (rep && (rec || sup >= 2)) { rep.wins++; rep.loyalty = clamp(rep.loyalty + 2, 0, 100); }
   if (rep) storyDone(rep, st, true);
   L.status = "printed";
-  const ed = { id:L.id, ch:st.ch, d:S.d, stance, picks, sup, opp, neu, rum, hint:L.hint != null, wire:L.src === "wire", rep:L.src === "bureau" ? rep ? `${rep.name}, our ${burName(L.bur)} bureau` : `our ${burName(L.bur)} bureau` : rep ? rep.name : "a news agency", gains, fb, infl, postal, noap:noAP() && score > 0 };
+  const ed = { id:L.id, ch:st.ch, d:S.d, stance, picks, sup, opp, neu, rum, hint:L.hint != null, wire:L.src === "wire", rep:L.src === "bureau" ? rep ? `${rep.name}, our ${burName(L.bur)} bureau` : `our ${burName(L.bur)} bureau` : rep ? rep.name : "a news agency", gains, ...(rec ? {} : { fb }), infl, postal, noap:noAP() && score > 0 };
   if (ed.hint) S.hints++;
   { const P = standsOn(L, stance, picks); if (P.length) ed.pos = P; }
   S.morgue.push(ed);
@@ -9366,6 +9742,7 @@ function printMajor(L) {
   save(); return ed;
 }
 function answerQuick(L, choice) {
+  if (isRec()) return answerAngle(L, +choice);
   const st = ALL[L.id], rep = coverer(L);
   const res = st.f === "hl" ? (choice === "ok" ? "ok" : choice === "sens" ? "sens" : "bad") : (choice === st.a ? "ok" : "bad");
   const sw = st.f === "hl" && choice === "sw" && !!st.sw; /* sensational AND wrong: hype built on a false claim; counts as wrong on the report card */
@@ -9413,7 +9790,7 @@ function failPaper(how) {
 /* a paper that limps out of a chapter gets a fresh investor, so a weak start never locks a student out of later history */
 const CH_FLOOR = { 2:8000, 3:20000, 4:30000, 5:40000, 6:50000 };
 function freshStart() {
-  S.fresh = null; if (S.mode === "full" && S.ch > 2) return;
+  S.fresh = null; if (fullRules() && S.ch > 2) return;
   const floor = CH_FLOOR[S.ch] || 0, ce = econ.cost(), cashFloor = Math.round(3000 * ce), c = circ();
   if (allCirc() >= floor && S.cash >= 0 && !((S.loan > 0 || owedAll() > 0) && S.cash < cashFloor)) return;
   const before = { readers:allCirc(), cash:Math.round(S.cash) };
@@ -9481,7 +9858,7 @@ function shell() {
       showTip(ev, `<b>${esc(name)}</b>${tn ? `<br>A U.S. territory in ${dt(S.d).getUTCFullYear()}, not yet a state` : ""}${mapMode === "wire" ? `<br>${esc(wireNote(k))}` : ""}<br>${cov.length ? cov.map(c => `${fmtM(c[0])}: ${esc(c[1])}`).join("<br>") : "Nothing from here yet"}`); }
     else if (p.dataset.pin) { const L = S.leads.find(l => l.id === p.dataset.pin), st = ALL[p.dataset.pin]; if (!L) return; showTip(ev, `<b>${esc(ttl(st.id))}</b><br>${esc(placeName(st.city))}<br>${L.status === "new" ? "New story. Click to assign." : L.status === "ready" ? "Filed. Click to write it." : `${L.src === "wire" ? "Wire copy" : L.src === "bureau" ? `Your ${burName(L.bur)} bureau` : esc(repName(L.rep))} files ${fmtS(L.ready)}`}`); }
     else if (p.dataset.city) { const k = p.dataset.city, cov = coverage(c => c === k); showTip(ev, `<b>${esc(burName(k))}</b>${S.bur[k] ? `<br>${k === "harlem" ? "Your bureau" : `Your bureau: access ${access(k)}`}${chiefOf(k) ? `<br>Run by ${esc(chiefOf(k).name)}` : isForeign(k) ? "<br><b>No chief</b>" : ""}${crisisOf(k) ? `<br>Now: ${esc(crisisOf(k))}` : ""}${BUR[k].cap ? `<br>${num(S.out[k] || 0)} regional readers` : ""}` : BUR[k] ? `<br>A bureau can open here${S.d < BUR[k].from ? ` from ${dt(BUR[k].from).getUTCFullYear()}` : ""}` : ""}${mapMode === "wire" ? `<br>${CITY[k] ? `Cable or telegraph: about ${Math.max(1, Math.round(CITY[k][4] * teleF()))}¢ a word` : ""}` : ""}<br>${cov.length ? cov.map(c => `${fmtM(c[0])}: ${esc(c[1])}`).join("<br>") : "Nothing from here yet"}`); }
-    else if (p.dataset.div) { const x = S.div.find(d => d.id === p.dataset.div); if (x) showTip(ev, `<b>Your America</b><br>${esc(x.yours)}<br><br><b>Ours</b><br>${esc(x.ours)}`); }
+    else if (p.dataset.div) { const x = S.div.find(d => d.id === p.dataset.div); if (x) showTip(ev, isRec() ? `<b>What the paper changed</b><br>${esc(x.yours)}` : `<b>Your America</b><br>${esc(x.yours)}<br><br><b>Ours</b><br>${esc(x.ours)}`); }
     else { const r = S.staff.find(x => x.id === p.dataset.rep); if (r) showTip(ev, `<b>${esc(r.name)}</b><br>${esc(statusOf(r))}`); }
   });
   svg.addEventListener("mouseleave", hideTip);
@@ -9905,7 +10282,7 @@ var PEOPLE_SHEETS = {
   <div class="foot">${pairPick(r)}<div class="row">${fair > r.salary ? `<button class="primary" data-raiseto="${r.id}">Raise to $${fair}, a fair wage</button>` : ""}<button data-raise="${r.id}">Raise $1 a week</button>${r.con > S.d ? "" : `<button data-con="${r.id}" ${conBar(r) ? `disabled title="${esc(conBar(r))}"` : `title="No other paper can hire ${esc(r.name)} away while it lasts"`}>Three-year contract (${money(conCost(r))})</button>`}${S.staff.length > 1 && !r.trip ? `<button data-fire="${r.id}">${sheet.fireOk === r.id ? breaks("winter") && winterNow() ? "Click again to let go. This breaks our winter rule" : "Click again to let go" : "Let go"}</button>` : ""}<button data-open="staff">All staff</button></div></div></div>`]; },
  /* every question shows both answers. Raises and offers must be answered: a skipped one used to count as a refusal */
  january: e => { const J = e.jan, by = id => S.staff.find(x => x.id === id), car = sheet.car || (sheet.car = {}), prs = sheet.prs || (sheet.prs = []), Q = [...J.asks, ...J.offers].filter(x => by(x[0]));
-  const ans = sheet.ans || (sheet.ans = S.pay === "lean" || S.mode === "full" ? {} : Object.fromEntries(Q.map(x => [x[0], 1]))), pay = k => Math.round(wage() * k * tradPay() * payPolicy().x), more = x => payMonth(Math.max(0, pay(x[x.length - 1]) - by(x[0]).salary));
+  const ans = sheet.ans || (sheet.ans = S.pay === "lean" || fullRules() ? {} : Object.fromEntries(Q.map(x => [x[0], 1]))), pay = k => Math.round(wage() * k * tradPay() * payPolicy().x), more = x => payMonth(Math.max(0, pay(x[x.length - 1]) - by(x[0]).salary));
   const two = (attr, on, a, b) => `<div class="row pick2"><button ${attr(1)} class="${on === 1 ? "primary" : ""}" aria-pressed="${on === 1}">${a}</button><button ${attr(0)} class="${on === 0 ? "primary" : ""}" aria-pressed="${on === 0}">${b}</button></div>`, tog = (id, a, b) => two(v => `data-jan="${id}:${v}"`, ans[id], a, b);
   const addMo = Q.filter(x => ans[x[0]]).reduce((t, x) => t + more(x), 0), left = Q.filter(x => ans[x[0]] == null).length + (J.req && sheet.req == null ? 1 : 0), head = (t, x) => x ? `<p class="step" style="margin:12px 0 4px">${t}</p>${x}` : "";
   const best = S.staff.slice().sort((a, b) => quality(b) - quality(a))[0], old = S.staff.slice().sort((a, b) => a.born - b.born)[0];
@@ -9958,7 +10335,7 @@ function loansPage() {
 }
 function courtPage() {
   const D = DB(), n = courtMonths(), net = S.books.net;
-  return [false, "Loans", `${offTop(`A court runs your debts. This is month ${n} of 12.`, `The last three months decide it: together, they must show a profit${S.mode === "full" ? ", or the paper closes for good" : ""}. You still set the price, assign reporters and choose stories.`)}
+  return [false, "Loans", `${offTop(`A court runs your debts. This is month ${n} of 12.`, `The last three months decide it: together, they must show a profit${fullRules() ? ", or the paper closes for good" : ""}. You still set the price, assign reporters and choose stories.`)}
   <div class="meter"><i style="left:0;width:${n / 12 * 100}%"></i></div>
   <div class="bill" style="margin-top:14px">${offRow("Last month", net > 0 ? "A profit" : "A loss", n >= 9 ? "These are the months that count." : "Practice for the last three.", mny(net), "", "", net < 0)}
   ${D.frozen ? offRow("Old debts", "Frozen by the court", "You pay nothing on them this year.", mny(D.frozen), "", "") : ""}${D.cert ? offRow("Running costs", "Spent by the receiver", "This kept the presses running. You pay nothing on it this year.", mny(D.cert), "", "") : ""}</div>`];
@@ -9970,7 +10347,7 @@ function ownersPage() {
   const pic = `<div class="own2" role="img" aria-label="${seg.map(s => `${s[0]} ${pc(s[1])}`).join(", ")}">${seg.map(s => `<span style="flex:${s[1]} 0 0"><i style="background:${s[2]}"></i><b>${pc(s[1])}</b> ${s[2] === "#a5521a" ? "A rival" : esc(s[0])}</span>`).join("")}<em></em></div>`;
   const sellB = p => twice("stock:" + p, `Sell ${pc(p)}: ${mny(nice(v * p))}`, bar || H.out + H.staff + p > .95), backB = p => twice("back:" + p, `Buy back ${pc(p)}: ${mny(buybackCost(p))}`, S.cash < buybackCost(p) || inCourt());
   const rowS = H.out || H.staff || H.pref, p1 = H.out ? Math.min(.1, H.out) : 0, half = H.out > .5 ? r2(H.out - .5) : 0;
-  const top = !rowS ? offTop("You own the whole paper.", bar ? esc(bar) : "You can sell part of it. You never pay the money back, but investors share your profits for good.") : rule ? offTop(`<span class="red">Investors control the paper.</span>`, H.vote ? `They vote on ${fmt(H.vote)}.` : S.mode === "full" ? "If they stay angry for three months, they will vote on throwing you out." : "If they stay angry for three months, they can send in a manager.") : offTop(`You own ${pc(me)} of the paper, and nobody can throw you out.`, `Investors would need more than half of the votes. The red line marks half.${H.staff && H.out + H.staff > .5 ? " Your staff votes with you, unless you pay below the going rate." : ""}${H.out >= .25 ? " They have a seat on the board and ask for something each January." : ""}`);
+  const top = !rowS ? offTop("You own the whole paper.", bar ? esc(bar) : "You can sell part of it. You never pay the money back, but investors share your profits for good.") : rule ? offTop(`<span class="red">Investors control the paper.</span>`, H.vote ? `They vote on ${fmt(H.vote)}.` : fullRules() ? "If they stay angry for three months, they will vote on throwing you out." : "If they stay angry for three months, they can send in a manager.") : offTop(`You own ${pc(me)} of the paper, and nobody can throw you out.`, `Investors would need more than half of the votes. The red line marks half.${H.staff && H.out + H.staff > .5 ? " Your staff votes with you, unless you pay below the going rate." : ""}${H.out >= .25 ? " They have a seat on the board and ask for something each January." : ""}`);
   const why = (H.why || []).map(x => `${x[0] === "+" ? "▲" : "▼"} ${esc(x.slice(1).replace(/^./, z => z.toUpperCase()))}`).join("<br>");
   return [false, "Owners", `${top}${pic}<div class="bill wide">${rowS && H.out ? offRow("Their mood", moodWord(), `<div class="meter" style="max-width:340px;margin-top:5px"><i style="left:0;width:${H.mood}%;${H.mood < 40 ? "background:var(--stamp)" : ""}"></i></div>`, "", "", `<span style="font-size:15px">${why || "They have just arrived."}</span>`)
    + offRow("Their dividend", `${pc(DEBT.payout[H.payout || "normal"])} of their part of the profits`, mgr || "A bigger dividend keeps them happy. A smaller one keeps cash in the paper.", H.div ? mny(H.div) : "$0", "last month", Object.keys(PAYOUT).map(k => `<button data-dbt="div:${k}" class="${(H.payout || "normal") === k ? "primary" : ""}" ${mgr ? "disabled" : ""}>${PAYOUT[k]}</button>`).join("")) : ""}
@@ -10111,7 +10488,7 @@ const savingPage = () => [false, "Menu", `${offTop(netOn() ? "Your paper saves b
 const numberPage = () => [true, "Your save number", `${numberCard(S.num)}<p class="small" style="margin:0 0 10px">You can see it again under Saving in the menu. The game saves by itself.</p><button class="primary" data-net="wrote">I wrote it down</button>`];
 const twoSaves = () => { const o = netAsk; if (!o) return savingPage(); return [true, "You have two saves", `<p style="margin:0 0 10px">There are two versions of your paper, one online and one on this computer, and only one can go to press. Pick the one to keep playing. The other will be replaced for good.</p><div class="modes"><button data-net="take"><span>Online</span>${saveOf({ paper:o.paper, d:o.day }, o.at)}</button><button data-net="keep"><span>This computer</span>${saveOf(S)}</button></div><p class="small" style="margin:10px 0 0">Not sure? <button class="linkbtn" data-net="file">Download this computer's save as a file</button> first.</p>`]; };
 /* the start screen */
-const openForm = () => `<div class="numform"><label for="sn">Save number</label><input id="sn" autocomplete="off" maxlength="16" placeholder="ABCDE-23456"><label for="snn">Your name</label><input id="snn" maxlength="40" autocomplete="off"><label for="snp">Class period</label><input id="snp" maxlength="10" autocomplete="off"><button type="button" data-net="open" style="margin-top:8px">Open my paper</button><p id="netmsg" class="small neterr" role="alert"></p></div>`;
+const openForm = () => `<div class="numform"><label for="sn">Save number</label><input id="sn" autocomplete="off" maxlength="16" placeholder="ABCDE-23456"><label for="snn">Your name</label><input id="snn" maxlength="40" autocomplete="off"><label for="snp">Class period (for a class game)</label><input id="snp" maxlength="10" autocomplete="off"><button type="button" data-net="open" style="margin-top:8px">Open my paper</button><p id="netmsg" class="small neterr" role="alert"></p></div>`;
 const netStart = has => !netOn() ? "" : `<div id="netstart">${has && has.num ? `<p id="netstat" class="small" role="status" style="margin:0 0 6px"></p>` : ""}<details><summary>Have a save number?</summary>${openForm()}</details></div><hr>`;
 const netSay = m => { const e = $("#netmsg"); if (e) e.textContent = m; else if (m) say(m); };
 /* look for a newer save as soon as the start screen opens. Continue then opens whichever is right */
@@ -10140,11 +10517,11 @@ async function netClick(k, b) {
   if (k !== "open") return;
   const id = readNumber($("#sn").value), who = { name:$("#snn").value.trim(), period:$("#snp").value.trim() }, mine = load(); netSay("");
   if (!/^[A-HJKMNP-Z2-9]{10}$/.test(id)) { netSay("A save number has ten letters and numbers. It never uses 0, 1, I, L or O."); return; }
-  if (!who.name || !who.period) { netSay("Type your name and class period too. They go on your report card, and they are not kept online."); return; }
+  if (!who.name) { netSay("Type your name too. It is not kept online."); return; }
   if (mine && mine.num === id) { netSay("That paper is already on this computer. Go back to the menu and press Continue."); return; }
   if (mine && openAnyway !== id && !isOnline(mine)) { openAnyway = id; netSay(`This computer has a paper that is not saved online yet: ${mine.paper}. Opening yours replaces it. Press Open again to go ahead.`); return; }
   b.disabled = true;
-  try { const o = await cl.get(id); if (!o) netSay("No paper has that number. Check it and try again."); else if (!S) { linkTo(id); netTake(o, who); } }
+  try { const o = await cl.get(id); if (!o) netSay("No paper has that number. Check it and try again."); else if (!who.period && importCode(o.save).mode !== "rec") netSay("Type your class period too. It goes on your report card, and it is not kept online."); else if (!S) { linkTo(id); netTake(o, who); } }
   catch(e) { netSay("The game can't reach the online saves. Check the internet and try again."); } finally { b.disabled = false; }
 }
 document.addEventListener("click", ev => { const b = ev.target.closest("[data-net]"); if (b && !b.disabled) { ev.stopImmediatePropagation(); netClick(b.dataset.net, b); } }, true);
@@ -10207,6 +10584,7 @@ var READER_SHEETS = {
 /* ---------- the Records window: the report card, the stories you ran, the wire, and what we said ---------- */
 const figs = (L, n) => `<div class="strip vs"${n ? ` style="--c:${n}"` : ""}>${L.map(([l, a, b]) => `<div><span>${l}</span><b>${a}</b><small>${b}</small></div>`).join("")}</div>`;
 function reportPage() {
+  if (isRec()) return recReport();
   const s = chStats(S.ch), C = CHAPTERS[S.ch - 1], inCh = e => (e.ch || 1) === S.ch, M = S.morgue.filter(inCh), Q = S.quick.filter(inCh), sup = M.reduce((t, e) => t + e.sup, 0), pk = M.reduce((t, e) => t + e.picks.length, 0), old = Object.keys(S.chRep).map(Number).sort(), rk = race().findIndex(p => p.me) + 1, st = (S.chStart || {})[S.ch], g = st && st.readers ? Math.round((allCirc() - st.readers) / st.readers * 100) : null;
   const rum = M.reduce((t, e) => t + (e.rum || 0), 0) + Q.filter(q => q.res === "sens" || q.sw).length, f = (l, sub, v) => `<div class="ofp"><span>${l}${sub ? `<small>${sub}</small>` : ""}</span><b>${v}</b></div>`;
   return [false, "Records", `${offTop(`Chapter ${S.ch}, ${C.name}: ${s.ran} of ${s.total} stories run.`, `${esc(S.name)}, Period ${esc(S.period)}. ${esc(S.paper)}, ${fmt(S.d)}.`)}
@@ -10217,17 +10595,18 @@ function reportPage() {
 }
 /* every story you ran. The ones that went wrong come first, because those are worth reading again */
 function storiesPage() {
-  const chs = [...new Set([...S.morgue, ...S.quick].map(e => e.ch || 1))].sort((a, b) => a - b), bad = e => e.sup < e.picks.length, badq = q => q.res !== "ok", big = S.morgue.filter(e => ALL[e.id]), sm = S.quick.filter(q => ALL[q.id]), art = S.art.filter(a => IMGS[a.k]), miss = big.filter(bad).length + sm.filter(badq).length + art.filter(a => !a.right).length, at = sheet.mt || (miss && chs.length > 1 ? "miss" : String(chs[chs.length - 1] || 1));
-  if (!big.length && !sm.length) return [false, "Records", offTop("You have not run a story yet.", "Every story you print is kept here, with what really happened.")];
-  const inn = (e, b) => at === "miss" ? b : String(e.ch || 1) === at, new1 = (x, y) => y.d - x.d, B = big.filter(e => inn(e, bad(e))).sort(new1), Q = [...sm.map(q => ({ d:q.d, ch:q.ch, t:ttl(q.id), r:q.res === "ok" ? "Right" : q.res === "sens" ? "Right, but shouted" : "Missed", b:badq(q), a:"q:" + S.quick.indexOf(q) })), ...art.map(a => ({ d:a.d, ch:a.ch, t:`Picture: ${IMGS[a.k].cap.split(/[.,;:(]/)[0]}`, r:a.right ? "Right picture" : "Wrong picture", b:!a.right, a:"a:" + S.art.indexOf(a) }))].filter(q => inn(q, q.b)).sort(new1);
-  const row = (at, d, t, r, no) => `<button class="mr" ${at}><b>${esc(t)}</b><small>${fmtM(d)}. ${no ? `<span class="red">${r}</span>` : r}</small></button>`, nb = sheet.more ? 1e3 : clamp(Math.floor((innerHeight - 395) / 46), 5, 14), nq = nb * 2, more = Math.max(0, B.length - nb) + Math.max(0, Q.length - nq), tab = (k, l) => `<button data-mt="${k}" class="${at === String(k) ? "primary" : ""}" aria-pressed="${at === String(k)}">${l}</button>`;
-  return [false, "Records", `${offTop(`You have run ${many(big.length, "big story", "big stories")} and ${many(sm.length, "small one")}.${miss ? ` ${miss} ${miss === 1 ? "is" : "are"} worth another look.` : ""}`, "Click a story to read it again, with what really happened.")}
+  const chs = [...new Set([...S.morgue, ...S.quick].map(e => e.ch || 1))].sort((a, b) => a - b), rec = isRec(), bad = e => !rec && e.sup < e.picks.length, badq = q => !rec && q.res !== "ok", big = S.morgue.filter(e => ALL[e.id]), sm = S.quick.filter(q => ALL[q.id]), art = S.art.filter(a => IMGS[a.k]), miss = big.filter(bad).length + sm.filter(badq).length + art.filter(a => !a.right).length, at = sheet.mt || (miss && chs.length > 1 ? "miss" : String(chs[chs.length - 1] || 1));
+  if (!big.length && !sm.length) return [false, "Records", offTop("You have not run a story yet.", rec ? "Every story you print is kept here." : "Every story you print is kept here, with what really happened.")];
+  const inn = (e, b) => at === "miss" ? b : String(e.ch || 1) === at, new1 = (x, y) => y.d - x.d, B = big.filter(e => inn(e, bad(e))).sort(new1), Q = [...sm.map(q => ({ d:q.d, ch:q.ch, t:ttl(q.id), r:rec ? `“${angleHead(q)}”` : q.res === "ok" ? "Right" : q.res === "sens" ? "Right, but shouted" : "Missed", b:badq(q), a:"q:" + S.quick.indexOf(q) })), ...art.map(a => ({ d:a.d, ch:a.ch, t:`Picture: ${IMGS[a.k].cap.split(/[.,;:(]/)[0]}`, r:rec ? (RECPIC[a.size] || RECPIC[1]).done : a.right ? "Right picture" : "Wrong picture", b:!a.right, a:"a:" + S.art.indexOf(a) }))].filter(q => inn(q, q.b)).sort(new1);
+  const row = (at, d, t, r, no) => `<button class="mr" ${at}><b>${esc(t)}</b><small>${fmtM(d)}. ${no ? `<span class="red">${r}</span>` : r}</small></button>`, nb = sheet.more ? 1e3 : clamp(Math.floor((innerHeight - 395) / 46), 5, 14), nq = (rec && !sheet.more ? clamp(Math.floor((innerHeight - 395) / 66), 4, 10) : nb) * 2, more = Math.max(0, B.length - nb) + Math.max(0, Q.length - nq), tab = (k, l) => `<button data-mt="${k}" class="${at === String(k) ? "primary" : ""}" aria-pressed="${at === String(k)}">${l}</button>`;
+  return [false, "Records", `${offTop(`You have run ${many(big.length, "big story", "big stories")} and ${many(sm.length, "small one")}.${miss ? ` ${miss} ${miss === 1 ? "is" : "are"} worth another look.` : ""}`, rec ? "Click a story to read it again." : "Click a story to read it again, with what really happened.")}
   <div class="row flt">${miss ? tab("miss", "Worth another look") : ""}${chs.map(n => tab(n, `Chapter ${n}`)).join("")}</div>
-  <div class="mor"><section><h3>Big stories</h3>${B.slice(0, nb).map(e => row(`data-reopen="${S.morgue.indexOf(e)}"`, e.d, ALL[e.id][e.stance].head, `${e.sup} of ${e.picks.length} cards backed it${e.rum ? ", with a rumor" : ""}`, bad(e))).join("") || "<p>None.</p>"}</section><section><h3>Small stories</h3>${Q.length ? `<div class="mq">${Q.slice(0, nq).map(q => row(`data-open="small" data-tab="${q.a}"`, q.d, q.t, q.r, q.b)).join("")}</div>` : "<p>None.</p>"}</section></div>${more ? `<div class="row" style="margin-top:9px"><button data-more>Show ${more} more</button></div>` : ""}`];
+  <div class="mor"><section><h3>Big stories</h3>${B.slice(0, nb).map(e => row(`data-reopen="${S.morgue.indexOf(e)}"`, e.d, ALL[e.id][e.stance].head, rec ? recMix(e) + (e.rum ? ", with a rumor" : "") : `${e.sup} of ${e.picks.length} cards backed it${e.rum ? ", with a rumor" : ""}`, bad(e))).join("") || "<p>None.</p>"}</section><section><h3>Small stories</h3>${Q.length ? `<div class="mq">${Q.slice(0, nq).map(q => row(`data-open="small" data-tab="${q.a}"`, q.d, q.t, q.r, q.b)).join("")}</div>` : "<p>None.</p>"}</section></div>${more ? `<div class="row" style="margin-top:9px"><button data-more>Show ${more} more</button></div>` : ""}`];
 }
 /* one small story or picture, as it was answered. The answers keep one order, so that reading draws no luck */
 function smallPage(a) {
   const [k, i] = a.split(":"), x = (k === "a" ? S.art : S.quick)[+i];
+  if (k === "a" && isRec()) return [true, (RECPIC[x.size] || RECPIC[1]).done, `<div class="recpic"><img src="${imgSrc(x.k)}" alt=""><p class="cap">${esc(IMGS[x.k].cap)}</p></div>`];
   if (k === "a") { const p = IMGS[x.k], w = !x.right && IMGS[x.pick], fig = (q, c) => `<button class="${c}" disabled style="opacity:1"><img src="${imgSrc(q)}" alt=""><span class="cap">${esc(IMGS[q].cap)}</span></button>`; return [true, w ? "The picture you missed" : "The picture you chose", `<div class="art two">${fig(x.k, "right")}${w ? fig(x.pick, "wrong") : ""}</div><p class="small muted" style="margin:8px 0 0">${fmt(x.d)}. ${w ? "The one marked in red ran with the story." : "It ran with the right story."}</p>`]; }
   const st = ALL[x.id], n = st.f === "hl" ? ["ok", "sens", "bad", ...(st.sw ? ["sw"] : [])] : (st.f === "lead" ? st.facts : st.opts).map((_, j) => j);
   return SHEETS.quick({ id:x.id, status:"printed", order:n, past:1 });
@@ -10251,9 +10630,9 @@ var RECORD_SHEETS = { report:() => reportPage(), morgue:() => storiesPage(), sma
 /* ---------- the Menu window: paused, saving, how to play, and the songs ---------- */
 const sndRow = (k, l) => `<div class="sndrow"><button data-mtog="${k}" class="${AU.pref[k] > 0 ? "primary" : ""}" aria-pressed="${AU.pref[k] > 0}">${l}: ${AU.pref[k] > 0 ? "on" : "off"}</button><input type="range" min="0" max="1" step="0.05" data-vol="${k}" value="${AU.pref[k]}" aria-label="${l} volume"></div>`;
 const bigBtn = (at, t, d, c = "") => `<button ${at} class="mb ${c}"><b>${t}</b><span>${d}</span></button>`;
-const pausedPage = () => [false, "Menu", `${offTop(`The clock is stopped at ${fmt(S.d)}.`, `This is a ${MODES[S.mode].n} game. Esc opens and closes this menu, and Space stops the clock.`)}
+const pausedPage = () => [false, "Menu", `${offTop(`The clock is stopped at ${fmt(S.d)}.`, `${isRec() ? "" : `This is a ${MODES[S.mode].n} game. `}Esc opens and closes this menu, and Space stops the clock.`)}
   <div class="mm"><section><h3>The paper</h3>${bigBtn("data-close", "Back to the paper", "Leave the menu", "primary")}${bigBtn('data-open="settings"', "Save and load", "Take the paper to another computer")}${bigBtn("data-home", "Leave for the start menu", "Your paper is saved first")}</section>
-  <section><h3>Records</h3>${bigBtn('data-open="report"', "Report card", "Your scores and the code to hand in")}${bigBtn('data-open="morgue"', "Stories you ran", "Read any of them again")}${bigBtn('data-open="feed"', "The wire", "News and results, year by year")}</section>
+  <section><h3>Records</h3>${bigBtn('data-open="report"', isRec() ? "The paper so far" : "Report card", isRec() ? "What it has printed, earned and changed" : "Your scores and the code to hand in")}${bigBtn('data-open="morgue"', "Stories you ran", "Read any of them again")}${bigBtn('data-open="feed"', "The wire", "News and results, year by year")}</section>
   <section><h3>Sound and screen</h3>${sndRow("music", "Music")}${sndRow("fx", "Effects")}<label class="chk"><input type="checkbox" id="ap" ${S.autoPause ? "checked" : ""}> Stop the clock when news breaks or a story is filed</label><button data-full>Full screen</button></section></div>`];
 function songsPage() {
   const cur = nowSong(), L = songsYet(), more = SONGS.length - L.length;
@@ -10274,7 +10653,7 @@ const FAMILY = {
   Readers:() => [["who", "Who reads us", 1], ["repute", "What they think", hasPan("cred")], ["pricing", "Price and pages", hasPan("price")], ["ads", "Advertising", hasPan("price")], ["crusades", "Crusades", S.d >= D(1898,1,1)]],
   "Park Row":() => [["rowall", "Every paper", 1], ...race().filter(p => !p.me).map(p => ["rival", esc(p.n.replace(/^The /, "")), 1, p.k])],
   Bureaus:() => [["bureaus", "Your bureaus", burOpen().length], ["buropen", "Open another", 1]],
-  Records:() => [["report", "Report card", 1], ["morgue", "Stories you ran", 1], ["feed", "The wire", 1], ["founding", "What we said", S.fd]],
+  Records:() => [["report", isRec() ? "The paper so far" : "Report card", 1], ["morgue", "Stories you ran", 1], ["feed", "The wire", 1], ["founding", "What we said", S.fd]],
   Menu:() => [["menu", "Paused", 1], ["settings", "Save and load", 1], ["help", "How to play", 1], ["music", "Songs and credits", 1]]
 };
 const famOf = k => { for (const n in FAMILY) { const L = FAMILY[n]().filter(x => x[2]); if (L.some(x => x[0] === k)) return { n, L }; } return null; };
@@ -10331,13 +10710,13 @@ const SHEETS = {
   const warn = st.censor && inEspionage() ? `<div class="postal">POST OFFICE NOTICE. Under the Espionage Act, a paper that prints “${esc(st[st.censor].head)}” risks ${S.postal ? "losing its mailing privileges" : "an official warning"}.</div>` : "";
   const cf = st.crusade && fightOn(st.crusade.track), cl = k => { const sd = st.crusade.side === k ? 1 : -1; return sd < 0 && st.crusade.only || !sideOf(cf, sd) ? "" : `<small class="fside">${esc(cf.n)}: helps “${esc(sideOf(cf, sd).n)}”</small>`; };
   return [false, (st.special ? `<span class="spectag">Special edition · ${esc(st.special)}</span> ` : "") + esc(st.title), evidence(L.cards.length, { brief:`<p class="brief">${esc(st.brief)} <span class="muted">Filed by ${L.src === "wire" ? "wire service" : L.src === "bureau" ? `${coverer(L) ? esc(coverer(L).name) + ", " : ""}your ${esc(burName(L.bur))} bureau` : esc(repName(L.rep))}. Deadline ${fmtS(L.deadline)}.</span></p>`,
-   note:!S.morgue.length && !taught() ? `<div class="lnote">Your first real editorial works like the practice: pick a side, then three cards that back it. A card marked UNCONFIRMED is a rumor. This one counts.</div>` : "",
+   note:!S.morgue.length && !taught() ? `<div class="lnote">Your first real editorial works like the practice: pick a side, then three cards${isRec() ? "" : " that back it"}. A card marked UNCONFIRMED is a rumor. This one ${isRec() ? "is for sale" : "counts"}.</div>` : "",
    stances:["A","B"].map(k => `<button class="stance ${stance === k ? "sel" : ""}" data-stance="${k}"><span class="h">${esc(st[k].head)}</span><span class="d">${esc(st[k].deck)}</span>${cf ? cl(k) : ""}</button>`).join(""), extra:warn + `${rule("who") && picks.some(i => st.cards[i].r) ? `<p class="small red" style="margin:6px 0 0">${esc(breaks("who"))}</p>` : ""}`,
-   pick:`2. Pick ${max === 4 ? "3 or 4" : "3"} cards that support it`,
+   pick:isRec() ? `2. Pick ${max === 4 ? "3 or 4" : "3"} cards to print. Cards for your headline win readers and push its cause. The other side's cards win trust` : `2. Pick ${max === 4 ? "3 or 4" : "3"} cards that support it`,
    foot:`<span><b>${picks.length} of ${max}</b> picked</span><button class="primary" data-print="${id}" ${stance && picks.length >= 3 ? "" : "disabled"}>Send to press</button>`,
    cards:L.cards.map((i, n) => { const c = st.cards[i], sel = picks.includes(i);
     return `<button class="card ${sel ? "sel" : ""}" style="--r:${(n % 3 - 1) * .5}deg" data-card="${i}" ${stance ? "" : `disabled title="Choose a stance first"`} aria-pressed="${sel}">${c.r ? `<span><span class="unc">UNCONFIRMED:</span>${esc(c.t.replace("UNCONFIRMED:", ""))}</span>` : `<span>${esc(c.t)}</span>`}${c.eye ? `<span class="eye">Seen by your ${esc(burName(c.eye))} bureau</span>` : ""}${chartCard(c)}${L.hint === i ? `<span class="note">${esc((coverer(L) || { name:"Your reporter" }).name)}: this backs "${esc(st[c.s].head)}"</span>` : ""}${S.legal && c.r ? (L.bad || []).includes(i) ? `<span class="warn">Your lawyer: this one won't hold up.</span>` : `<span class="safe">Your lawyer: risky, but defensible.</span>` : ""}</button>`; }).join("") })]; },
- quick: L => { const st = ALL[L.id], done = L.status === "printed" ? S.quick.find(q => q.id === L.id) : null, past = L.past;
+ quick: L => { if (isRec()) return anglePage(L); const st = ALL[L.id], done = L.status === "printed" ? S.quick.find(q => q.id === L.id) : null, past = L.past;
   let opts = "", prompt = "";
   if (st.f === "hl") { prompt = st.sw ? "Pick the headline. One of these may claim more than the wire did, so check every word." : "Pick the headline. It has to fit the facts as well as the column."; if (L.order && st.sw && !L.order.includes("sw")) L.order = shuffle([...L.order, "sw"]);
     const o = L.order || (L.order = shuffle(st.sw ? ["ok","sens","bad","sw"] : ["ok","sens","bad"]));
@@ -10355,10 +10734,10 @@ const SHEETS = {
    <div class="cols"><div>${ed.picks.map(i => `<p>${esc(st.cards[i].t.replace(/^UNCONFIRMED: (A|An|The|Some|Many|Several|One|Two|Three)\b/, (m, w) => "UNCONFIRMED: " + w.toLowerCase()).replace("UNCONFIRMED: ", "It is reported that "))}</p>`).join("")}<p class="small"><i>${ed.wire ? "By telegraph." : `From ${ed.rep.startsWith("our ") ? esc(ed.rep) : "our correspondent, " + esc(ed.rep)}.`}</i></p></div>
    <div class="side">${recent.length ? recent.map(e => `<h4>${esc(ALL[e.id][e.stance].head)}</h4><span>${fmtS(e.d)}</span>`).join("") : `<h4>Wanted</h4><span>Reliable newsboys, loud. Apply on Park Row.</span>`}</div></div></div>
   <div class="result"><b>How the edition did</b>
-   <div class="stat"><div>Supporting cards<strong>${ed.sup} of ${ed.picks.length}</strong></div><div>New readers<strong>${sgn(G.reduce((t, g) => t + ed.gains[g], 0))}</strong></div><div>Credibility<strong>${ed.sup >= 2 && !ed.opp ? "Rising" : ed.opp ? "Falling" : "Flat"}</strong></div></div>
-   ${ed.fb.map(([i, v, m]) => `<div class="fb"><span class="k ${v}">${v === "ok" || v === "hot" ? "✓" : v === "no" ? "✗" : "~"}</span>${esc(st.cards[i].t.replace("UNCONFIRMED: ", "").slice(0, 80))}${st.cards[i].t.length > 80 ? "…" : ""} <span class="${v}">${esc(m)}</span></div>`).join("")}
+   ${isRec() ? recResult(ed) : `<div class="stat"><div>Supporting cards<strong>${ed.sup} of ${ed.picks.length}</strong></div><div>New readers<strong>${sgn(G.reduce((t, g) => t + ed.gains[g], 0))}</strong></div><div>Credibility<strong>${ed.sup >= 2 && !ed.opp ? "Rising" : ed.opp ? "Falling" : "Flat"}</strong></div></div>
+   ${ed.fb.map(([i, v, m]) => `<div class="fb"><span class="k ${v}">${v === "ok" || v === "hot" ? "✓" : v === "no" ? "✗" : "~"}</span>${esc(st.cards[i].t.replace("UNCONFIRMED: ", "").slice(0, 80))}${st.cards[i].t.length > 80 ? "…" : ""} <span class="${v}">${esc(m)}</span></div>`).join("")}`}
    <div class="fb">New readers arrive with next month's books: ${G.map(g => `<span style="white-space:nowrap"><i class="sw" style="background:${GHEX[g]}"></i>${GN[g]} ${sgn(ed.gains[g])}</span>`).join(" · ")}</div>
-   ${ed.rum ? `<div class="fb no"><b>Rumor risk:</b> you ran ${ed.rum} unconfirmed claim${ed.rum > 1 ? "s" : ""}. About 1 in 3 turn out false. If one does, you'll have to take it back in print: credibility falls, readers leave, and it stops counting as accurate on your report card.</div>` : ""}
+   ${ed.rum ? `<div class="fb no"><b>Rumor risk:</b> you ran ${ed.rum} unconfirmed claim${ed.rum > 1 ? "s" : ""}. About 1 in 3 turn out false. If one does, you'll have to take it back in print: credibility falls${isRec() ? " and readers leave" : ", readers leave, and it stops counting as accurate on your report card"}.</div>` : ""}
    ${allCirc() >= pressCap() * .98 ? `<div class="fb no"><b>Your press is full.</b> It can print only ${num(pressCap())} copies a day, so new readers can't get a paper. Add press capacity under Expansion.</div>` : ""}
    ${ed.noap ? `<div class="fb no"><b>Not in the AP:</b> the Associated Press papers had it on the street before you did, so this story won 15% fewer readers. Join under Expansion.</div>` : ""}
    ${ed.infl ? `<div class="fb">${ed.infl.s ? `This headline moved the fight <b>${Math.abs(ed.infl.amt).toFixed(1)}</b> toward “${esc(ed.infl.s)}.”` : `Influence on ${esc((TRACKS[ed.infl.t] || "").toLowerCase())}: <b>${ed.infl.amt >= 0 ? "+" : ""}${ed.infl.amt.toFixed(1)}</b>`}</div>` : ""}
@@ -10366,8 +10745,8 @@ const SHEETS = {
    ${ed.postal ? `<div class="fb no">Somebody at the Post Office has cut this editorial out and kept it.</div>` : ""}
    ${ed.extra ? `<div class="fb">Extra edition: ${sgn(ed.extra)} more readers next month.</div>` : S.press >= 1 && ed.d === S.d && G.reduce((t, g) => t + ed.gains[g], 0) > 0 ? `<div class="row" style="margin-top:6px"><button data-extra="${S.morgue.indexOf(ed)}" ${S.cash < extraCost() ? "disabled" : ""}>Rush out an extra edition (${money(extraCost())})</button><span class="fb">Wins about ${S.newsboys ? "60" : "30"}% more readers from this story${S.newsboys ? "" : " (60% with newsboy routes)"}.</span></div>` : ""}
    ${rivals.map(([k, n]) => `<div class="fb">${n} ran: <b>${esc(st[k].head)}</b>${st[k].s === ed.stance ? " (same stance as yours)" : st[k].s ? " (the other stance)" : ""}</div>`).join("")}
-   <div class="row" style="margin-top:9px"><button class="primary" data-iot="${S.morgue.indexOf(ed)}">${!rereading() && st.art && IMGS[st.art] && !S.art.some(a => a.k === st.art) ? "Next: choose the illustration" : "Read: In Our Timeline"}</button></div></div></div>`]; },
- art: a => { const st = ALL[a.next]; if (!a.set) a.set = shuffle([a.k, ...shuffle(Object.keys(IMGS).filter(x => x !== a.k)).slice(0, 2)]);
+   <div class="row" style="margin-top:9px"><button class="primary" data-iot="${S.morgue.indexOf(ed)}">${!rereading() && st.art && IMGS[st.art] && !S.art.some(a => a.k === st.art) ? isRec() ? "Next: the picture" : "Next: choose the illustration" : isRec() ? rereading() ? "Back to your stories" : "Back to the office" : "Read: In Our Timeline"}</button></div></div></div>`]; },
+ art: a => { if (isRec()) return recArt(a); const st = ALL[a.next]; if (!a.set) a.set = shuffle([a.k, ...shuffle(Object.keys(IMGS).filter(x => x !== a.k)).slice(0, 2)]);
   return [false, "Which illustration runs with this story?", `<p class="small" style="margin:0">Story: <b>${esc(st.title)}</b>. The engraver has three pictures on the table. Pick the one that shows this event. Captions appear after you choose.</p>
   <div class="art">${a.set.map((x, n) => `<button data-artpick="${x}"><img src="${imgSrc(x)}" alt="Period image ${n + 1}" onerror="this.style.visibility='hidden';var f=document.querySelector('.artfail');if(f)f.hidden=false"></button>`).join("")}</div><div class="feedback artfail" hidden>These period images could not load. You can skip this step without losing anything.<div class="row" style="margin-top:8px"><button class="primary" data-artskip>Skip (no penalty)</button></div></div><div class="row" style="margin-top:8px"><button data-artskip>Skip the art desk</button></div>`]; },
  artdone: a => { const right = a.pick === a.k;
@@ -10386,7 +10765,7 @@ const SHEETS = {
  owners:() => ownersPage(),
  savings:() => savingsPage(),
  years:() => yearsPage(),
- chapterEnd: n => [true, `Chapter ${n} complete: ${CHAPTERS[n - 1].name}`, `<p style="margin:0 0 10px">${esc(S.paper)} is still printing on ${fmt(S.d)}, which is more than several of its neighbors can say. Here is your report card for this chapter. Write down the code, or submit it now as your teacher directs.</p>${reportCard(n, true)}<div class="row" style="margin-top:12px"><button class="primary" data-nextch>Go on to Chapter ${n + 1}: ${CHAPTERS[n].name}</button><button data-open="settings">Check your save first</button></div>`],
+ chapterEnd: n => isRec() ? recChapter(n) : [true, `Chapter ${n} complete: ${CHAPTERS[n - 1].name}`, `<p style="margin:0 0 10px">${esc(S.paper)} is still printing on ${fmt(S.d)}, which is more than several of its neighbors can say. Here is your report card for this chapter. Write down the code, or submit it now as your teacher directs.</p>${reportCard(n, true)}<div class="row" style="margin-top:12px"><button class="primary" data-nextch>Go on to Chapter ${n + 1}: ${CHAPTERS[n].name}</button><button data-open="settings">Check your save first</button></div>`],
  chapterIntro: n => { const C = CHAPTERS[n - 1]; return [true, `Chapter ${n}: ${C.name}, ${dt(C.start).getUTCFullYear()}–${dt(C.end).getUTCFullYear()}`, `${S.fresh && n === S.ch ? `<p style="margin:0 0 10px;border-left:4px solid var(--ink);padding-left:10px"><b>A fresh investor.</b> Your paper ended the last chapter in trouble (${num(S.fresh.before.readers)} readers, ${money(S.fresh.before.cash)}). A new backer has paid off your debts, rebuilt your circulation and asked no questions, so you start this chapter with ${num(S.fresh.readers)} readers, ${money(S.fresh.cash)} and at least two reporters. Spend it as if there won't be another.</p>` : ""}${C.intro.map(p => `<p style="margin:0 0 10px">${esc(p)}</p>`).join("")}<p class="small muted" style="margin:0 0 10px">New system: ${esc(C.sys)}.</p>${n === 1 && S.d === 0 ? `<div class="row"><button class="primary" data-first="go">Learn the job: print a practice edition</button><button data-first="skipall">I've played before</button></div>` : `<button class="primary" data-startch>Start ${dt(C.start).getUTCFullYear()}</button>`}`]; },
  final: () => [false, S.failed ? `${fmt(S.failed)}: ${S.failHow === "voted" ? "your last edition" : "the last edition"}` : "December 1941: the final edition", finalPage()],
  twosaves: () => twoSaves(),
@@ -10409,11 +10788,11 @@ function finalPage() {
   const divs = S.div, soft = SOFT.filter(s => { const F = (S.fights || {})[s.f.id] || {}; return !S.soft[s.id] && F.side === s.side && !(S.failed && s.by > S.failed); });
   const all = Object.keys(S.chRep).map(Number).sort();
   let s = 0, p = 0; S.morgue.forEach(e => { s += e.sup; p += e.picks.length; });
-  return `${S.failed ? `<p style="margin:0 0 10px">${S.failHow === "voted" ? "<b>The board has voted.</b> Your investors own most of the paper, and they have chosen a new editor. The name on the building will stay. Yours comes off the door. Under you," : S.failHow === "court" ? "The judge has read the books twice. After a year in court, the paper still spends more than it earns, so its presses will be sold and the doors closed." : "The creditors have locked the doors. The last edition is still on the stands."} ${esc(S.paper)} ran for ${Math.floor(S.failed / 365.25)} years, printed ${S.morgue.length + S.quick.length} stories, and once sold ${num(Math.max(allCirc(), ...S.hist.map(h => G.reduce((t, g) => t + h.R[g], h.out || 0))))} copies a day. Every chapter you played still counts, and the codes below are final.</p>` : `<p style="margin:0 0 10px">${esc(S.paper)} put its last edition of the campaign to bed in December 1941, as the country went to war. ${num(allCirc())} readers a day, ${money(S.cash + S.safe)} in the bank and the safe, ${S.staff.length} on staff, and bureaus in ${Object.keys(S.bur).length ? Object.keys(S.bur).map(burName).join(", ") : "no other cities"}.${S.rivals.world.gone && S.div.some(d => d.id === "world_sold") ? " You outlasted Pulitzer's World, which nobody on Park Row would have bet on." : ""}</p>`}
-  <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><h3 class="vs">Your America</h3>${divs.length ? divs.map(d => `<div class="vsrow"><b>${fmtM(d.d)}</b> ${esc(d.yours)}</div>`).join("") : `<p class="small">Your paper reported history and left it where it was. Every outcome below happened just as it did in ours.</p>`}</div>
-  <div><h3 class="vs">Ours</h3>${divs.map(d => `<div class="vsrow">${esc(d.ours)}</div>`).join("")}${soft.map(x => `<div class="vsrow muted">${esc(x.ours)}</div>`).join("")}</div></div>
+  return `${S.failed ? `<p style="margin:0 0 10px">${S.failHow === "voted" ? "<b>The board has voted.</b> Your investors own most of the paper, and they have chosen a new editor. The name on the building will stay. Yours comes off the door. Under you," : S.failHow === "court" ? "The judge has read the books twice. After a year in court, the paper still spends more than it earns, so its presses will be sold and the doors closed." : "The creditors have locked the doors. The last edition is still on the stands."} ${esc(S.paper)} ran for ${Math.floor(S.failed / 365.25)} years, printed ${S.morgue.length + S.quick.length} stories, and once sold ${num(Math.max(allCirc(), ...S.hist.map(h => G.reduce((t, g) => t + h.R[g], h.out || 0))))} copies a day.${isRec() ? "" : " Every chapter you played still counts, and the codes below are final."}</p>` : `<p style="margin:0 0 10px">${esc(S.paper)} put its last edition of the campaign to bed in December 1941, as the country went to war. ${num(allCirc())} readers a day, ${money(S.cash + S.safe)} in the bank and the safe, ${S.staff.length} on staff, and bureaus in ${Object.keys(S.bur).length ? Object.keys(S.bur).map(burName).join(", ") : "no other cities"}.${S.rivals.world.gone && S.div.some(d => d.id === "world_sold") ? " You outlasted Pulitzer's World, which nobody on Park Row would have bet on." : ""}</p>`}
+  ${isRec() ? recAmerica() : `<div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><h3 class="vs">Your America</h3>${divs.length ? divs.map(d => `<div class="vsrow"><b>${fmtM(d.d)}</b> ${esc(d.yours)}</div>`).join("") : `<p class="small">Your paper reported history and left it where it was. Every outcome below happened just as it did in ours.</p>`}</div>
+  <div><h3 class="vs">Ours</h3>${divs.map(d => `<div class="vsrow">${esc(d.ours)}</div>`).join("")}${soft.map(x => `<div class="vsrow muted">${esc(x.ours)}</div>`).join("")}</div></div>`}
   ${S.fd ? `<hr><p class="step">What we said we were</p>${foundLedger(1)}` : ""}<hr><p class="step">The people who made it</p>${rollPage(8)}${((S.nr || {}).cus || []).length ? `<p class="small" style="margin:6px 0 0"><b>Customs of the paper:</b> ${S.nr.cus.map(c => `${esc(CUSTOMS[c.k].n(c.a))}, "${CUSTOMS[c.k].q.replace(/\.$/, "")}"`).join("; ")}.</p>` : ""}<div class="row" style="margin:6px 0 0"><button data-open="roll">The whole Roll of Honor</button></div>
-  <hr><p class="step">Final report: every chapter</p><table class="t"><tr><th>Chapter</th><th class="n">Stories</th><th class="n">Editorial</th><th class="n">Quick</th><th class="n">Code</th></tr>${all.map(n => `<tr><td>${n}. ${CHAPTERS[n - 1].name}</td><td class="n">${S.chRep[n].ran}</td><td class="n">${S.chRep[n].ed}%</td><td class="n">${S.chRep[n].qk}%</td><td class="n"><span class="stampmark">${S.chRep[n].code}</span></td></tr>`).join("")}<tr><td><b>Whole campaign</b></td><td class="n">${S.morgue.length + S.quick.length}</td><td class="n">${p ? Math.round(s / p * 100) : 0}%</td><td class="n">${S.quick.length ? Math.round(S.quick.filter(q => q.res !== "bad").length / S.quick.length * 100) : 0}%</td><td></td></tr></table>
+  <hr>${isRec() ? recLast() : `<p class="step">Final report: every chapter</p><table class="t"><tr><th>Chapter</th><th class="n">Stories</th><th class="n">Editorial</th><th class="n">Quick</th><th class="n">Code</th></tr>${all.map(n => `<tr><td>${n}. ${CHAPTERS[n - 1].name}</td><td class="n">${S.chRep[n].ran}</td><td class="n">${S.chRep[n].ed}%</td><td class="n">${S.chRep[n].qk}%</td><td class="n"><span class="stampmark">${S.chRep[n].code}</span></td></tr>`).join("")}<tr><td><b>Whole campaign</b></td><td class="n">${S.morgue.length + S.quick.length}</td><td class="n">${p ? Math.round(s / p * 100) : 0}%</td><td class="n">${S.quick.length ? Math.round(S.quick.filter(q => q.res !== "bad").length / S.quick.length * 100) : 0}%</td><td></td></tr></table>`}
   <div class="row" style="margin-top:12px"><button data-open="morgue">Stories you ran</button><button data-open="rowall">See the circulation war</button><button data-open="settings">Saving</button></div>`;
 }
 const extraCost = () => Math.round((S.press >= 3 ? 60 : 120) * econ.cost() * Math.max(1, allCirc() / 15000));
@@ -10510,23 +10889,24 @@ SHEETS.first = () => { const F = S.first, st = PRAC, h = F.side && st[F.side], n
    <div class="repopt"><b>Buy from a news agency</b><span>Cheaper, and slower to arrive. Every paper in town can print it.</span><button data-first="wire" ${F.note === "wire" ? "disabled" : ""}>Buy wire copy</button></div></div>`];
   if (F.s === "side" || F.s === "facts") {
     const n = F.picks.length, mine = i => st.cards[i].s === F.side, rum = st.cards.findIndex(c => c.r && c.s === F.side), pick = F.s === "facts";
-    const say = !pick ? pnote("Walt is back with nine cards. First decide what the paper will argue. Neither headline is the right answer. What counts is whether you can back it up.")
-      : F.note === "ask" ? pnote("This card is a rumor. Nobody has checked it. It would back your headline, and rumors sell. But about one in three turns out to be false. Then you print a retraction, and readers trust you less.", `<button data-first="run">Run it anyway</button><button class="primary" data-first="leave">Leave it out</button>`)
+    const say = !pick ? pnote(`Walt is back with nine cards. First decide what the paper will argue. Neither headline is the right answer. ${isRec() ? "Each one pleases somebody." : "What counts is whether you can back it up."}`)
+      : F.note === "ask" ? pnote(`This card is a rumor. Nobody has checked it. ${st.cards[F.at].s === F.side ? "It would back your headline, and rumors" : "It helps the other headline. Rumors"} sell. But about one in three turns out to be false. Then you print a retraction, and readers trust you less.`, `<button data-first="run">Run it anyway</button><button class="primary" data-first="leave">Leave it out</button>`)
       : F.note === "other" ? pnote("That one is true, but it helps the other headline. Look for facts that back yours.")
       : F.note === "none" ? pnote("That one is true, but it proves nothing either way. Look for facts that back your headline.")
       : F.note === "otherrum" ? pnote("That is a rumor, and it helps the other headline too. Leave it alone.")
-      : n >= 3 ? pnote("Three cards that back your headline. That is a finished editorial.", next("print", "Send to press"))
+      : n >= 3 ? pnote(isRec() ? `Three cards. ${F.picks.every(i => st.cards[i].s === F.side) ? "All of them make your case, and none of them hears the other side." : "Not all of them agree with you. The case is weaker, and readers will trust it more."}` : "Three cards that back your headline. That is a finished editorial.", next("print", "Send to press"))
       : n === 2 && !F.met ? pnote("One more. Before you choose, click the card marked <b>UNCONFIRMED</b> that is lit up.")
+      : isRec() ? pnote(n ? `${n === 1 ? "Two more." : "One more."} Any card may run.` : "Now pick three cards to print. Cards that back your headline win more readers. A card for the other side makes the paper more trusted.")
       : pnote(n ? `Good. That backs your headline. ${n === 1 ? "Two more." : "One more."}` : "Now pick three cards that back your headline.");
     return [false, st.title, top + evidence(st.cards.length, { brief:`<p class="brief">${esc(st.brief)}</p>`, note:say,
-     stances:["A", "B"].map(k => `<button class="stance ${F.side === k ? "sel" : ""}" data-first="side${k}" ${pick && n ? "disabled" : ""}><span class="h">${esc(st[k].head)}</span><span class="d">${esc(st[k].deck)}</span></button>`).join(""), pick:`2. Pick 3 cards that support it (${n} of 3)`,
+     stances:["A", "B"].map(k => `<button class="stance ${F.side === k ? "sel" : ""}" data-first="side${k}" ${pick && n ? "disabled" : ""}><span class="h">${esc(st[k].head)}</span><span class="d">${esc(st[k].deck)}</span></button>`).join(""), pick:`2. Pick 3 cards ${isRec() ? "to print" : "that support it"} (${n} of 3)`,
      cards:st.cards.map((c, i) => `<button class="card ${F.picks.includes(i) ? "sel" : ""} ${pick && (F.note === "ask" ? F.at === i : n === 2 && !F.met && i === rum) ? "lit" : ""}" style="--r:${(i % 3 - 1) * .5}deg" data-first="card${i}" aria-pressed="${F.picks.includes(i)}" ${!pick || F.note === "ask" || n >= 3 && !F.picks.includes(i) ? "disabled" : ""}>${c.r ? `<span><span class="unc">UNCONFIRMED:</span> ${esc(c.t)}</span>` : `<span>${esc(c.t)}</span>`}</button>`).join("") })]; }
   if (F.s === "page") { const ran = F.picks.some(i => st.cards[i].r), up = G.filter(g => h.win[g] > 0), dn = G.filter(g => h.win[g] < 0);
     return [false, "Your front page", `${top}<div class="split"><div class="paper"><div class="masthead">${esc(S.paper)}</div>${S.fd && S.fd.m ? `<div class="motto">${esc(S.fd.m)}</div>` : ""}<div class="dl"><span>PRACTICE EDITION, JANUARY 1877</span><span>TWO CENTS</span></div><div class="hl">${esc(h.head)}</div><div class="deck">${esc(h.deck)}</div><div class="cols"><div>${F.picks.map(i => `<p>${st.cards[i].r ? "It is reported that " + esc(st.cards[i].t.replace(/^A /, "a ")) : esc(st.cards[i].t)}</p>`).join("")}<p class="small"><i>From our correspondent, Walt Hennessey.</i></p></div><div class="side"><h4>Wanted</h4><span>Reliable newsboys, loud. Apply on Park Row.</span></div></div></div>
      <div class="result"><b>Who bought it</b>${G.map(g => `<div class="fb"><i class="sw" style="background:${GHEX[g]}"></i>${GN[g]} <b class="${h.win[g] > 0 ? "ok" : "no"}">${sgn(h.win[g])}</b></div>`).join("")}
      <p class="small">${up.map((g, i) => i ? GN[g].toLowerCase() : GN[g]).join(", ").replace(/, ([^,]*)$/, " and $1")} liked this headline. ${dn.map(g => GN[g]).join(", ")} readers did not. The other headline would have done the opposite for some of them.</p>
      ${ran ? `<div class="fb no" style="margin-top:8px"><b>A week later:</b> the rumor turns out to be false. You print a retraction, some readers leave, and the rest believe you a little less.</div>` : ""}
-     <p class="step" style="margin-top:10px">What really happened</p>${st.iot.map(p => `<p class="small" style="margin:0 0 6px">${esc(p)}</p>`).join("")}<div class="row" style="margin-top:8px">${next("price", "Next: set the price")}</div></div></div>`]; }
+     ${isRec() ? "" : `<p class="step" style="margin-top:10px">What really happened</p>${st.iot.map(p => `<p class="small" style="margin:0 0 6px">${esc(p)}</p>`).join("")}`}<div class="row" style="margin-top:8px">${next("price", "Next: set the price")}</div></div></div>`]; }
   const P = { 1:"One cent would fill the street with your readers, but you would lose money on every copy. Advertisers have to make up the difference, and yours can't yet.", 2:"Two cents is what readers expect to pay. You still lose a little on each copy, and the advertising covers it.", 5:"Five cents earns more on every copy, but workers and immigrants count pennies, and many of them will buy another paper." };
   return [true, "What should a copy cost?", `${top}<p style="margin:0 0 10px">You live on two things: the pennies readers pay and the money advertisers pay to reach them.</p><div class="row">${[1, 2, 5].map(p => `<button class="${F.price === p ? "primary" : ""}" data-first="cost${p}">${p}¢</button>`).join("")}</div>
    ${F.price ? pnote(P[F.price]) : pnote("Try a price and see what your bookkeeper says.")}
@@ -10547,7 +10927,7 @@ function firstClick(k) { const F = S.first;
   else if (k.startsWith("cost")) F.price = +k.slice(4);
   else if (k.startsWith("card")) { const i = +k.slice(4), c = PRAC.cards[i], at = F.picks.indexOf(i); F.note = "";
     if (at >= 0) F.picks.splice(at, 1);
-    else if (F.picks.length < 3) { if (c.r) { if (c.s === F.side) { F.note = "ask"; F.at = i; } else F.note = "otherrum"; } else if (c.s === "N") F.note = "none"; else if (c.s !== F.side) F.note = "other"; else F.picks.push(i); } }
+    else if (F.picks.length < 3) { if (c.r) { if (c.s === F.side || isRec()) { F.note = "ask"; F.at = i; } else F.note = "otherrum"; } else if (isRec()) F.picks.push(i); else if (c.s === "N") F.note = "none"; else if (c.s !== F.side) F.note = "other"; else F.picks.push(i); } }
   save(); drawSheet(); }
 
 /* ---- 2. panels arrive when they start to matter. when: the panel appears. pan: what lights up. q: a question that must be answered right. hit: the click that finishes the lesson ---- */
@@ -10608,8 +10988,8 @@ function coach() {
 /* home: from the start menu, where no paper is open */
 const helpPage = home => [false, "Menu", `${offTop("Cover the news, argue your side with evidence, and stay in business until 1941.", home ? "Win readers as you go." : "The clock is stopped while you read.")}<div class="helpgrid">
  <div><p class="step">When news breaks</p><p>Click it on your desk or on the map. Your own reporter costs more and gets an exclusive. Agency copy is cheap, and every paper has it. Stories have deadlines, and a rival takes the ones you miss.</p>
- <p class="step">Big stories: the editorial</p><p>Pick a headline, then three cards that back it. Both headlines can be argued. A card for the other side hurts you, and a card that proves nothing is wasted.</p>
- <p class="step">Small stories: one question</p><p>Pick the headline that fits the facts, or answer the question. A loud headline sells more copies, but it does not count as accurate on your report card.</p>
+ <p class="step">Big stories: the editorial</p><p>${isRec() ? "Pick a headline, then three cards to print. Neither headline is right. Cards that back yours win readers and push its cause. A card for the other side weakens the case and makes the paper more trusted." : "Pick a headline, then three cards that back it. Both headlines can be argued. A card for the other side hurts you, and a card that proves nothing is wasted."}</p>
+ <p class="step">Small stories: ${isRec() ? "one headline" : "one question"}</p><p>${isRec() ? "Three headlines, and all of them fit the facts. A plain one builds trust, a loud one sells, and the rest speak to somebody in particular." : "Pick the headline that fits the facts, or answer the question. A loud headline sells more copies, but it does not count as accurate on your report card."}</p>
  <p class="step">Rumors</p><p>A red UNCONFIRMED card backs your headline, but about one in three is false. A false one means a retraction and lost trust.</p></div>
  <div><p class="step">Readers and money</p><p>Readers pay pennies, and advertisers pay to reach them. Some readers leave every month, so keep printing. The books close on the first of the month. If you are losing money, check Price and pages, under Readers.</p>
  <p class="step">Credibility and sensation</p><p>Credibility brings better ads and loyal readers. Sensation sells to workers and immigrants, drives off business readers and reformers, and brings lawsuits.</p>
@@ -10719,7 +11099,7 @@ function upgradeSheet(k) {
 function leaveGame() { save(); const go = () => location.reload(); if (netOn()) Promise.race([Promise.resolve(netTouch(1)), new Promise(r => setTimeout(r, 2500))]).then(go, go); else go(); }
 
 const H = { v:"menu" }, FPAGES = ["The past", "Positions", "House rule", "Name and motto", "Signature"];
-const freshFound = () => ({ pg:0, p:null, a:ASK.map(() => null), r:null, paper:"The Evening Clarion", m:"", nm:"", pd:"", gm:"class", warn:0 });
+const freshFound = () => ({ pg:0, p:null, a:ASK.map(() => null), r:null, paper:"The Evening Clarion", m:"", nm:"", pd:"", gm:"rec", warn:0 });
 let F0 = freshFound();
 function startScreen() { H.v = "menu"; F0 = freshFound(); homeDraw(); }
 const fbtn = (cmd, on, html, cls = "") => `<button type="button" data-f="${cmd}" aria-pressed="${!!on}"${cls ? ` class="${cls}"` : ""}>${html}</button>`;
@@ -10740,7 +11120,7 @@ function homeMenu(has) {
 /* ---- the book ---- */
 const answered = () => F0.a.filter(x => x != null).length;
 const mottoes = () => { const [l, s] = kindOf(F0.a), o = [...MOTTO[l], MOTTO2[s]]; if (F0.r != null) o.unshift(RULES[F0.r].m); return o; };
-const pageDone = i => !![F0.p != null, answered() === ASK.length, F0.r != null, F0.paper.trim() && F0.m.trim(), F0.nm.trim() && F0.pd.trim()][i];
+const pageDone = i => !![F0.p != null, answered() === ASK.length, F0.r != null, F0.paper.trim() && F0.m.trim(), F0.nm.trim() && (F0.gm === "rec" || F0.pd.trim())][i];
 const foundBook = () => `<div class="found"><div class="fbook"><nav class="ftabs" id="ftabs" aria-label="Pages"></nav><div class="fpage" id="fpage"></div><div class="fturn" id="fturn"></div></div><aside class="fside" id="fside" aria-label="Your first front page">${foundSide()}</aside></div>`;
 function foundSide() {
   const P = PAST[F0.p], R = RULES[F0.r], all = answered() === ASK.length, [l, s] = kindOf(F0.a), n = F0.a.filter(x => x === 0 || x === 3).length, B = foundBooks(F0), W = ["", "one opinion", "two opinions", "three opinions", "four opinions", "five opinions", "six opinions", "seven opinions", "eight opinions"], T = KINDS[l][s];
@@ -10756,7 +11136,7 @@ const FPAGE = [
   () => `<h2>What does it believe?</h2><p class="muted">There is no right answer. The city will remember what you said.</p><div class="fqs fill">${ASK.map((q, i) => `<div class="fq" role="group" aria-label="${esc(q.t)}"><p>${q.t}</p><div class="fa4">${ANS.map((a, j) => fbtn(`a:${i}:${j}`, F0.a[i] === j, a)).join("")}</div></div>`).join("")}</div>`,
   () => `<h2>What is the rule of the house?</h2><p class="muted">Pick one. It helps you for as long as you keep it.</p><div class="frules fill">${RULES.map((r, i) => fbtn("r:" + i, F0.r === i, `<b>${r.n}</b><span class="up">▲ ${r.g}</span><span class="dn">▼ ${r.l}</span><span class="muted">Broken if ${r.b}.</span>`)).join("")}</div>`,
   () => `<h2>What goes at the top of the page?</h2><label for="pp">The name</label><div class="row" style="flex-wrap:nowrap"><input id="pp" maxlength="40" value="${esc(F0.paper)}" autocomplete="off"><button type="button" data-f="name" style="flex:none">Suggest one</button></div><label for="mo" style="margin-top:4px">The motto</label><p class="muted">It runs on every front page for sixty-four years. These suit your answers, or write your own.</p><div class="fmot fill" id="fmot"></div><input id="mo" maxlength="60" placeholder="Or write your own" value="${esc(F0.m)}" autocomplete="off" aria-label="Your own motto">`,
-  () => `<h2>Sign for it</h2><p class="muted">This is what the city will hold you to.</p><div class="fvow fill">${ASK.map((q, i) => `<div><span>${q.t}</span><b>${F0.a[i] == null ? "No answer yet" : ANS[F0.a[i]]}</b></div>`).join("")}<div><span>House rule</span><b>${F0.r == null ? "None yet" : RULES[F0.r].n}</b></div></div><div class="ftwo"><div><label for="nm">Publisher (your name)</label><input id="nm" maxlength="40" value="${esc(F0.nm)}" autocomplete="off"></div><div><label for="pd">Class period</label><input id="pd" maxlength="10" value="${esc(F0.pd)}" autocomplete="off"></div></div><div class="fmodes">${fbtn("gm:class", F0.gm === "class", "Class<span>Shorter, with gentler hard times.</span>")}${fbtn("gm:full", F0.gm === "full", "Full<span>Harder. A paper can close for good.</span>")}</div>`];
+  () => `<h2>Sign for it</h2><p class="muted">This is what the city will hold you to.</p><div class="fvow fill">${ASK.map((q, i) => `<div><span>${q.t}</span><b>${F0.a[i] == null ? "No answer yet" : ANS[F0.a[i]]}</b></div>`).join("")}<div><span>House rule</span><b>${F0.r == null ? "None yet" : RULES[F0.r].n}</b></div></div><div><label for="nm">Publisher (your name)</label><input id="nm" maxlength="40" value="${esc(F0.nm)}" autocomplete="off"></div><div class="fslip"><label class="fclass"><input type="checkbox" id="cls" data-f="gm:tick" ${F0.gm === "class" ? "checked" : ""}><i aria-hidden="true"><svg viewBox="0 0 34 34"><path d="M7 18.5c2.6 2 4.6 5 6 9C16.500 18 22 9.500 31 3"/></svg></i><span><b>Printed for a class.</b> Shorter and gentler, with a report card to hand in.</span></label><div id="pdbox" ${F0.gm === "rec" ? "hidden" : ""}><label for="pd">Period</label><input id="pd" maxlength="10" value="${esc(F0.pd)}" autocomplete="off"></div></div>`];
 const tabsDraw = () => { $("#ftabs").innerHTML = FPAGES.map((n, i) => `<button type="button" data-f="pg:${i}" class="${pageDone(i) ? "ok" : ""}" ${i === F0.pg ? 'aria-current="page"' : ""}>${n}</button>`).join(""); };
 const mottoDraw = () => { const m = $("#fmot"); if (m) m.innerHTML = mottoes().map((t, i) => fbtn("m:" + i, F0.m === t, esc(t))).join(""); };
 function flip(dir) {
@@ -10767,15 +11147,16 @@ const goPage = n => { const o = F0.pg; if (n === o || n < 0 || n > 4) return; F0
 function foundLive() {
   tabsDraw(); mottoDraw(); $("#fside").innerHTML = foundSide(); const on = { p:F0.p, r:F0.r, gm:F0.gm };
   document.querySelectorAll(".fpage [data-f]").forEach(b => { const [k, x, y] = b.dataset.f.split(":"); if (k in on) b.setAttribute("aria-pressed", String(on[k]) === x); if (k === "a") b.setAttribute("aria-pressed", F0.a[+x] === +y); });
+  if ($("#pdbox")) $("#pdbox").hidden = F0.gm === "rec";
   if ($("#told")) $("#told").innerHTML = pastBox(); for (const [id, k] of [["pp", "paper"], ["mo", "m"]]) if ($("#" + id) && $("#" + id).value !== F0[k]) $("#" + id).value = F0[k];
 }
 const need = t => { $("#needs").textContent = t; };
 function openPaper() {
-  const i = FPAGES.findIndex((_, i) => !pageDone(i)); if (i >= 0) { goPage(i); need(["Choose a past first.", "Answer all eight first.", "Pick a rule first.", "It needs a name and a motto.", "Sign your name and class period."][i]); return; }
+  const i = FPAGES.findIndex((_, i) => !pageDone(i)); if (i >= 0) { goPage(i); need(["Choose a past first.", "Answer all eight first.", "Pick a rule first.", "It needs a name and a motto.", F0.gm === "rec" ? "Sign your name." : "Sign your name and class period."][i]); return; }
   const nm = F0.nm.trim(), pd = F0.pd.trim(), pp = F0.paper.trim(), m = F0.m.trim(), has = load();
   if (netOn() && (namedAfter(pp, nm) || namedAfter(m, nm))) { goPage(3); need("Leave your own name out of it, because the paper is saved online."); return; }
   if (has && !F0.warn) { F0.warn = 1; need(netOn() && isOnline(has) ? `${has.paper} stays online under ${showNumber(has.num)}, so write that down. Press again to open a new paper here.` : `This closes ${has.paper}, and only a save file could bring it back${netOn() ? ", because its latest pages are not online yet" : ""}. Press again to go ahead.`); return; }
-  beginGame(foundPaper(newGame(nm, pd, pp, F0.gm), { p:F0.p, a:F0.a, r:F0.r, m }));
+  beginGame(foundPaper(newGame(nm, F0.gm === "rec" ? "" : pd, pp, F0.gm), { p:F0.p, a:F0.a, r:F0.r, m }));
 }
 $("#app").addEventListener("click", ev => {
   const b = ev.target.closest("[data-f]"); if (!b || b.disabled || S) return; const [k, x, y] = b.dataset.f.split(":"), any = n => Math.floor(Math.random() * n); auInit(); if (k !== "pg") sfx(k === "open" ? "press" : k === "v" ? "page" : "click");
@@ -10787,7 +11168,7 @@ $("#app").addEventListener("click", ev => {
   if (k === "pg") return goPage(+x);
   if (k === "open") return openPaper();
   F0.warn = 0; need("");
-  if (k === "p") F0.p = +x; else if (k === "a") F0.a[+x] = +y; else if (k === "r") F0.r = +x; else if (k === "gm") F0.gm = x; else if (k === "m") F0.m = mottoes()[+x];
+  if (k === "p") F0.p = +x; else if (k === "a") F0.a[+x] = +y; else if (k === "r") F0.r = +x; else if (k === "gm") F0.gm = F0.gm === "class" ? "rec" : "class"; else if (k === "m") F0.m = mottoes()[+x];
   else if (k === "name") { let n; do n = PAPERS[any(PAPERS.length)]; while (n === F0.paper); F0.paper = n; }
   else if (k === "rand") { F0.p = any(PAST.length); F0.a = ASK.map(() => any(4)); F0.r = any(RULES.length); F0.paper = PAPERS[any(PAPERS.length)]; F0.m = mottoes()[any(4)]; }
   foundLive();
@@ -10863,7 +11244,7 @@ function inquiry(bg) {
   const L = LG(), ftc = S.d >= D(1915,3,16), c = nice(econ.unit() * (8 + 3 * (L.inq || 0))), who = ftc ? "The Federal Trade Commission" : "The Justice Department";
   L.inqAt = S.d; L.inq = (L.inq || 0) + 1;
   const what = [nBought() ? `bought up ${nBought()} rival paper${nBought() > 1 ? "s" : ""}` : "", stakesAll() ? `owns shares in ${Object.keys(S.stakes).map(k => RIVALS[k].n).join(" and ")}` : "", S.truce ? `has a private understanding with ${RIVALS[S.truce.k].n}` : "", holdCount() ? `owns ${holdCount()} other media propert${holdCount() > 1 ? "ies" : "y"}` : "", `sells ${Math.round(parkShare() * 100)}% of the papers on Park Row`].filter(Boolean).join(", ");
-  desk.offer({ id:"lg_inq" + S.d, title:`${who} Takes an Interest`, text:`${who} ${ftc ? "has opened an inquiry into" : "is asking, under the Sherman Antitrust Act, whether there is a monopoly in"} your business. Your paper ${what}. Investigators say your long contracts with department stores keep advertisers from using smaller papers. (In our timeline, no New York paper faced this before 1941. The government's big newspaper case, against the Associated Press, came in 1945. But no real paper grew the way yours has.)`, opts:[
+  desk.offer({ id:"lg_inq" + S.d, title:`${who} Takes an Interest`, text:strayNote(`${who} ${ftc ? "has opened an inquiry into" : "is asking, under the Sherman Antitrust Act, whether there is a monopoly in"} your business. Your paper ${what}. Investigators say your long contracts with department stores keep advertisers from using smaller papers. (In our timeline, no New York paper faced this before 1941. The government's big newspaper case, against the Associated Press, came in 1945. But no real paper grew the way yours has.)`), opts:[
     {l:`Sign a consent decree (${money(c)})`, cost:c, fx:{cred:[2,8], lg:{adPen:[.05, 12]}}, msg:"You pay, give up the exclusive contracts, and advertising dips for a year."},
     {l:"Sell off a property to show good faith", fx:{lg:{divest:1}}, msg:"The investigators watch the sale, close their notebooks, and go home."},
     {l:`Fight it in court (${S.legal ? "your lawyers give you 6 in 10 odds" : "without lawyers, 3 in 10 odds"})`, fx:{lg:{fight:c}}, msg:"The case drags on through the courts, and the lawyers buy new hats."}] });
@@ -11598,7 +11979,7 @@ function bureauFx(f) {
   if (f.out != null) { if (r) { addTrait(r, "expelled", burName(k)); addStory(r, "expelled", burName(k)); feed(`${r.name} has been put out of ${burName(k)} and is on the way home.`, "bureau"); } S.expelN = (S.expelN || 0) + 1; bringHome(k); b.warned = 0; if (f.out) closeBureau(k, f.out); return; }
   if (f.home && r) { bringHome(k); burNote(k, `${r.name} left for New York.`); return; }
   if (f.help) { const h = byId(f.help); if (h && !h.trip) absent(h, `Helping in ${burName(k)}`, 90, { key:regionOf(k) }); }
-  if (f.stay && r) b.risk = { at:S.d + f.stay.days, p:f.stay.p * (S.mode === "full" ? 1 : .5) * (f.help ? .5 : 1), cause:f.stay.cause };
+  if (f.stay && r) b.risk = { at:S.d + f.stay.days, p:f.stay.p * (fullRules() ? 1 : .5) * (f.help ? .5 : 1), cause:f.stay.cause };
 }
 /* the danger someone agreed to is settled here, on its day */
 function settleRisk(k) {
@@ -11636,11 +12017,12 @@ function warLive(c, k) {
 /* ---------- interaction ---------- */
 function nextAfter(id) {
   const st = ALL[id];
-  if (!rereading() && st.art && IMGS[st.art] && !S.art.some(a => a.k === st.art) && Object.keys(IMGS).length >= 3) { sheet = { kind:"art", arg:{ k:st.art, next:id } }; drawSheet(); return; }
-  if (st.kind === "major") { sheet = { kind:"iot", arg:S.morgue.findIndex(e => e.id === id) }; drawSheet(); return; }
+  if (!rereading() && st.art && IMGS[st.art] && !S.art.some(a => a.k === st.art) && Object.keys(IMGS).length >= 3 && (!isRec() || imgSrc(st.art))) { sheet = { kind:"art", arg:{ k:st.art, next:id } }; drawSheet(); return; }
+  if (isRec() && rereading()) return backSheet();
+  if (st.kind === "major" && !isRec()) { sheet = { kind:"iot", arg:S.morgue.findIndex(e => e.id === id) }; drawSheet(); return; }
   resume(); closeSheet();
 }
-function afterArt() { const id = sheet.arg.next; if (ALL[id].kind === "major") { sheet = { kind:"iot", arg:S.morgue.findIndex(e => e.id === id) }; drawSheet(); } else { resume(); closeSheet(); } }
+function afterArt() { const id = sheet.arg.next; if (ALL[id].kind === "major" && !isRec()) { sheet = { kind:"iot", arg:S.morgue.findIndex(e => e.id === id) }; drawSheet(); } else { resume(); closeSheet(); } }
 const goFull = () => { try { const el = document.documentElement; if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {}); else if (document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch(e) {} };
 /* pay for part of it with bonds, then buy it the usual way */
 function buyWithBonds(k) { const u = upList().find(x => x.k === k); if (!u || !u.bond || courtSays() || boardNo(u.c)) { say(courtSays() || u && boardNo(u.c) || "Your lenders have changed their minds."); return; } sellBonds(u.bond.amt); buy(k); }
@@ -11704,14 +12086,15 @@ document.addEventListener("click", ev => {
   if (d.event) { openSheet("event", d.event); return; }
   if (d.send) { const i = d.send.indexOf(":"); return dispatch(d.send.slice(0, i), d.send.slice(i + 1)); }
   if (d.opt) { const k = d.opt.lastIndexOf(":"), id = d.opt.slice(0, k), j = +d.opt.slice(k + 1), e = S.events.find(x => x.id === id); if (e) { const why = desk.locked(e.opts[j]); if (why) { say(why); drawSheet(); return; } const o = e.opts[j], c = e.key && (cardById(e.key) || cableOf(e.key)); applyOpt(e, o);
-    const real = e.real || c && c.real; if (real) { sheet = { kind:"eventDone", arg:{ title:e.title, did:o.l, msg:o.msg, real } }; drawSheet(); render(); return; } } resume(); closeSheet(); return; }
+    const real = e.real || c && c.real; if (real && !isRec()) { sheet = { kind:"eventDone", arg:{ title:e.title, did:o.l, msg:o.msg, real } }; drawSheet(); render(); return; } } resume(); closeSheet(); return; }
   if (d.stance) { const L = S.leads.find(l => l.id === sheet.arg); L.draft = { stance:d.stance, picks:(L.draft && L.draft.picks) || [] }; drawSheet(); return; }
   if (d.card) { const L = S.leads.find(l => l.id === sheet.arg), i = +d.card, p = L.draft.picks, max = L.digger ? 4 : 3, k = p.indexOf(i); if (k >= 0) p.splice(k, 1); else if (p.length < max) p.push(i); drawSheet(); return; }
   if (d.print) { const L = S.leads.find(l => l.id === d.print); const ed = printMajor(L); sheet = { kind:"page", arg:ed }; drawSheet(); render(); return; }
-  if (d.qa != null) { const qid = typeof sheet.arg === "string" ? sheet.arg : sheet.arg && sheet.arg.id, L = S.leads.find(l => l.id === qid); if (!L) return; answerQuick(L, ALL[L.id].f === "hl" ? d.qa : +d.qa); drawSheet(); render(); return; }
+  if (d.qa != null) { const qid = typeof sheet.arg === "string" ? sheet.arg : sheet.arg && sheet.arg.id, L = S.leads.find(l => l.id === qid); if (!L) return; answerQuick(L, ALL[L.id].f === "hl" && !isRec() ? d.qa : +d.qa); drawSheet(); render(); return; }
   if (d.after) return nextAfter(d.after);
   if (d.iot != null) return nextAfter(S.morgue[+d.iot].id);
   if (d.artpick) { const a = sheet.arg; a.pick = d.artpick; answerArt(a.k, a.pick); sheet = { kind:"artdone", arg:a }; drawSheet(); render(); return; }
+  if (d.artsize != null) { placeArt(sheet.arg.k, +d.artsize); return afterArt(); }
   if (d.artskip != null || d.artnext != null) return afterArt();
   if (d.filed != null) { if (rereading()) return backSheet(); resume(); closeSheet(); return; }
   if (d.reopen != null) return openSheet("page", S.morgue[+d.reopen]);
@@ -11771,6 +12154,7 @@ addEventListener("online", () => { if (netDirty) netTouch(1); });
 addEventListener("pagehide", () => { if (S) save(); });
 
 const MODES = { class:{ n:"Class", d:"Shorter. Fewer decisions, gentler hard times, and somebody always turns up to rescue the paper." }, full:{ n:"Full", d:"Harder. More decisions, real slumps, and nobody has to rescue you. A paper that runs out of money can close for good." } };
+/* new papers are "rec", which needs no name on screen, or "class". "full" is only for papers opened before December 24, 2026 */
 /* the first page of a new paper: the chapter's introduction */
 function firstSheet() { if (S.first) openSheet("first"); else if (S.d === 0 && !S.tutSeen.intro) { S.tutSeen.intro = 1; openSheet("chapterIntro", 1); } else if (S.done) openSheet("final"); coach(); }
 function beginGame(st) { auInit(); S = st; seed = S.seed || seed; S.speed = 0; built = false; const fresh = netBegin(); goFull(); save(); render(); if (fresh) openSheet("savenum"); else firstSheet(); }
@@ -11786,7 +12170,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 /* test hook for automated play-throughs (harmless to players) */
-window.__dl = { FIGHTS, fightOn, openFights, takeSide, sideBar, turncoat, sway, fightDay, goalsLeft, goalSay, migrate, readerLines, econBill, yearAgo, slumpName, SLUMPSAY, SLUMPS, BADGE, TYPES, CAREER, TRAITS, EARNED, LEARNED, forNet, PAST, ASK, RULES, RETURNS, KINDS, foundPaper, foundBooks, KINDBEAT, foundDay, kindOf, rule, breakRule, stood, foundFx, upFacts, UPPIC, UPIMG, upPicKey, wireItems, wireAlerts, LESSON, coach, NR, newsroomAds, closed, RIVALS, step, DEAL, LUCK, LUCKS, RBUR, RACES, UPS, truceWith, truceOdds, makeTruce, breakTruce, stakeIn, stakeVal, stakeCost, stakeBack, stakeBar, stakePays, buyStake, sellStake, takeOver, takePrice, mergeBar, mergedLine, leaveGap, rivBlock, blockMonth, blockCard, blockCost, clearBlock, rvIn, rvThere, rvCities, shareBar, shareBureau, unshare, sharer, raceFor, raceOdds, raceEnds, raceCard, offerCard, offerKinds, dealMonth, luck, luckMonth, luckSay, rvPast, seedNow:() => seed, NUMPAGE, PSORT, FAMILY, rvRoom, BU, AP, EYE, SHUT, STRICT, CABLES, WARCARDS, access, chiefOf, chiefIn, bureauOf, burShut, strict, censored, postChief, postBar, burFree, bringHome, openBureau, closeBureau, burWeights, burEarns, burMo, fsvcIncome, bureauMonth, bureauDay, settleRisk, cableOf, isForeign, crisisOf, isPosted, coverer, statusOf, RIVALS, OWNERS, RV, YOU, owner, rivalMonth, rivalSync, rivalMove, rivalDay, suggestMove, rivalAct, courtStar, starOdds, starBar, moveScores, mains, relate, rvCred, rvPrice, rivalGain, signCon, conBar, findings, wontSell, DEBT, BACKERS, CREDITWHY, BOARDASK, DB, SH, credit, owedAll, owedFeels, bondRoom, bankLine, bondPay, sellBonds, canPay, props, sellProp, salePrice, takeBacker, crusadeBar, scandalBar, startCourt, courtCuts, inCourt, canCourt, lendersCard, debtMonth, stockMonth, ipoBar, paperValue, sellStock, buyBack, buybackCost, investorsRule, mine, moodWord, boardAsk, boardAnswer, boardNo, bureauBar, courtSays, moneyClick, buyWithBonds, trad, tradMonth, houseMonth, houseExit, pair, graduate, pairIdeas, careerDue, careerPair, setCareer, addTrait, tagsOf, perk, mark, byId, juniorsOf, canTeach, canLearn, offerCustom, keepCustom, custom, digsAll, fluDay, fluWeek, fluChoice, fluOn, fluState, FLU, FLUCARD, EARNED, LEARNED, CUSTOMS, CAREER, rollPage, openSheet, januaryDone, returned, perReader, deskSize, payMonth, readerCost, churnOf, appeal, pNow, PRICES, SLUMPS_:SLUMPS, failPaper, hireCub, nextCub, hireAsk, newsroom, quality, worth, skill, score, ageOf, makePerson, people, storyText, addStory, endanger, die, fallIll, planRetire, january, learn, teach, livesMonth, LINES, TRAITS, LIVES, PAGES, PAY, SLUMPS, HEARD, feed, bookkeeper, race, payTarget, real1877, retraction, get S() { return S; }, set S(v) { S = v; }, advanceDay, dispatch, printMajor, answerQuick, applyOpt, buy, ALL, MAJORS, QUICKS, EVENTS, SOFT, BAD, CHAPTERS, BUR, RIVALS, monthBooks, cred, sens, desk, CARDS, CONDS, LATER, hire, departRep, econ, allCirc, circ, dow, wireCost, trip, burFor, nextChapter, readyLead, endChapter, render, closeSheet, get sheet() { return sheet; }, set sheet(v) { sheet = v; }, chStats, exportCode, importCode, beginGame, cl, which, namedAfter, netTouch, netPush, save, get L() { return L; }, get netState() { return netState; }, get netAsk() { return netAsk; }, upList, newGame, D, openSheet, drawSheet, wage, era, WAGE_ERA, COST_ERA, PRESSES, pressCap, unitCost, marginMax, burOpenCost, bigness, holdCount, LGEV };
+window.__dl = { IMGS, anglesOf, isRec, recMix, placeArt, FIGHTS, fightOn, openFights, takeSide, sideBar, turncoat, sway, fightDay, goalsLeft, goalSay, migrate, readerLines, econBill, yearAgo, slumpName, SLUMPSAY, SLUMPS, BADGE, TYPES, CAREER, TRAITS, EARNED, LEARNED, forNet, PAST, ASK, RULES, RETURNS, KINDS, foundPaper, foundBooks, KINDBEAT, foundDay, kindOf, rule, breakRule, stood, foundFx, upFacts, UPPIC, UPIMG, upPicKey, wireItems, wireAlerts, LESSON, coach, NR, newsroomAds, closed, RIVALS, step, DEAL, LUCK, LUCKS, RBUR, RACES, UPS, truceWith, truceOdds, makeTruce, breakTruce, stakeIn, stakeVal, stakeCost, stakeBack, stakeBar, stakePays, buyStake, sellStake, takeOver, takePrice, mergeBar, mergedLine, leaveGap, rivBlock, blockMonth, blockCard, blockCost, clearBlock, rvIn, rvThere, rvCities, shareBar, shareBureau, unshare, sharer, raceFor, raceOdds, raceEnds, raceCard, offerCard, offerKinds, dealMonth, luck, luckMonth, luckSay, rvPast, seedNow:() => seed, NUMPAGE, PSORT, FAMILY, rvRoom, BU, AP, EYE, SHUT, STRICT, CABLES, WARCARDS, access, chiefOf, chiefIn, bureauOf, burShut, strict, censored, postChief, postBar, burFree, bringHome, openBureau, closeBureau, burWeights, burEarns, burMo, fsvcIncome, bureauMonth, bureauDay, settleRisk, cableOf, isForeign, crisisOf, isPosted, coverer, statusOf, RIVALS, OWNERS, RV, YOU, owner, rivalMonth, rivalSync, rivalMove, rivalDay, suggestMove, rivalAct, courtStar, starOdds, starBar, moveScores, mains, relate, rvCred, rvPrice, rivalGain, signCon, conBar, findings, wontSell, DEBT, BACKERS, CREDITWHY, BOARDASK, DB, SH, credit, owedAll, owedFeels, bondRoom, bankLine, bondPay, sellBonds, canPay, props, sellProp, salePrice, takeBacker, crusadeBar, scandalBar, startCourt, courtCuts, inCourt, canCourt, lendersCard, debtMonth, stockMonth, ipoBar, paperValue, sellStock, buyBack, buybackCost, investorsRule, mine, moodWord, boardAsk, boardAnswer, boardNo, bureauBar, courtSays, moneyClick, buyWithBonds, trad, tradMonth, houseMonth, houseExit, pair, graduate, pairIdeas, careerDue, careerPair, setCareer, addTrait, tagsOf, perk, mark, byId, juniorsOf, canTeach, canLearn, offerCustom, keepCustom, custom, digsAll, fluDay, fluWeek, fluChoice, fluOn, fluState, FLU, FLUCARD, EARNED, LEARNED, CUSTOMS, CAREER, rollPage, openSheet, januaryDone, returned, perReader, deskSize, payMonth, readerCost, churnOf, appeal, pNow, PRICES, SLUMPS_:SLUMPS, failPaper, hireCub, nextCub, hireAsk, newsroom, quality, worth, skill, score, ageOf, makePerson, people, storyText, addStory, endanger, die, fallIll, planRetire, january, learn, teach, livesMonth, LINES, TRAITS, LIVES, PAGES, PAY, SLUMPS, HEARD, feed, bookkeeper, race, payTarget, real1877, retraction, get S() { return S; }, set S(v) { S = v; }, advanceDay, dispatch, printMajor, answerQuick, applyOpt, buy, ALL, MAJORS, QUICKS, EVENTS, SOFT, BAD, CHAPTERS, BUR, RIVALS, monthBooks, cred, sens, desk, CARDS, CONDS, LATER, hire, departRep, econ, allCirc, circ, dow, wireCost, trip, burFor, nextChapter, readyLead, endChapter, render, closeSheet, get sheet() { return sheet; }, set sheet(v) { sheet = v; }, chStats, exportCode, importCode, beginGame, cl, which, namedAfter, netTouch, netPush, save, get L() { return L; }, get netState() { return netState; }, get netAsk() { return netAsk; }, upList, newGame, D, openSheet, drawSheet, wage, era, WAGE_ERA, COST_ERA, PRESSES, pressCap, unitCost, marginMax, burOpenCost, bigness, holdCount, LGEV };
 window.claude?.hot?.snapshot?.(() => S ? { ...S, seed } : {});
 const boot = data => { if (data && data.v >= 7 && typeof data.d === "number") { S = migrate(data); seed = S.seed || seed; S.speed = 0; render(); } else startScreen(); requestAnimationFrame(frame); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
