@@ -11,7 +11,7 @@
    LAYOUT bar on top; your desk on the left, the map in the middle, one open department on the right, department tabs and the music along the bottom
    COLOR red is trouble, blue needs you or is chosen, green is a gain. Reader groups have their own four colors and nothing else uses them
    TYPE UnifrakturMaguntia: mastheads. Old Standard TT: everything you read and press. Special Elite: what came over the wire. Libre Franklin: figures in tables, charts and the map */
-:root{color-scheme:light;--sk-l:#6a5440;--sk-w:#1a1a18;--sk-j:#46586a;--sk-c:#8a4760;--desk:#24443a;--desk2:#1a3129;--wood:#4a2f1d;--tab:#d9d0b3;--trim:#7d5a35;--paper:#f2f0e8;--paper2:#e0dbc9;--card:#fffdf6;--ink:#1a1a18;--mute:#5a564d;--pencil:#2148c8;--stamp:#b8322a;--good:#26693f;--gold:#b8860b;--warn:#7d5200;--bar:#6b665a;--line:#c9c3b0;--gw:#a5521a;--gi:#0088a0;--gb:#c08a00;--gr:#6b3fa8;--read:"Old Standard TT",Georgia,"Times New Roman",serif;--fig:"Libre Franklin",Arial,sans-serif}
+:root{color-scheme:light;--sk-l:#6a5440;--sk-w:#1a1a18;--sk-j:#46586a;--sk-c:#8a4760;--night:#0f1512;--desk:#24443a;--desk2:#1a3129;--wood:#4a2f1d;--tab:#d9d0b3;--trim:#7d5a35;--paper:#f2f0e8;--paper2:#e0dbc9;--card:#fffdf6;--ink:#1a1a18;--mute:#5a564d;--pencil:#2148c8;--stamp:#b8322a;--good:#26693f;--gold:#b8860b;--warn:#7d5200;--bar:#6b665a;--line:#c9c3b0;--gw:#a5521a;--gi:#0088a0;--gb:#c08a00;--gr:#6b3fa8;--read:"Old Standard TT",Georgia,"Times New Roman",serif;--fig:"Libre Franklin",Arial,sans-serif}
 body[data-era="electric"]{--desk:#3a3a2c;--desk2:#26261b;--wood:#5a3a20;--tab:#dccfae;--trim:#96652f}
 body[data-era="deco"]{--desk:#1f2f3d;--desk2:#121d27;--wood:#15161a;--tab:#d3d0c4;--trim:#b08d3e}
 body{margin:0;background:var(--desk2);color:var(--ink);font:16px/1.4 var(--read);overflow-x:clip;-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -184,7 +184,7 @@ textarea{min-height:64px;font:14px/1.3 "Courier New",monospace}
 @keyframes pulse{0%{r:9}50%{r:13}100%{r:9}}
 .pulse{animation:pulse 1.4s ease-in-out infinite}
 .menu>button{width:100%}
-.sndrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;margin:4px 0}
+
 .rcard td:first-child{width:46%}.rcard td.n{white-space:normal!important}.split.front{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .postal{margin:6px 0 0;padding:6px 8px;border:2px solid var(--stamp);color:var(--stamp);background:#fbebeb;font:700 15px/1.35 var(--read)}
 .spectag{display:inline-block;background:var(--ink);color:#fff;font:800 14px var(--read);padding:2px 7px;vertical-align:middle;margin-right:4px}
@@ -428,7 +428,7 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 /* the windows of every department (20a to 20h). Parts first, then one line for each page */
 .hh{font:700 18px/1.2 var(--read);margin:14px 0 6px}.hs{font:400 15px/1.3 var(--read);color:var(--mute)}.of{font-size:16px;color:var(--mute);font-weight:400}.offn.flush{margin-left:0}.ofneed.half{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}.row.ends{justify-content:space-between;align-items:center;margin-top:10px;font:15px/1.35 var(--read)}
 .bill.bur>div{padding:7px 4px}.bill>div:has(>.m:empty):has(>.row:empty)>.w{grid-column:2/-1}.bill>div:has(>.row:empty)>.m:empty,.bill>div>.m:empty+.row:empty{display:none}.bill .k .sw{margin-right:7px}.meter.gauge{display:block;margin-top:4px}
-.burs h3,.acts h3,.mm h3,.mor h3{font:700 18px/1.2 var(--read);margin:0;padding-bottom:5px;border-bottom:3px double var(--ink)}
+.burs h3,.acts h3,.mor h3{font:700 18px/1.2 var(--read);margin:0;padding-bottom:5px;border-bottom:3px double var(--ink)}
 .strip.vs{grid-template-columns:repeat(var(--c,5),minmax(0,1fr))}.strip.vs small{font:15px/1.3 var(--read);color:var(--mute)}
 .act{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0;font:15px/1.3 var(--read)}.act b{display:block;font-size:16px}.act.off{color:var(--mute)}.act .linkbtn{font:700 16px/1.3 var(--read)}.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}.hh+.acts{border-top:1px solid var(--ink)}.act .skw{margin:3px 0}
 /* a row that opens a page: a reporter, a bureau, a story */
@@ -449,14 +449,32 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 /* choices side by side: prices, pages, kinds of advertising */
 .tiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}.tiles>div{border:1px solid var(--line);background:var(--card);padding:10px 12px;display:flex;flex-direction:column;gap:2px;font:15px/1.35 var(--read)}.tiles>div.on{border:2px solid var(--pencil);background:#edf1fd;padding:9px 11px}.tiles button{margin-top:auto}.tiles .tbig{font-size:32px;line-height:1.1}.tiles .tmid{font-size:19px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tiles .tmid em{font:700 17px/1 var(--read)}.tiles span{margin-bottom:7px}.tiles .rrow span,.tiles .tmid span{margin:0}.tiles ul{margin:4px 0 10px;padding-left:18px}.adb{margin:4px 0}.adb small{color:var(--mute);font-size:14px}
 .ties{margin:-4px 0 10px;font:16px/1.35 var(--read)}
-/* Records */
+/* the pause screen and Settings: the whole screen, dark, over a photograph in newspaper dots. It fades, never cuts */
+#pause{position:fixed;inset:0;z-index:35;overflow:hidden;background:var(--night);color:var(--paper);font:18px/1.35 var(--read);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+#pause.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+#pause .photo{position:absolute;inset:0 0 0 auto;width:66%;mix-blend-mode:screen;opacity:.34;filter:sepia(.5);-webkit-mask:linear-gradient(90deg,transparent,#000 38%);mask:linear-gradient(90deg,transparent,#000 38%)}
+#pause canvas{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1.2s ease}#pause canvas.in{opacity:1}
+.pview{position:absolute;inset:0;overflow:auto;padding:clamp(20px,7vh,64px) clamp(20px,6vw,96px);animation:pin .4s ease}@keyframes pin{from{opacity:0}}
+#pause.out .pview,#pause.out .photo{opacity:0;transition:opacity .4s ease}
+#pause h1{font:400 min(clamp(36px,9.2vh,72px),11vw)/1.05 "UnifrakturMaguntia",Georgia,serif;margin:0;max-width:16em;overflow-wrap:anywhere}#pause .dt{font-size:20px;color:var(--tab);margin:6px 0 0}
+#pause h2{font:700 clamp(30px,5.6vh,42px)/1.1 var(--read);margin:0 0 clamp(14px,3.5vh,28px)}
+#pause button,#pause .filebtn{font:700 18px/1.2 var(--read);color:inherit;background:var(--night);border:1px solid var(--paper);border-radius:2px;min-height:44px;padding:8px 18px;box-shadow:none;cursor:pointer}#pause .filebtn{padding-top:10px}
+#pause button:hover:not(:disabled),#pause .filebtn:hover{background:color-mix(in srgb,var(--paper) 20%,var(--night))}#pause button.ask,#pause [aria-checked=true],#pause button.ask:hover:not(:disabled),#pause [aria-checked=true]:hover:not(:disabled){background:var(--paper);color:var(--ink)}#pause button:disabled{border-color:var(--bar);color:var(--line);opacity:1;cursor:default}
+#pause :is(button,input):focus-visible,#pause .filebtn:focus-within:has(:focus-visible){outline:3px solid var(--line);outline-offset:3px}
+#pause nav{display:grid;justify-items:start;gap:4px;margin-top:clamp(16px,6vh,48px)}#pause nav button{background:none;border:0;font-size:clamp(23px,4.4vh,32px);padding:7px 16px;margin-left:-16px;transition:background .15s,color .15s}#pause nav button:is(:hover:not(:disabled),:focus-visible){background:var(--paper);color:var(--ink);outline:0}
+.slots{display:grid;gap:12px;max-width:680px}.slot{display:flex;gap:12px;align-items:center;border:1px solid var(--bar);padding:14px 16px}.slot>i{flex:none;width:26px;font:700 28px/1 var(--read)}.slot div{flex:1}.slot b,.slot span{display:block}.slot b{font-size:21px;line-height:1.2;overflow-wrap:anywhere}#pause .slot{background:rgba(15,21,18,.85)}#pause .slot span{color:var(--tab)}.slot button{min-width:104px}.home3 .slot{padding:8px 12px}
+#pause .pends{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}#pause .pnum{margin:20px 0 0}.pnum b{letter-spacing:1px;margin:0 14px 0 6px}
+.pset{display:grid;grid-template-columns:minmax(0,250px) minmax(0,300px);gap:16px 20px;align-items:center;max-width:570px;font-size:21px;font-weight:700}#pause .pset label{font:inherit;margin:0}#pause .pset button{justify-self:start;min-width:84px}#pause input[type=range]{height:44px;padding:0;border:0;background:none;accent-color:var(--tab)}
+#pause :is(.numform,.pcode){max-width:480px}#pause :is(.numform,.pcode) label{font-size:18px}#pause .pcode textarea{height:90px;margin-bottom:8px}#pause .neterr{color:var(--paper)}
+@media(max-width:640px){#pause .photo{width:100%;opacity:.2;-webkit-mask:none;mask:none}#pause .slot{flex-wrap:wrap}#pause .slot div{flex:1 1 calc(100% - 38px)}#pause .slot button{flex:1}}
+/* The Morgue */
 .repc .ofp{grid-template-columns:minmax(0,1fr) auto}.repc .ofp b{min-width:0}.repc .ofp small{display:block;font:14px/1.3 var(--read);color:var(--mute)}.code{border:2px solid var(--ink);padding:9px 14px;background:var(--card);margin-top:6px}.code b{display:block;font:700 30px/1.2 var(--read);letter-spacing:.04em}.code small{font:14px/1.3 var(--read);color:var(--mute);display:block}.cd{font:700 17px/1 var(--read)}.past{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-top:3px double var(--ink)}.past>div{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:4px;font:14px/1.3 var(--read);color:var(--mute)}.past b{display:block;font-size:16px;color:var(--ink)}
 .flt{margin:0 0 8px;flex-wrap:wrap}.mor{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.6fr);gap:28px}.mr{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;padding:4px 2px}.mr b{display:block;font:700 15px/1.25 var(--read)}.mr small{font:14px/1.3 var(--read);color:var(--mute)}.mr:hover b{text-decoration:underline}.mq{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start}.art.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .wy{columns:2;column-gap:32px;column-rule:1px solid var(--line)}.wy h3{font:700 22px/1.1 var(--read);margin:0 0 4px;border-bottom:3px double var(--ink);padding-bottom:3px;break-after:avoid}.wy p{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;margin:0 0 6px;font:15px/1.35 var(--read);break-inside:avoid}.wy p+h3{margin-top:14px}
 /* Menu */
-.mm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.mm section{display:flex;flex-direction:column;gap:8px}.mb{text-align:left;padding:9px 13px}.mb b{display:block;font-size:17px}.mb span{font-weight:400}.mm .sndrow{grid-template-columns:110px minmax(0,1fr)}.chk{font-weight:400;margin:4px 0;display:flex;gap:8px;align-items:flex-start}.chk input{width:auto;margin-top:3px}input[type=range]{accent-color:var(--ink);padding:0;border:0;background:none}
+input[type=range]{accent-color:var(--ink);padding:0;border:0;background:none}
 .songs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;border-top:3px double var(--ink)}.songs>div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:4px;font:15px/1.3 var(--read)}.songs b,.songs small{display:block}.songs small{font-size:14px;color:var(--mute)}.songs .on{background:#edf1fd}.pbtns [data-mus],.songs [data-mus]{display:grid;place-items:center;min-height:36px;min-width:36px;padding:0}
-@media(max-width:899px){.sheet .hrow,.acts,.gl,.burs,.mor,.mm,.songs,.past,.ofneed.half{grid-template-columns:minmax(0,1fr)}.prows{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}.tiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.strip.vs{grid-template-columns:repeat(2,minmax(0,1fr))}.wy{columns:1}.gantt>div{grid-template-columns:110px minmax(0,1fr)}.gantt>div>:last-child:not(.gt){grid-column:1/-1}.tm{width:46%}.popm{width:min(360px,80vw)}.whyr{grid-template-columns:130px minmax(0,1fr) 50px}.srt>i{flex:0}.gbox{height:260px}.gt i:nth-child(even){display:none}.gantt>div{gap:0 10px}}
+@media(max-width:899px){.sheet .hrow,.acts,.gl,.burs,.mor,.songs,.past,.ofneed.half{grid-template-columns:minmax(0,1fr)}.prows{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}.tiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.strip.vs{grid-template-columns:repeat(2,minmax(0,1fr))}.wy{columns:1}.gantt>div{grid-template-columns:110px minmax(0,1fr)}.gantt>div>:last-child:not(.gt){grid-column:1/-1}.tm{width:46%}.popm{width:min(360px,80vw)}.whyr{grid-template-columns:130px minmax(0,1fr) 50px}.srt>i{flex:0}.gbox{height:260px}.gt i:nth-child(even){display:none}.gantt>div{gap:0 10px}}
 @media(min-width:900px) and (max-height:800px){.fam{margin-bottom:8px}.pv{margin-top:0}.pv+p{margin-bottom:8px}.act{padding:3px 0}.offn.flush{margin-top:7px}.hh{margin-top:10px}.ties{margin:-3px 0 6px}}
 @media(min-width:900px) and (max-height:750px){.shead{padding-top:6px;padding-bottom:4px}.gbox{height:calc(var(--h) - 62px)}.gk>*{padding:4px 2px}.gk.rw>*{padding:3px 6px}.gk.rw p{line-height:1.3}.bill>div,.bill.tight>div{padding:3px 4px}.acts{gap:0 16px}.act{font-size:14px;line-height:1.22}.strip>div,.strip.vs>div{padding-top:1px;padding-bottom:1px}.songs>div,.past>div{padding:1px 4px}.repc .ofp{padding:1px 0}.ofneed{margin-top:8px}}
 @media(max-width:480px){.mq{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4px 10px}.prow .pl{grid-column:1/-1;text-align:left;display:flex;gap:8px;align-items:baseline}.gk>*{grid-template-columns:14px minmax(0,1fr) auto}.gk>*>.n+.n{grid-column:2/-1;text-align:left}}
@@ -4339,7 +4357,7 @@ function recTraits(f) {
 const recFigs = t => figs([["Editorials", t.M.length || "None yet", t.M.length ? `${t.hardL} argued one side, ${t.fair} gave both` : "No big story yet"], ["Small stories", t.Q.length || "None yet", t.Q.length ? `${t.plain} plain, ${t.loud} loud` : "No small story yet"], ["We spoke most to", t.top ? GN[t.top] : "Nobody yet", t.top ? `in ${many(t.topN, "headline")}` : "Every headline speaks to somebody"], ["Rumors", t.rum, "printed as news"]], 4);
 function recReport() {
   const C = CHAPTERS[S.ch - 1], inCh = e => (e.ch || 1) === S.ch, st = (S.chStart || {})[S.ch], g = st && st.readers ? Math.round((allCirc() - st.readers) / st.readers * 100) : null, f = (l, sub, v) => `<div class="ofp"><span>${l}${sub ? `<small>${sub}</small>` : ""}</span><b>${v}</b></div>`, old = Object.keys(S.chRep).map(Number).sort(), t = recTraits(inCh), ch = S.div.slice().reverse();
-  return [false, "Records", `${offTop(`${esc(S.paper)} has printed ${many(S.morgue.length + S.quick.length, "story", "stories")}.`, `This is chapter ${S.ch}, ${C.name}. ${esc(S.name)}, publisher. ${fmt(S.d)}.`)}
+  return [false, "The Morgue", `${offTop(`${esc(S.paper)} has printed ${many(S.morgue.length + S.quick.length, "story", "stories")}.`, `This is chapter ${S.ch}, ${C.name}. ${esc(S.name)}, publisher. ${fmt(S.d)}.`)}
   ${recFigs(t)}
   <div class="ofneed half repc"><div><h3>The business</h3>${f("Readers", g == null ? "" : g ? `${g > 0 ? "Up" : "Down"} ${Math.abs(g)}% this chapter` : "The same as when the chapter began", num(allCirc()))}${f("Cash", S.d > 365 ? `${mny(real1877(S.cash + S.safe))} in 1877 money` : "", mny(S.cash + S.safe))}${f("Place on Park Row", "", `${race().findIndex(p => p.me) + 1} of ${race().length}`)}${f("Stories taken back", "", (S.retN || {})[S.ch] || 0)}${(S.expN || {})[S.ch] ? f("Caught taking a bribe", "", S.expN[S.ch]) : ""}</div>
   <div><h3>What the paper has changed</h3>${ch.length ? ch.slice(0, 5).map(d => `<p style="margin:0 0 6px"><b>${fmtM(d.d)}.</b> ${esc(d.yours)}</p>`).join("") : `<p>Nothing yet. A crusade that pushes hard enough changes how things turn out.</p>`}${netOn() && S.num ? `<div class="code"><small>Save number</small><b class="allowcopy">${showNumber(S.num)}</b><small>It opens this paper on any computer.</small></div>` : ""}</div></div>
@@ -4351,7 +4369,7 @@ function recChapter(n) {
   return [true, `The end of chapter ${n}: ${CHAPTERS[n - 1].name}`, `<p style="margin:0 0 10px">${esc(S.paper)} is still printing on ${fmt(S.d)}, which is more than several of its neighbors can say.</p>
   <table class="t rcard">${row("Editorials", t.M.length ? `${t.M.length} (${t.hardL} argued one side, ${t.fair} gave both)` : "None")}${row("Small stories", t.Q.length ? `${t.Q.length} (${t.plain} plain, ${t.loud} loud)` : "None")}${t.top ? row("We spoke most to", GN[t.top]) : ""}${row("Readers · cash", `${num(R.readers)} · ${money(R.cash)}`)}${bizRows(n, true)}</table>
   ${D0.length ? `<p class="step" style="margin-top:10px">What the paper changed</p>${D0.map(d => `<p style="margin:4px 0">${esc(d.yours)}</p>`).join("")}` : ""}
-  <div class="row" style="margin-top:12px"><button class="primary" data-nextch>Go on to Chapter ${n + 1}: ${CHAPTERS[n].name}</button><button data-open="settings">Check your save first</button></div>`];
+  <div class="row" style="margin-top:12px"><button class="primary" data-nextch>Go on to Chapter ${n + 1}: ${CHAPTERS[n].name}</button><button data-open="saves">Check your save first</button></div>`];
 }
 /* the last page's two parts that differ */
 const recAmerica = () => `<h3 class="vs">The America we helped make</h3>${S.div.length ? S.div.map(d => `<div class="vsrow"><b>${fmtM(d.d)}</b> ${esc(d.yours)}</div>`).join("") : `<p class="small">We reported what happened and left it where it was. That was a decision too.</p>`}`;
@@ -5243,7 +5261,7 @@ function migrate(x) {
 }
 const SAVEKEY = "deadline-v7";
 let saveBad = 0;
-const save = () => { S.seed = seed; if (!S.gid) S.gid = rid(12); try { localStorage.setItem(SAVEKEY, JSON.stringify(S)); saveBad = 0; } catch(e) { if (!saveBad++) say("This browser will not let the game save. Open Saving in the menu and download a save file before you leave, or the paper leaves with you."); } netTouch(); };
+const save = () => { S.seed = seed; if (!S.gid) S.gid = rid(12); try { localStorage.setItem(SAVEKEY, JSON.stringify(S)); saveBad = 0; } catch(e) { if (!saveBad++) say("This browser will not let the game save. Open Save and Load in the menu and save to a file before you leave, or the paper leaves with you."); } netTouch(); };
 const load = () => { try { const v = localStorage.getItem(SAVEKEY); return v ? migrate(JSON.parse(v)) : null; } catch(e) { return null; } };
 var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module?module.exports=LZString:"undefined"!=typeof angular&&null!=angular&&angular.module("LZString",[]).factory("LZString",function(){return LZString});
 /* codes stay short: the monthly history is written column by column as changes, and older months are rounded to three figures */
@@ -9912,7 +9930,7 @@ const upWant = () => upList().filter(u => u.avail && !u.own && !u.hide && u.side
 const placeName = k => k === "petrograd" && S && S.d >= D(1924,1,26) ? "Leningrad, Russia" : CITY[k] ? CITY[k][0] : k;
 /* the desk ages with the century */
 const eraOf = () => { const y = YR(S.d); return y < 1899 ? "gas" : y < 1922 ? "electric" : "deco"; };
-/* ---------- the wire (left column): everything that happens, newest first. When the column is full the oldest item drops off the bottom; The wire, under Records, keeps more ---------- */
+/* ---------- the wire (left column): everything that happens, newest first. When the column is full the oldest item drops off the bottom; The wire, in The Morgue, keeps more ---------- */
 /* each item says what kind it is. toast(text, kind) and feed(text, source) */
 const WKIND = { news:"News", out:"Result", biz:"Business", staff:"Staff", alert:"Alert" };
 const FKIND = { row:"news", street:"news", book:"biz", pay:"biz", staff:"staff", house:"staff", bureau:"staff" };
@@ -10476,17 +10494,13 @@ function bureauNew() { const all = Object.keys(BUR).filter(k => !S.bur[k]).sort(
 var BUREAU_SHEETS = { bureaus: k => { if (!burOpen().length) sheet.kind = "buropen"; return bureauList(k); }, buropen: () => bureauNew() };
 /* a card that came by cable */
 const telegram = e => `<div class="tele"><div class="teleh"><b>${isForeign(e.tele.k) ? "CABLEGRAM" : "TELEGRAM"}</b><span>${esc(burName(e.tele.k).toUpperCase())}, ${fmtS(e.at).toUpperCase()}</span></div><p>${esc(e.text)}</p>${e.tele.by ? `<div class="teleb">${esc(e.tele.by)}, ${esc(burName(e.tele.k))} bureau</div>` : `<div class="teleb">Your ${esc(burName(e.tele.k))} office</div>`}</div>`;
-/* ---------- the Saving page, the save number, the choice between two saves, and the online part of the start screen ---------- */
+/* ---------- the save number, the choice between two saves, and the online part of the start screen ---------- */
 const saveOf = (s, at) => `<b>${esc(s.paper)}</b><br>${typeof s.d === "number" ? fmt(s.d) : ""}${at ? `<br><span class="small muted">Saved ${new Date(at).toLocaleString([], { month:"short", day:"numeric", hour:"numeric", minute:"2-digit" })}</span>` : ""}`;
 const numberCard = n => `<p class="savenum allowcopy">${showNumber(n)}</p><p class="small" style="margin:0 0 8px">Write it down. It opens this paper on any computer. Keep it to yourself. Anyone who has it can sit down at your desk and run your paper.</p>`;
 const fileRow = `<div class="row" style="margin:6px 0 0">%s<label class="filebtn">Open a save file<input type="file" id="infile" accept=".txt,text/plain"></label></div>`;
 const oldCode = (id, btn) => `<details style="margin-top:10px"><summary>${netOn() ? "Have an old save code?" : "Use a save code"}</summary>${S && !netOn() ? `<p class="small" style="margin:6px 0">Copy all of it. The code is long and unforgiving, and one that has lost a few letters will not open.</p><textarea id="code" readonly>${esc(exportCode())}</textarea><div class="row" style="margin:6px 0 10px"><button data-copy>Copy code</button></div>` : ""}<label for="${id}">Paste a save code</label><textarea id="${id}"></textarea><div class="row" style="margin-top:6px">${btn}</div></details>`;
-const savingPage = () => [false, "Menu", `${offTop(netOn() ? "Your paper saves by itself." : "Your paper saves in this browser.", netOn() ? "Your save number opens it on any computer." : "To play on another computer, download a save file and open it there.")}
-  <div class="ofneed half svw">${netOn() ? `<div><h3>Your save number</h3>${numberCard(S.num)}<div class="row" style="align-items:center"><button class="primary" data-net="now">Save now</button><span id="netstat" class="small" role="status">${netLine()}</span></div></div>` : ""}
-  <div><h3>${netOn() ? "A spare copy" : "Save file"}</h3><p>It holds the whole paper, from January 1877 to today${netOn() ? ", and it remembers your number" : ""}.</p>${fileRow.replace("%s", `<button ${netOn() ? "" : `class="primary" `}data-net="file">Download a save file</button>`)}</div>
-  <div>${netOn() ? "" : "<h3>Save code</h3><p>The same thing as a long line of letters, for a computer that won't take files.</p>"}${oldCode("incode", `<button data-import>Load this save</button>`)}</div></div>`];
-const numberPage = () => [true, "Your save number", `${numberCard(S.num)}<p class="small" style="margin:0 0 10px">You can see it again under Saving in the menu. The game saves by itself.</p><button class="primary" data-net="wrote">I wrote it down</button>`];
-const twoSaves = () => { const o = netAsk; if (!o) return savingPage(); return [true, "You have two saves", `<p style="margin:0 0 10px">There are two versions of your paper, one online and one on this computer, and only one can go to press. Pick the one to keep playing. The other will be replaced for good.</p><div class="modes"><button data-net="take"><span>Online</span>${saveOf({ paper:o.paper, d:o.day }, o.at)}</button><button data-net="keep"><span>This computer</span>${saveOf(S)}</button></div><p class="small" style="margin:10px 0 0">Not sure? <button class="linkbtn" data-net="file">Download this computer's save as a file</button> first.</p>`]; };
+const numberPage = () => [true, "Your save number", `${numberCard(S.num)}<p class="small" style="margin:0 0 10px">You can see it again under Save and Load in the menu. The game saves by itself.</p><button class="primary" data-net="wrote">I wrote it down</button>`];
+const twoSaves = () => { const o = netAsk; if (!o) return [true, "Your saves agree", `<p style="margin:0">Your paper is saved.</p>`]; return [true, "You have two saves", `<p style="margin:0 0 10px">There are two versions of your paper, one online and one on this computer, and only one can go to press. Pick the one to keep playing. The other will be replaced for good.</p><div class="modes"><button data-net="take"><span>Online</span>${saveOf({ paper:o.paper, d:o.day }, o.at)}</button><button data-net="keep"><span>This computer</span>${saveOf(S)}</button></div><p class="small" style="margin:10px 0 0">Not sure? <button class="linkbtn" data-net="file">Download this computer's save as a file</button> first.</p>`]; };
 /* the start screen */
 const openForm = () => `<div class="numform"><label for="sn">Save number</label><input id="sn" autocomplete="off" maxlength="16" placeholder="ABCDE-23456"><label for="snn">Your name</label><input id="snn" maxlength="40" autocomplete="off"><label for="snp">Class period (for a class game)</label><input id="snp" maxlength="10" autocomplete="off"><button type="button" data-net="open" style="margin-top:8px">Open my paper</button><p id="netmsg" class="small neterr" role="alert"></p></div>`;
 const netStart = has => !netOn() ? "" : `<div id="netstart">${has && has.num ? `<p id="netstat" class="small" role="status" style="margin:0 0 6px"></p>` : ""}<details><summary>Have a save number?</summary>${openForm()}</details></div><hr>`;
@@ -10503,25 +10517,25 @@ async function netCheck(mine) {
     if (w === "ask") { say("There are two versions of your paper, one online and one on this computer. Pick one. The other will be replaced for good."); c.dataset.net = "keep"; c.className = ""; } else { say(`Save number ${showNumber(mine.num)}.`); c.hidden = true; }
   } catch(e) { if (!S && L === link) say(`Save number ${showNumber(mine.num)}. The game can't reach the online saves right now. You can still play the paper on this computer.`); }
 }
-function swapGame(s, m) { S = s; seed = S.seed || seed; S.speed = 0; built = false; netBegin(); save(); sheet = null; $("#scrim")?.remove(); render(); say(m); }
+function swapGame(s, m) { S = s; seed = S.seed || seed; S.speed = 0; autoFrom = 0; built = false; useStop(); const fresh = netBegin(); save(); closeSheet(); if (m) say(m); if (fresh) openSheet("savenum"); else firstSheet(); }
 function openSave(text) { const s = importCode(text); if (S) swapGame(s, "Save loaded. Everything is where you left it."); else beginGame(s); }
 function netTake(o, who) { let s; try { s = fromNet(o, who); } catch(e) { netSay("That save would not open."); return; } if (S) { agree(o, s); swapGame(s, "Online save loaded."); } else { agree(o, s); beginGame(s); } }
 let openAnyway = "";
 async function netClick(k, b) {
   if (k === "file") { const s = S || load(); if (s) { saveFile(s); say("Save file downloaded. Keep it somewhere you will find it."); } return; }
-  if (k === "show") return openSheet(netAsk ? "twosaves" : "settings");
+  if (k === "show") return openSheet(netAsk ? "twosaves" : "saves");
   if (k === "now") { await netTouch(1); return; }
   if (k === "wrote") { closeSheet(); firstSheet(); return; }
   if (k === "take") { if (netAsk) netTake(netAsk, S || load()); return; }
   if (k === "keep") { const o = netAsk; if (!o) return; if (!S) { const m = load(); if (!m) return; netAsk = null; L.rev = o.rev; keepLink(); beginGame(m); } else { closeSheet(); netAsk = null; netPush(o.rev); } return; }
   if (k !== "open") return;
-  const id = readNumber($("#sn").value), who = { name:$("#snn").value.trim(), period:$("#snp").value.trim() }, mine = load(); netSay("");
+  const id = readNumber($("#sn").value), who = { name:$("#snn").value.trim(), period:$("#snp").value.trim() }, was = S; if (S) save(); const mine = load(); netSay("");
   if (!/^[A-HJKMNP-Z2-9]{10}$/.test(id)) { netSay("A save number has ten letters and numbers. It never uses 0, 1, I, L or O."); return; }
   if (!who.name) { netSay("Type your name too. It is not kept online."); return; }
-  if (mine && mine.num === id) { netSay("That paper is already on this computer. Go back to the menu and press Continue."); return; }
+  if (mine && mine.num === id) { netSay("That paper is already on this computer."); return; }
   if (mine && openAnyway !== id && !isOnline(mine)) { openAnyway = id; netSay(`This computer has a paper that is not saved online yet: ${mine.paper}. Opening yours replaces it. Press Open again to go ahead.`); return; }
   b.disabled = true;
-  try { const o = await cl.get(id); if (!o) netSay("No paper has that number. Check it and try again."); else if (!who.period && importCode(o.save).mode !== "rec") netSay("Type your class period too. It goes on your report card, and it is not kept online."); else if (!S) { linkTo(id); netTake(o, who); } }
+  try { const o = await cl.get(id); if (!o) netSay("No paper has that number. Check it and try again."); else if (!who.period && importCode(o.save).mode !== "rec") netSay("Type your class period too. It goes on your report card, and it is not kept online."); else if (S === was) { linkTo(id); netTake(o, who); } }
   catch(e) { netSay("The game can't reach the online saves. Check the internet and try again."); } finally { b.disabled = false; }
 }
 document.addEventListener("click", ev => { const b = ev.target.closest("[data-net]"); if (b && !b.disabled) { ev.stopImmediatePropagation(); netClick(b.dataset.net, b); } }, true);
@@ -10581,13 +10595,13 @@ var READER_SHEETS = {
   return [false, "Readers", `${offTop(on ? `You are crusading ${sideOf(on, S.cside).k}. It costs you ${mny(cost)} a month.` : L.length ? `You aren't crusading for anything. A crusade costs ${mny(cost)} a month.` : "You aren't crusading. There is no great public fight right now.", L.length ? "A crusade every month moves the fight your way, and so do your headlines about it. Reach the mark in time, and history changes." : "When the next one starts, it will be in the news.")}
   ${L.map(fight).join("")}${past.length ? `<p class="offn fpast"><b>Sides you took before:</b> ${past.map(res).join(", ")}.</p>` : ""}`]; },
 };
-/* ---------- the Records window: the report card, the stories you ran, the wire, and what we said ---------- */
+/* ---------- The Morgue: the report card, the stories you ran, the wire, and what we said ---------- */
 const figs = (L, n) => `<div class="strip vs"${n ? ` style="--c:${n}"` : ""}>${L.map(([l, a, b]) => `<div><span>${l}</span><b>${a}</b><small>${b}</small></div>`).join("")}</div>`;
 function reportPage() {
   if (isRec()) return recReport();
   const s = chStats(S.ch), C = CHAPTERS[S.ch - 1], inCh = e => (e.ch || 1) === S.ch, M = S.morgue.filter(inCh), Q = S.quick.filter(inCh), sup = M.reduce((t, e) => t + e.sup, 0), pk = M.reduce((t, e) => t + e.picks.length, 0), old = Object.keys(S.chRep).map(Number).sort(), rk = race().findIndex(p => p.me) + 1, st = (S.chStart || {})[S.ch], g = st && st.readers ? Math.round((allCirc() - st.readers) / st.readers * 100) : null;
   const rum = M.reduce((t, e) => t + (e.rum || 0), 0) + Q.filter(q => q.res === "sens" || q.sw).length, f = (l, sub, v) => `<div class="ofp"><span>${l}${sub ? `<small>${sub}</small>` : ""}</span><b>${v}</b></div>`;
-  return [false, "Records", `${offTop(`Chapter ${S.ch}, ${C.name}: ${s.ran} of ${s.total} stories run.`, `${esc(S.name)}, Period ${esc(S.period)}. ${esc(S.paper)}, ${fmt(S.d)}.`)}
+  return [false, "The Morgue", `${offTop(`Chapter ${S.ch}, ${C.name}: ${s.ran} of ${s.total} stories run.`, `${esc(S.name)}, Period ${esc(S.period)}. ${esc(S.paper)}, ${fmt(S.d)}.`)}
   ${figs([["Editorials", M.length ? s.ed + "%" : "None yet", M.length ? `${sup} of ${pk} cards backed the headline` : "No big story yet"], ["Quick stories", Q.length ? s.qk + "%" : "None yet", Q.length ? `${Q.filter(q => q.res === "ok").length} of ${Q.length} right` : "No small story yet"], ["Pictures", s.ar != null ? s.ar + "%" : "None yet", s.ar != null ? "matched to the right story" : "No picture chosen"], ["Hints", s.hints, "asked for"]], 4)}
   <div class="ofneed half repc"><div><h3>The business</h3>${f("Readers", g == null ? "" : g ? `${g > 0 ? "Up" : "Down"} ${Math.abs(g)}% this chapter` : "The same as when the chapter began", num(allCirc()))}${f("Cash", S.d > 365 ? `${mny(real1877(S.cash + S.safe))} in 1877 money` : "", mny(S.cash + S.safe))}${f("Place on Park Row", (S.bailCh || 0) === S.ch ? "Needed an investor this chapter" : "", `${rk} of ${race().length}`)}${f("Rumors and loud headlines", (S.expN || {})[S.ch] ? `Caught taking a bribe ${S.expN[S.ch] > 1 ? S.expN[S.ch] + " times" : "once"}` : "", rum)}${f("Stories taken back", "", (S.retN || {})[S.ch] || 0)}</div>
   <div><h3>To hand in</h3><div class="code"><small>Code so far</small><b>${s.code}</b><small>It changes as you play. The one shown when the chapter ends is final. Hand it in with your name, period, chapter and scores.</small></div>${netOn() && S.num ? `<div class="code"><small>Save number</small><b class="allowcopy">${showNumber(S.num)}</b><small>It opens this paper on any computer.</small></div>` : ""}</div></div>
@@ -10596,10 +10610,10 @@ function reportPage() {
 /* every story you ran. The ones that went wrong come first, because those are worth reading again */
 function storiesPage() {
   const chs = [...new Set([...S.morgue, ...S.quick].map(e => e.ch || 1))].sort((a, b) => a - b), rec = isRec(), bad = e => !rec && e.sup < e.picks.length, badq = q => !rec && q.res !== "ok", big = S.morgue.filter(e => ALL[e.id]), sm = S.quick.filter(q => ALL[q.id]), art = S.art.filter(a => IMGS[a.k]), miss = big.filter(bad).length + sm.filter(badq).length + art.filter(a => !a.right).length, at = sheet.mt || (miss && chs.length > 1 ? "miss" : String(chs[chs.length - 1] || 1));
-  if (!big.length && !sm.length) return [false, "Records", offTop("You have not run a story yet.", rec ? "Every story you print is kept here." : "Every story you print is kept here, with what really happened.")];
+  if (!big.length && !sm.length) return [false, "The Morgue", offTop("You have not run a story yet.", rec ? "Every story you print is kept here." : "Every story you print is kept here, with what really happened.")];
   const inn = (e, b) => at === "miss" ? b : String(e.ch || 1) === at, new1 = (x, y) => y.d - x.d, B = big.filter(e => inn(e, bad(e))).sort(new1), Q = [...sm.map(q => ({ d:q.d, ch:q.ch, t:ttl(q.id), r:rec ? `“${angleHead(q)}”` : q.res === "ok" ? "Right" : q.res === "sens" ? "Right, but shouted" : "Missed", b:badq(q), a:"q:" + S.quick.indexOf(q) })), ...art.map(a => ({ d:a.d, ch:a.ch, t:`Picture: ${IMGS[a.k].cap.split(/[.,;:(]/)[0]}`, r:rec ? (RECPIC[a.size] || RECPIC[1]).done : a.right ? "Right picture" : "Wrong picture", b:!a.right, a:"a:" + S.art.indexOf(a) }))].filter(q => inn(q, q.b)).sort(new1);
   const row = (at, d, t, r, no) => `<button class="mr" ${at}><b>${esc(t)}</b><small>${fmtM(d)}. ${no ? `<span class="red">${r}</span>` : r}</small></button>`, nb = sheet.more ? 1e3 : clamp(Math.floor((innerHeight - 395) / 46), 5, 14), nq = (rec && !sheet.more ? clamp(Math.floor((innerHeight - 395) / 66), 4, 10) : nb) * 2, more = Math.max(0, B.length - nb) + Math.max(0, Q.length - nq), tab = (k, l) => `<button data-mt="${k}" class="${at === String(k) ? "primary" : ""}" aria-pressed="${at === String(k)}">${l}</button>`;
-  return [false, "Records", `${offTop(`You have run ${many(big.length, "big story", "big stories")} and ${many(sm.length, "small one")}.${miss ? ` ${miss} ${miss === 1 ? "is" : "are"} worth another look.` : ""}`, rec ? "Click a story to read it again." : "Click a story to read it again, with what really happened.")}
+  return [false, "The Morgue", `${offTop(`You have run ${many(big.length, "big story", "big stories")} and ${many(sm.length, "small one")}.${miss ? ` ${miss} ${miss === 1 ? "is" : "are"} worth another look.` : ""}`, rec ? "Click a story to read it again." : "Click a story to read it again, with what really happened.")}
   <div class="row flt">${miss ? tab("miss", "Worth another look") : ""}${chs.map(n => tab(n, `Chapter ${n}`)).join("")}</div>
   <div class="mor"><section><h3>Big stories</h3>${B.slice(0, nb).map(e => row(`data-reopen="${S.morgue.indexOf(e)}"`, e.d, ALL[e.id][e.stance].head, rec ? recMix(e) + (e.rum ? ", with a rumor" : "") : `${e.sup} of ${e.picks.length} cards backed it${e.rum ? ", with a rumor" : ""}`, bad(e))).join("") || "<p>None.</p>"}</section><section><h3>Small stories</h3>${Q.length ? `<div class="mq">${Q.slice(0, nq).map(q => row(`data-open="small" data-tab="${q.a}"`, q.d, q.t, q.r, q.b)).join("")}</div>` : "<p>None.</p>"}</section></div>${more ? `<div class="row" style="margin-top:9px"><button data-more>Show ${more} more</button></div>` : ""}`];
 }
@@ -10616,32 +10630,120 @@ const rereading = () => trail.some(x => x.kind === "morgue");
 /* the wire, kept by year. The books are left out: Booms and busts has them */
 const WKSHOW = [["all", "All"], ["news", "News"], ["out", "Results"], ["biz", "Business"], ["staff", "Staff"], ["alert", "Alerts"]];
 function wirePage() {
-  const L = wireItems().filter(x => x.t && !/^The books for/.test(x.t)), f = sheet.wk || "all", Y = {}, F = L.filter(x => f === "all" || x.k === f); if (!L.length) return [false, "Records", offTop("Nothing has come in yet.", "News, results and business will collect here as they happen.")];
+  const L = wireItems().filter(x => x.t && !/^The books for/.test(x.t)), f = sheet.wk || "all", Y = {}, F = L.filter(x => f === "all" || x.k === f); if (!L.length) return [false, "The Morgue", offTop("Nothing has come in yet.", "News, results and business will collect here as they happen.")];
   let room = sheet.more ? 1e9 : clamp(Math.floor((innerHeight - 350) / 21), 14, 40) * 2, left = 0; const yr = x => dt(x.d).getUTCFullYear(), first = L.find(x => !x.go) || L[0];
   for (const x of F) { room -= Math.ceil(((x.h ? x.h.length + 2 : 0) + x.t.length + (x.go ? 9 : 0)) / 66) + .3 + (Y[yr(x)] ? 0 : 2.2); if (room < 0) { left++; continue; } (Y[yr(x)] ||= []).push(x); }
   const line = x => `<p><b>${day(x.d)}</b><span>${x.h ? `<b>${esc(x.h)}.</b> ` : ""}${esc(x.t)}${x.go ? ` <button class="linkbtn" data-see="${x.i}">Show me</button>` : ""}</span></p>`;
-  return [false, "Records", `${offTop(esc(first.t.split(/(?<=[^.]{12})\. /)[0].replace(/\.$/, "")) + ".", `The latest on the wire, ${fmt(first.d)}. It goes back to ${yr(L[L.length - 1])}. Older items are thrown out.`)}
+  return [false, "The Morgue", `${offTop(esc(first.t.split(/(?<=[^.]{12})\. /)[0].replace(/\.$/, "")) + ".", `The latest on the wire, ${fmt(first.d)}. It goes back to ${yr(L[L.length - 1])}. Older items are thrown out.`)}
   <div class="row flt">${WKSHOW.filter(([k]) => k === "all" || L.some(x => x.k === k)).map(([k, l]) => `<button data-wk="${k}" class="${f === k ? "primary" : ""}" aria-pressed="${f === k}">${l}</button>`).join("")}</div>
   <div class="wy">${Object.keys(Y).sort((a, b) => b - a).map(y => `<h3>${y}</h3>${Y[y].map(line).join("")}`).join("")}</div>${left ? `<div class="row" style="margin-top:9px"><button data-more>Show ${left} older</button></div>` : ""}`];
 }
 /* the promises a new paper made, beside what it has printed since */
-const saidPage = () => { const k = kindOf(S.fd.a); return [false, "Records", `${offTop(`We set out as ${an(KINDS[k[0]][k[1]])}.${S.morgue.length ? ` Today we are ${an(madeOf())}.` : ""}`, `${esc(PAST[S.fd.p].n)}. ${esc(PAST[S.fd.p].t)}`)}<div class="fled">${foundLedger(0, 1)}</div>`]; };
+const saidPage = () => { const k = kindOf(S.fd.a); return [false, "The Morgue", `${offTop(`We set out as ${an(KINDS[k[0]][k[1]])}.${S.morgue.length ? ` Today we are ${an(madeOf())}.` : ""}`, `${esc(PAST[S.fd.p].n)}. ${esc(PAST[S.fd.p].t)}`)}<div class="fled">${foundLedger(0, 1)}</div>`]; };
 var RECORD_SHEETS = { report:() => reportPage(), morgue:() => storiesPage(), small:a => smallPage(a), feed:() => wirePage(), founding:() => saidPage() };
-/* ---------- the Menu window: paused, saving, how to play, and the songs ---------- */
-const sndRow = (k, l) => `<div class="sndrow"><button data-mtog="${k}" class="${AU.pref[k] > 0 ? "primary" : ""}" aria-pressed="${AU.pref[k] > 0}">${l}: ${AU.pref[k] > 0 ? "on" : "off"}</button><input type="range" min="0" max="1" step="0.05" data-vol="${k}" value="${AU.pref[k]}" aria-label="${l} volume"></div>`;
-const bigBtn = (at, t, d, c = "") => `<button ${at} class="mb ${c}"><b>${t}</b><span>${d}</span></button>`;
-const pausedPage = () => [false, "Menu", `${offTop(`The clock is stopped at ${fmt(S.d)}.`, `${isRec() ? "" : `This is a ${MODES[S.mode].n} game. `}Esc opens and closes this menu, and Space stops the clock.`)}
-  <div class="mm"><section><h3>The paper</h3>${bigBtn("data-close", "Back to the paper", "Leave the menu", "primary")}${bigBtn('data-open="settings"', "Save and load", "Take the paper to another computer")}${bigBtn("data-home", "Leave for the start menu", "Your paper is saved first")}</section>
-  <section><h3>Records</h3>${bigBtn('data-open="report"', isRec() ? "The paper so far" : "Report card", isRec() ? "What it has printed, earned and changed" : "Your scores and the code to hand in")}${bigBtn('data-open="morgue"', "Stories you ran", "Read any of them again")}${bigBtn('data-open="feed"', "The wire", "News and results, year by year")}</section>
-  <section><h3>Sound and screen</h3>${sndRow("music", "Music")}${sndRow("fx", "Effects")}<label class="chk"><input type="checkbox" id="ap" ${S.autoPause ? "checked" : ""}> Stop the clock when news breaks or a story is filed</label><button data-full>Full screen</button></section></div>`];
+/* ---------- the songs, opened from the music player, and the list of sources, opened from Settings. The pause screen is in 20i-pause.js ---------- */
 function songsPage() {
   const cur = nowSong(), L = songsYet(), more = SONGS.length - L.length;
-  return [false, "Menu", `${offTop(cur ? `${MU.held ? "Paused" : muted() ? "Muted" : "Playing"}: ${esc(cur.t)}.` : muted() ? "The music is muted." : "Nothing is playing.", `${cur ? esc(cur.by) + ". " : ""}Every song is a real recording.${more ? ` ${more} more ${more === 1 ? "joins" : "join"} as the years pass.` : ""}`)}
+  return [false, sheet.more ? "Credits" : "Songs", `${offTop(cur ? `${MU.held ? "Paused" : muted() ? "Muted" : "Playing"}: ${esc(cur.t)}.` : muted() ? "The music is muted." : "Nothing is playing.", `${cur ? esc(cur.by) + ". " : ""}Every song is a real recording.${more ? ` ${more} more ${more === 1 ? "joins" : "join"} as the years pass.` : ""}`)}
   ${sheet.more ? creditList() : `<div class="songs">${L.map(s => `<div class="${s === cur ? "on" : ""}">${pbtn("song:" + s.k, "go", `Play ${esc(s.t)}`)}<span><b>${esc(s.t)}</b><small>${esc(s.by)}</small></span></div>`).join("")}</div>`}
   <div class="row ends">${sheet.more ? "" : `<div class="row pbtns">${playerButtons()}</div>`}<span>Every recording and picture in the game is in the public domain and came from Wikimedia Commons.</span><button data-more>${sheet.more ? "Back to the songs" : "Full list of sources"}</button></div>`];
 }
 const creditList = () => `<table class="t"><tr><th>Where</th><th>What</th><th>Source</th></tr>${[...CREDITS, ...Object.entries(UPPIC).filter(([k]) => UPIMG[k]).map(([, p]) => ({ where:"Expansion page", what:p.cap, lic:p.lic || "Public domain", file:p.file }))].map(c => `<tr><td>${esc(c.where)}</td><td>${esc(c.what)}</td><td>${esc(c.lic)}, Wikimedia Commons: “${esc(c.file)}”</td></tr>`).join("")}</table>`;
-var MENU_SHEETS = { menu:() => pausedPage(), settings:() => savingPage(), help:() => helpPage(), music:() => songsPage() };
+var MENU_SHEETS = { help:() => helpPage(), music:() => songsPage() };
+/* ---------- the pause screen: the list, Settings, and Save and Load. It covers the whole screen and always fades, never cuts. The start menu shows the same Settings page, with S null, so nothing in Settings may read S without asking ---------- */
+/* its pages. The Morgue, Tutorial and the credits are ordinary windows opened from here, and Back or Esc returns */
+const PAUSE = {
+  menu:() => `<h1>${esc(S.paper)}</h1><p class="dt">${fmt(S.d)}</p><nav><button data-close>Resume</button><button data-open="morgue">The Morgue</button><button data-open="help">Tutorial</button><button data-open="settings">Settings</button><button data-open="saves">Save and Load</button><button data-home>Save and Quit</button></nav>`,
+  settings:() => `<h2>Settings</h2><div class="pset">${[["music", "Music"], ["fx", "Effects"]].map(([k, l]) => `<label for="vol_${k}">${l}</label><input type="range" id="vol_${k}" min="0" max="1" step="0.05" data-vol="${k}" value="${AU.pref[k]}">`).join("")}${pswitch("full", "Full screen", !!document.fullscreenElement)}${pswitch("news", "Pause when news breaks", newsStop())}</div><div class="pends"><button data-p="credits">Credits</button>${pback}</div>`,
+  saves:() => `<h2>Save and Load</h2><div class="slots">${isRec() ? [1, 2, 3].map(slotRow).join("") : `<div class="slot"><div><b>${esc(S.paper)}</b><span>${fmt(S.d)}</span></div></div>`}</div>
+    ${netOn() ? `<p class="pnum allowcopy">Save number <b>${showNumber(S.num)}</b> <span id="netstat" role="status">${netLine()}</span></p>` : ""}<div class="pends">${netOn() ? `<button data-open="number">Enter a number</button>` : ""}<button data-net="file">Save to a file</button><label class="filebtn">Open a file<input type="file" id="infile" accept=".txt,text/plain"></label>${netOn() ? "" : `<button data-open="code">Use a save code</button>`}</div><div class="pends">${pback}</div>`,
+  number:() => `<h2>Enter a number</h2>${openForm()}<div class="pends">${pback}</div>`,
+  code:() => `<h2>Save code</h2><div class="pcode"><label for="code">This paper's code</label><textarea id="code" readonly>${esc(exportCode())}</textarea><button data-copy>Copy code</button><label for="incode">Open another paper</label><textarea id="incode"></textarea><button data-import>Load this code</button></div><div class="pends">${pback}</div>`
+};
+const pback = `<button data-p="back">Back</button>`;
+const pswitch = (k, l, on) => `<span id="sw_${k}">${l}</span><button role="switch" data-p="${k}" aria-checked="${on}" aria-labelledby="sw_${k}">${on ? "On" : "Off"}</button>`;
+
+/* whether news stops the clock. It is kept for the browser, so the start menu can change it with no paper open. Before anyone sets it there, the paper's own setting counts */
+const newsStop = () => { const s = S || load(); return !!(AU.pref.stop != null ? AU.pref.stop : s ? s.autoPause : 1); };
+const useStop = () => { if (AU.pref.stop != null) S.autoPause = AU.pref.stop; };
+
+/* ---- three save slots, for the regular game. A slot is a whole copy of the paper in this browser. SAVEKEY stays the running paper. A class game has only that one, so nobody can load an older page to answer a question again ---- */
+const slotKey = i => `${SAVEKEY}-slot${i}`;
+const slotGet = i => { try { return JSON.parse(localStorage.getItem(slotKey(i)) || "null"); } catch(e) { return null; } };
+/* link: what this browser knows about the paper's online copy, so that a load doesn't look like another computer */
+function slotPut(i) {
+  try { localStorage.setItem(slotKey(i), JSON.stringify({ paper:S.paper, d:S.d, code:exportCode(), link:L && L.id === S.num ? L : null })); return true; }
+  catch(e) { say("This browser has no room for another save. Save to a file instead."); return false; }
+}
+function slotLoad(i) {
+  const o = slotGet(i); let s; try { s = importCode(o.code); } catch(e) { say("That save would not open."); return; }
+  if (s.num && (S || load() || {}).num !== s.num) { if (S) { save(); netTouch(1); } if (o.link && o.link.id === s.num) { linkTo(s.num); Object.assign(L, o.link); keepLink(); } }
+  if (S) swapGame(s); else beginGame(s);
+}
+let pask = "";
+const slotRow = i => { const o = slotGet(i), b = (k, l, q, off) => `<button data-p="${k}:${i}" class="${pask === `${k}:${i}` ? "ask" : ""}" aria-label="${pask === `${k}:${i}` ? q : l}, slot ${i}" ${off ? "disabled" : ""}>${pask === `${k}:${i}` ? q : l}</button>`;
+  return `<div class="slot"><i>${i}</i><div>${o ? `<b>${esc(o.paper)}</b><span>${fmt(o.d)}</span>` : "<b>Empty</b>"}</div>${S ? b("save", "Save", "Replace?") : ""}${b("load", "Load", "Sure?", !o)}</div>`; };
+/* the start menu lists the slots too, or a paper saved there would be out of reach once another is running */
+const slotsHome = () => { const L3 = [1, 2, 3].filter(slotGet); return L3.length ? `<div class="slots home3">${L3.map(slotRow).join("")}</div><hr>` : ""; };
+
+/* ---- the photograph, printed in newspaper dots. The browser draws them from the pictures the Expansion page already carries ---- */
+const PHOTOS = [["buyout", 1925], ["newsboys", 1900], ["press1", 0]];
+const plates = {};
+function plate(k) {
+  if (plates[k] || !UPIMG[k]) return plates[k]; const out = plates[k] = document.createElement("canvas"), im = new Image(), W = 226, HH = 179, cell = 6; out.width = W * cell; out.height = HH * cell;
+  im.onload = () => {
+    const c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently:true }), z = Math.max(W / im.width, HH / im.height), w = im.width * z, h = im.height * z; c.width = W; c.height = HH; g.imageSmoothingQuality = "high"; g.drawImage(im, (W - w) / 2, (HH - h) / 2, w, h);
+    const px = g.getImageData(0, 0, W, HH).data, v = new Float32Array(W * HH); for (let i = 0; i < v.length; i++) v[i] = px[i * 4] * .3 + px[i * 4 + 1] * .59 + px[i * 4 + 2] * .11;
+    const o = [...v].sort((a, b) => a - b), lo = o[Math.floor(o.length * .02)], hi = o[Math.floor(o.length * .98)], q = out.getContext("2d"); q.fillStyle = "#fff"; q.beginPath();
+    for (let y = 0; y < HH; y++) for (let x = 0; x < W; x++) { const b = clamp((v[y * W + x] - lo) / Math.max(1, hi - lo), 0, 1), r = cell * .49 * Math.pow(b, .6); if (r < .4) continue; for (const f of [.25, .75]) { q.moveTo((x + f) * cell + r, (y + f) * cell); q.arc((x + f) * cell, (y + f) * cell, r, 0, 7); } }
+    q.fill(); out.className = "in";
+  };
+  im.src = UPIMG[k]; return out;
+}
+
+/* ---- showing and hiding ---- */
+let pauseGone = 0;
+function showPause(k) {
+  let e = $("#pause"); if (!e) { e = document.createElement("div"); e.id = "pause"; e.setAttribute("role", "dialog"); e.setAttribute("aria-modal", "true"); e.innerHTML = `<div class="photo"></div>`; document.body.append(e); }
+  clearTimeout(pauseGone); const was = e.dataset.kind, on = e.classList.contains("on"), html = `<div class="pview">${PAUSE[k]()}</div>`, sc = $("#scrim"); if (k !== was || !on) pask = "";
+  if (k === was && on) { const f = document.activeElement, at = f && e.contains(f) && (f.id ? "#" + f.id : f.dataset.p ? `[data-p="${f.dataset.p}"]` : ""); e.querySelector(".pview").innerHTML = PAUSE[k](); if (at) e.querySelector(at)?.focus({ preventScroll:true }); return; }
+  e.querySelectorAll(".pview").forEach(x => x.remove()); e.insertAdjacentHTML("beforeend", html); e.dataset.kind = k; e.setAttribute("aria-label", { menu:"Paused", settings:"Settings" }[k] || "Save and Load"); e.inert = false; $("#app").inert = true;
+  const y = S ? dt(S.d).getUTCFullYear() : 1877, p = plate(PHOTOS.find(x => y >= x[1])[0]), box = e.querySelector(".photo"); if (p && box.firstChild !== p) box.replaceChildren(p);
+  /* the window it came from stays until the dark has covered it */
+  if (sc) { sc.inert = true; pauseGone = setTimeout(() => { if (sheet && PAUSE[sheet.kind]) sc.remove(); }, 750); }
+  e.offsetWidth; e.classList.add("on"); e.querySelector(".pview button,.pview input")?.focus({ preventScroll:true });
+}
+function hidePause() {
+  const e = $("#pause"); if (!e || !e.classList.contains("on")) return; pask = ""; clearTimeout(pauseGone); e.classList.remove("on"); e.inert = true; if (!S) $("#app").inert = false;
+  pauseGone = setTimeout(() => e.remove(), 500);
+}
+/* the picture darkens on the way out to the start menu, and the start menu comes up out of the dark */
+const DARKKEY = "deadline-dark";
+function goDark() { $("#pause")?.classList.add("out"); try { sessionStorage.setItem(DARKKEY, "1"); } catch(e) {} }
+function comeUp() { try { if (!sessionStorage.getItem(DARKKEY)) return; sessionStorage.removeItem(DARKKEY); } catch(e) { return; } const e = document.createElement("div"); e.id = "pause"; e.className = "on out"; document.body.append(e); setTimeout(hidePause, 60); }
+const pauseBack = () => { if (!S) hidePause(); else if (trail.length) backSheet(); else openSheet("menu"); };
+/* Esc goes back one page while the pause screen is anywhere underneath */
+const underPause = () => !!sheet && (sheet.kind !== "menu" && !!PAUSE[sheet.kind] || trail.some(x => PAUSE[x.kind]));
+
+function pauseClick(p) {
+  const [k, i] = p.split(":"), again = () => { if ($("#pause.on")) showPause($("#pause").dataset.kind); else homeDraw(); }; auInit(); sfx(k === "back" || k === "credits" ? "page" : "click");
+  if (k === "back") return pauseBack();
+  if (k === "full") return goFull();
+  if (k === "news") { AU.pref.stop = newsStop() ? 0 : 1; auSave(); if (S) S.autoPause = AU.pref.stop; return again(); }
+  if (k === "credits") { if (S) { openSheet("music"); sheet.more = 1; drawSheet(); } else { hidePause(); H.v = "credits"; homeDraw(); } return; }
+  const sure = pask === p; pask = "";
+  if (k === "save") { if (slotGet(i) && !sure) pask = p; else slotPut(i); return again(); }
+  if (k === "load") { if (!sure && (S || load())) { pask = p; return again(); } return slotLoad(i); }
+}
+document.addEventListener("click", ev => { const b = ev.target.closest("[data-p]"); if (!b || b.disabled) return; ev.stopImmediatePropagation(); pauseClick(b.dataset.p); }, true);
+/* one line of the list is lit at a time, whether the mouse or the keys got there */
+document.addEventListener("mouseover", ev => { const b = ev.target.closest("#pause nav button"); if (b) b.focus({ preventScroll:true }); });
+document.addEventListener("fullscreenchange", () => { if ($("#pause.on")?.dataset.kind === "settings") showPause("settings"); });
+document.addEventListener("keydown", ev => {
+  const e = $("#pause.on"); if (!e) return;
+  if (ev.key === "Escape" && !S) { ev.preventDefault(); return pauseBack(); }
+  const L = [...e.querySelectorAll("nav button")]; if (!L.length || !/^Arrow(Up|Down)$/.test(ev.key)) return; ev.preventDefault(); const i = L.indexOf(document.activeElement); L[ev.key === "ArrowDown" ? (i + 1) % L.length : (i <= 0 ? L.length : i) - 1].focus();
+});
 /* ---------- sheets ---------- */
 /* one window at a time. trail holds the pages under this one, for Back. Pages that sit together share a row of tabs, and moving between them leaves no trail */
 let trail = [];
@@ -10653,8 +10755,7 @@ const FAMILY = {
   Readers:() => [["who", "Who reads us", 1], ["repute", "What they think", hasPan("cred")], ["pricing", "Price and pages", hasPan("price")], ["ads", "Advertising", hasPan("price")], ["crusades", "Crusades", S.d >= D(1898,1,1)]],
   "Park Row":() => [["rowall", "Every paper", 1], ...race().filter(p => !p.me).map(p => ["rival", esc(p.n.replace(/^The /, "")), 1, p.k])],
   Bureaus:() => [["bureaus", "Your bureaus", burOpen().length], ["buropen", "Open another", 1]],
-  Records:() => [["report", isRec() ? "The paper so far" : "Report card", 1], ["morgue", "Stories you ran", 1], ["feed", "The wire", 1], ["founding", "What we said", S.fd]],
-  Menu:() => [["menu", "Paused", 1], ["settings", "Save and load", 1], ["help", "How to play", 1], ["music", "Songs and credits", 1]]
+  "The Morgue":() => [["morgue", "Stories you ran", 1], ["report", isRec() ? "The paper so far" : "Report card", 1], ["feed", "The wire", 1], ["founding", "What we said", S.fd]]
 };
 const famOf = k => { for (const n in FAMILY) { const L = FAMILY[n]().filter(x => x[2]); if (L.some(x => x[0] === k)) return { n, L }; } return null; };
 function openSheet(kind, arg) {
@@ -10676,12 +10777,13 @@ function placeSheet() {
   sheetTop = clamp(sheetTop == null ? best : sheetTop, 8, Math.max(8, room - h - 8)); w.style.top = sheetTop + "px";
 }
 addEventListener("resize", () => { sheetTop = null; placeSheet(); if (sheet) drawGraph(); });
-function closeSheet() { lastSheetKind = null; sheet = null; trail = []; hideTip(); const s = $("#scrim"); if (s) s.remove(); render(); }
+function closeSheet() { lastSheetKind = null; sheet = null; trail = []; hideTip(); hidePause(); const s = $("#scrim"); if (s) s.remove(); render(); }
 function backSheet() { sheet = trail.pop() || sheet; drawSheet(); }
 /* Close and Esc. A chapter's report card can't be lost by closing a page opened from it */
 function leaveSheet() { const f = trail.find(x => FIXED.includes(x.kind)); if (f) { sheet = f; trail = []; drawSheet(); } else { resume(); closeSheet(); } }
 function drawSheet() {
-  let s = $("#scrim"); if (!s) { s = document.createElement("div"); s.id = "scrim"; s.className = "scrim"; document.body.appendChild(s); }
+  if (PAUSE[sheet.kind]) { lastSheetKind = sheet.kind; return showPause(sheet.kind); } hidePause();
+  let s = $("#scrim"); if (!s) { s = document.createElement("div"); s.id = "scrim"; s.className = "scrim"; document.body.appendChild(s); } s.inert = false;
   const [narrow, page, body] = SHEETS[sheet.kind](sheet.arg), fam = famOf(sheet.kind), title = fam ? fam.n : page, at = sheet.kind === "rival" ? S.rvOpen : undefined, old = s.querySelector(".sbody"), top = old && s.dataset.kind === sheet.kind ? old.scrollTop : 0;
   if (s.dataset.kind !== sheet.kind || s.dataset.small !== String(!!narrow)) sheetTop = null;
   s.dataset.kind = sheet.kind; s.dataset.small = !!narrow;
@@ -10793,7 +10895,7 @@ function finalPage() {
   <div><h3 class="vs">Ours</h3>${divs.map(d => `<div class="vsrow">${esc(d.ours)}</div>`).join("")}${soft.map(x => `<div class="vsrow muted">${esc(x.ours)}</div>`).join("")}</div></div>`}
   ${S.fd ? `<hr><p class="step">What we said we were</p>${foundLedger(1)}` : ""}<hr><p class="step">The people who made it</p>${rollPage(8)}${((S.nr || {}).cus || []).length ? `<p class="small" style="margin:6px 0 0"><b>Customs of the paper:</b> ${S.nr.cus.map(c => `${esc(CUSTOMS[c.k].n(c.a))}, "${CUSTOMS[c.k].q.replace(/\.$/, "")}"`).join("; ")}.</p>` : ""}<div class="row" style="margin:6px 0 0"><button data-open="roll">The whole Roll of Honor</button></div>
   <hr>${isRec() ? recLast() : `<p class="step">Final report: every chapter</p><table class="t"><tr><th>Chapter</th><th class="n">Stories</th><th class="n">Editorial</th><th class="n">Quick</th><th class="n">Code</th></tr>${all.map(n => `<tr><td>${n}. ${CHAPTERS[n - 1].name}</td><td class="n">${S.chRep[n].ran}</td><td class="n">${S.chRep[n].ed}%</td><td class="n">${S.chRep[n].qk}%</td><td class="n"><span class="stampmark">${S.chRep[n].code}</span></td></tr>`).join("")}<tr><td><b>Whole campaign</b></td><td class="n">${S.morgue.length + S.quick.length}</td><td class="n">${p ? Math.round(s / p * 100) : 0}%</td><td class="n">${S.quick.length ? Math.round(S.quick.filter(q => q.res !== "bad").length / S.quick.length * 100) : 0}%</td><td></td></tr></table>`}
-  <div class="row" style="margin-top:12px"><button data-open="morgue">Stories you ran</button><button data-open="rowall">See the circulation war</button><button data-open="settings">Saving</button></div>`;
+  <div class="row" style="margin-top:12px"><button data-open="morgue">Stories you ran</button><button data-open="rowall">See the circulation war</button><button data-open="saves">Save and Load</button></div>`;
 }
 const extraCost = () => Math.round((S.press >= 3 ? 60 : 120) * econ.cost() * Math.max(1, allCirc() / 15000));
 /* what is for sale. Technology arrives on its real date */
@@ -10985,8 +11087,7 @@ function coach() {
 }
 
 /* ---- 3. How to play ---- */
-/* home: from the start menu, where no paper is open */
-const helpPage = home => [false, "Menu", `${offTop("Cover the news, argue your side with evidence, and stay in business until 1941.", home ? "Win readers as you go." : "The clock is stopped while you read.")}<div class="helpgrid">
+const helpPage = () => [false, "Tutorial", `${offTop("Cover the news, argue your side with evidence, and stay in business until 1941.", "The clock is stopped while you read.")}<div class="helpgrid">
  <div><p class="step">When news breaks</p><p>Click it on your desk or on the map. Your own reporter costs more and gets an exclusive. Agency copy is cheap, and every paper has it. Stories have deadlines, and a rival takes the ones you miss.</p>
  <p class="step">Big stories: the editorial</p><p>${isRec() ? "Pick a headline, then three cards to print. Neither headline is right. Cards that back yours win readers and push its cause. A card for the other side weakens the case and makes the paper more trusted." : "Pick a headline, then three cards that back it. Both headlines can be argued. A card for the other side hurts you, and a card that proves nothing is wasted."}</p>
  <p class="step">Small stories: ${isRec() ? "one headline" : "one question"}</p><p>${isRec() ? "Three headlines, and all of them fit the facts. A plain one builds trust, a loud one sells, and the rest speak to somebody in particular." : "Pick the headline that fits the facts, or answer the question. A loud headline sells more copies, but it does not count as accurate on your report card."}</p>
@@ -10995,7 +11096,7 @@ const helpPage = home => [false, "Menu", `${offTop("Cover the news, argue your s
  <p class="step">Credibility and sensation</p><p>Credibility brings better ads and loyal readers. Sensation sells to workers and immigrants, drives off business readers and reformers, and brings lawsuits.</p>
  <p class="step">Your office</p><p>The tabs along the bottom are your departments. A tab turns blue when it has something for you and red when something is wrong. The wire, at the left, brings in news, results and business as they happen.</p>
  <p class="step">Keys</p><p><b>Space</b> starts and stops the clock. <b>1</b> to <b>5</b> set the speed. <b>Esc</b> opens the menu.</p></div></div>
- ${home ? "" : `<div class="row" style="margin-top:6px"><button class="primary" data-first="again">Print the practice edition</button><span class="small muted">About four minutes. It never touches your real paper.</span></div>`}`];
+ <div class="row" style="margin-top:6px"><button class="primary" data-first="again">Print the practice edition</button><span class="small muted">About four minutes. It never touches your real paper.</span></div>`];
 /* ---------- Expansion: what each thing does, in a few words. The long version (unl) opens on request ---------- */
 /* effects are [figure or key word, the rest]. Keep them to two or three, and true to the rules in 10-economy.js */
 const PRESSX = { 1:["Extra editions", "after big stories"], 2:["+20%", "advertising"], 3:["Half price", "extra editions"], 4:["2×", "readers from Sunday comics and serials"], 5:["Cheaper", "to print each copy"], 6:["Cheaper", "to print each copy"] };
@@ -11096,23 +11197,21 @@ function upgradeSheet(k) {
 }
 /* ---------- the start menu and the founding of a paper: five pages of one size, flipped like a book, beside the first front page. S is null here, so nothing on these screens may read it ---------- */
 /* leave a game for the start menu. A fresh page is the surest way to leave nothing running */
-function leaveGame() { save(); const go = () => location.reload(); if (netOn()) Promise.race([Promise.resolve(netTouch(1)), new Promise(r => setTimeout(r, 2500))]).then(go, go); else go(); }
+function leaveGame() { save(); goDark(); const wait = new Promise(r => setTimeout(r, 500)), go = () => location.reload(); (netOn() ? Promise.race([Promise.all([netTouch(1), wait]), new Promise(r => setTimeout(r, 2500))]) : wait).then(go, go); }
 
 const H = { v:"menu" }, FPAGES = ["The past", "Positions", "House rule", "Name and motto", "Signature"];
 const freshFound = () => ({ pg:0, p:null, a:ASK.map(() => null), r:null, paper:"The Evening Clarion", m:"", nm:"", pd:"", gm:"rec", warn:0 });
 let F0 = freshFound();
-function startScreen() { H.v = "menu"; F0 = freshFound(); homeDraw(); }
+function startScreen() { H.v = "menu"; F0 = freshFound(); homeDraw(); comeUp(); }
 const fbtn = (cmd, on, html, cls = "") => `<button type="button" data-f="${cmd}" aria-pressed="${!!on}"${cls ? ` class="${cls}"` : ""}>${html}</button>`;
 function homeDraw() { const has = load(); $("#app").innerHTML = `<div class="start home">${H.v === "found" ? foundBook() : homeMenu(has)}</div>`; if (H.v === "found") flip(0); if (H.v === "menu") netCheck(has); }
 
 /* ---- the menu ---- */
 function homeMenu(has) {
-  const pan = { load:() => ["Load game", `${netOn() ? openForm() : ""}${netOn() ? `<hr><p class="small" style="margin:0">Or open a save file.</p>` : `<p style="margin:0">Open the save file you downloaded.</p>`}${fileRow.replace("%s", "")}${oldCode("lc", `<button id="loadc" type="button" data-f="code">Load save code</button>`)}`],
+  const pan = { load:() => ["Load game", `${slotsHome()}${netOn() ? openForm() : ""}${netOn() ? `<hr><p class="small" style="margin:0">Or open a save file.</p>` : `<p style="margin:0">Open the save file you downloaded.</p>`}${fileRow.replace("%s", "")}${oldCode("lc", `<button id="loadc" type="button" data-f="code">Load save code</button>`)}`],
     save:() => ["Save game", `<p>${esc(has.paper)}, ${fmt(has.d)}. The game saves in this browser as you play.</p>${netOn() && has.num ? `<p class="step" style="margin:0">Your save number</p>${numberCard(has.num)}` : ""}<div class="row"><button type="button" class="${netOn() ? "" : "primary"}" data-net="file">Download a save file</button></div><p class="small" style="margin:8px 0 0">${netOn() ? "The file is a spare copy." : "To play on another computer, open this file there with Load game."}</p>`],
-    set:() => ["Settings", `${[["music", "Music"], ["fx", "Effects"]].map(([k, l]) => `<div class="sndrow"><button type="button" data-f="snd:${k}" class="${AU.pref[k] > 0 ? "primary" : ""}" aria-pressed="${AU.pref[k] > 0}">${l}: ${AU.pref[k] > 0 ? "on" : "off"}</button><input type="range" min="0" max="1" step="0.05" data-vol="${k}" value="${AU.pref[k]}" aria-label="${l} volume"></div>`).join("")}<div class="row" style="margin-top:10px"><button type="button" data-f="full">Full screen</button><button type="button" data-f="v:help">How to play</button><button type="button" data-f="v:credits">Music and picture credits</button></div>`],
-    help:() => ["How to play", helpPage(1)[2]],
     credits:() => ["Music and picture credits", `<p class="small" style="margin:0 0 8px">Every recording and picture in this game is in the public domain. All came from Wikimedia Commons.</p>${creditList()}`] }[H.v];
-  if (pan) { const [t, b] = pan(); return `<div class="sheet home-pan${/help|credits/.test(H.v) ? " wide" : ""}"><div class="shead"><h2>${t}</h2><button type="button" data-f="v:${/help|credits/.test(H.v) ? "set" : "menu"}">Back</button></div><div class="sbody">${b}</div></div>`; }
+  if (pan) { const [t, b] = pan(); return `<div class="sheet home-pan${H.v === "credits" ? " wide" : ""}"><div class="shead"><h2>${t}</h2><button type="button" data-f="v:${H.v === "credits" ? "set" : "menu"}">Back</button></div><div class="sbody">${b}</div></div>`; }
   return `<div class="hmenu"><h1>Deadline</h1><p class="by">A newspaper on Park Row, New York, 1877–1941</p>${netOn() && has && has.num ? `<p id="netstat" class="small" role="status"></p>` : ""}
   <div class="hbtns">${has ? `<button type="button" class="primary" id="cont" data-f="cont">Continue<small>${esc(has.paper)}, ${fmt(has.d)}</small></button>` : `<button type="button" disabled>Continue</button>`}<button type="button" class="${has ? "" : "primary"}" id="newpaper" data-f="v:found">New paper</button><button type="button" data-f="v:load">Load game</button><button type="button" data-f="v:save" ${has ? "" : "disabled"}>Save game</button><button type="button" data-f="v:set">Settings</button></div></div>`;
 }
@@ -11160,11 +11259,9 @@ function openPaper() {
 }
 $("#app").addEventListener("click", ev => {
   const b = ev.target.closest("[data-f]"); if (!b || b.disabled || S) return; const [k, x, y] = b.dataset.f.split(":"), any = n => Math.floor(Math.random() * n); auInit(); if (k !== "pg") sfx(k === "open" ? "press" : k === "v" ? "page" : "click");
-  if (k === "v") { if (x === "found") F0 = freshFound(); H.v = x; netAsk = null; return homeDraw(); }
+  if (k === "v") { if (x === "found") F0 = freshFound(); const set = x === "set"; H.v = set ? "menu" : x; netAsk = null; pask = ""; homeDraw(); if (set) showPause("settings"); return; }
   if (k === "cont") { const has = load(); if (has && !netAsk) beginGame(has); return; }
   if (k === "code") { try { beginGame(importCode($("#lc").value)); } catch(e) { say(e.message === OLDGAME ? OLDGAME : "That code did not work."); } return; }
-  if (k === "full") return goFull();
-  if (k === "snd") { AU.pref.mute = 0; if (AU.pref[x] > 0) { AU.pref["last_" + x] = AU.pref[x]; AU.pref[x] = 0; } else AU.pref[x] = AU.pref["last_" + x] || (x === "music" ? .5 : .7); auSave(); auLevels(); return homeDraw(); }
   if (k === "pg") return goPage(+x);
   if (k === "open") return openPaper();
   F0.warn = 0; need("");
@@ -12051,7 +12148,6 @@ document.addEventListener("click", ev => {
   const b = ev.target.closest("button,[data-lead],[data-desk],[data-open],[data-burpage]"); if (!b || !S) return;
   const d = b.dataset;
   auInit();
-  if (d.mtog) { const k = d.mtog; AU.pref.mute = 0; if (AU.pref[k] > 0) { AU.pref["last_" + k] = AU.pref[k]; AU.pref[k] = 0; } else AU.pref[k] = AU.pref["last_" + k] || (k === "music" ? .5 : .7); auSave(); auLevels(); drawSheet(); if (k === "fx" && AU.pref.fx) sfx("ding"); return; }
   { let k = "click";
     if (d.send) { const id = d.send.slice(0, d.send.indexOf(":")), w = d.send.slice(id.length + 1); k = w === "wire" || w.startsWith("bur:") ? "wire" : ALL[id] && !["nyc","harlem"].includes(ALL[id].city) ? "train" : "click"; }
     else if (d.card != null || d.stance) k = "write"; else if (d.print) k = "press"; else if (d.qa != null || d.artpick) k = "stamp";
@@ -12140,11 +12236,11 @@ document.addEventListener("click", ev => {
   if (d.copy != null) { try { navigator.clipboard.writeText(exportCode()).then(() => say("Save code copied."), () => say("Select the code and copy it by hand.")); } catch(e) { say("Select the code and copy it by hand."); } return; }
   if (d.import != null) { try { openSave($("#incode").value); } catch(e) { say(e.message === OLDGAME ? OLDGAME : "That code did not work. Check that you copied all of it, down to the last letter."); } return; }
 });
-document.addEventListener("input", ev => { const k = ev.target.dataset && ev.target.dataset.vol; if (!k) return; auInit(); AU.pref[k] = +ev.target.value; AU.pref.mute = 0; auSave(); auLevels(); const b = document.querySelector(`[data-mtog="${k}"]`); if (b) { const on = AU.pref[k] > 0; b.className = on ? "primary" : ""; b.textContent = `${k === "music" ? "Music" : "Effects"}: ${on ? "on" : "off"}`; b.setAttribute("aria-pressed", on); } if (k === "fx") sfx("ding"); });
-document.addEventListener("change", ev => { if (!S) return; if (ev.target.dataset.pairup && ev.target.value) { const a = byId(ev.target.dataset.pairup), b = byId(ev.target.value), v = ev.target.dataset.as === "v" ? a : b, r = v === a ? b : a; if (pair(v, r)) toast(`${r.name} moves to the next desk to learn from ${v.name}.`); drawSheet(); render(); return; } if (ev.target.id === "ap") S.autoPause = ev.target.checked ? 1 : 0; if (ev.target.dataset.beat) { const r = S.staff.find(x => x.id === ev.target.dataset.beat); if (r) { if (ev.target.value === "scandal" && scandalBar()) { say(scandalBar()); ev.target.value = r.beat; } else r.beat = ev.target.value; } } });
+document.addEventListener("input", ev => { const k = ev.target.dataset && ev.target.dataset.vol; if (!k) return; auInit(); AU.pref[k] = +ev.target.value; AU.pref.mute = 0; auSave(); auLevels(); if (k === "fx") sfx("ding"); });
+document.addEventListener("change", ev => { if (!S) return; if (ev.target.dataset.pairup && ev.target.value) { const a = byId(ev.target.dataset.pairup), b = byId(ev.target.value), v = ev.target.dataset.as === "v" ? a : b, r = v === a ? b : a; if (pair(v, r)) toast(`${r.name} moves to the next desk to learn from ${v.name}.`); drawSheet(); render(); return; } if (ev.target.dataset.beat) { const r = S.staff.find(x => x.id === ev.target.dataset.beat); if (r) { if (ev.target.value === "scandal" && scandalBar()) { say(scandalBar()); ev.target.value = r.beat; } else r.beat = ev.target.value; } } });
 let lastSpeed = 1;
 document.addEventListener("keydown", ev => {
-  if (S && ev.key === "Escape" && !(sheet && ["chapterEnd","chapterIntro","final","savenum","first"].includes(sheet.kind))) { ev.preventDefault(); auInit(); if (sheet) leaveSheet(); else { sfx("page"); openSheet("menu"); } return; }
+  if (S && ev.key === "Escape" && !(sheet && ["chapterEnd","chapterIntro","final","savenum","first"].includes(sheet.kind))) { ev.preventDefault(); auInit(); if (sheet && underPause()) { sfx("page"); pauseBack(); } else if (sheet) leaveSheet(); else { sfx("page"); openSheet("menu"); } return; }
   if (!S || ev.target.matches("input,textarea,select")) return;
   if (ev.key === " " && !sheet) { ev.preventDefault(); if (S.speed) { lastSpeed = S.speed; S.speed = 0; } else S.speed = autoFrom || lastHeld || lastSpeed || 1; lastHeld = 0; autoFrom = 0; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); render(); return; }
   if (sheet) return; if (/^[0-5]$/.test(ev.key)) { S.speed = +ev.key; render(); } });
@@ -12157,7 +12253,7 @@ const MODES = { class:{ n:"Class", d:"Shorter. Fewer decisions, gentler hard tim
 /* new papers are "rec", which needs no name on screen, or "class". "full" is only for papers opened before December 24, 2026 */
 /* the first page of a new paper: the chapter's introduction */
 function firstSheet() { if (S.first) openSheet("first"); else if (S.d === 0 && !S.tutSeen.intro) { S.tutSeen.intro = 1; openSheet("chapterIntro", 1); } else if (S.done) openSheet("final"); coach(); }
-function beginGame(st) { auInit(); S = st; seed = S.seed || seed; S.speed = 0; built = false; const fresh = netBegin(); goFull(); save(); render(); if (fresh) openSheet("savenum"); else firstSheet(); }
+function beginGame(st) { auInit(); S = st; seed = S.seed || seed; S.speed = 0; built = false; useStop(); const fresh = netBegin(); goFull(); save(); render(); if (fresh) openSheet("savenum"); else firstSheet(); }
 let last = performance.now(), acc = 0, lastR = 0;
 function frame(now) {
   const dts = Math.min(.25, (now - last) / 1000); last = now;
@@ -12170,7 +12266,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 /* test hook for automated play-throughs (harmless to players) */
-window.__dl = { IMGS, anglesOf, isRec, recMix, placeArt, FIGHTS, fightOn, openFights, takeSide, sideBar, turncoat, sway, fightDay, goalsLeft, goalSay, migrate, readerLines, econBill, yearAgo, slumpName, SLUMPSAY, SLUMPS, BADGE, TYPES, CAREER, TRAITS, EARNED, LEARNED, forNet, PAST, ASK, RULES, RETURNS, KINDS, foundPaper, foundBooks, KINDBEAT, foundDay, kindOf, rule, breakRule, stood, foundFx, upFacts, UPPIC, UPIMG, upPicKey, wireItems, wireAlerts, LESSON, coach, NR, newsroomAds, closed, RIVALS, step, DEAL, LUCK, LUCKS, RBUR, RACES, UPS, truceWith, truceOdds, makeTruce, breakTruce, stakeIn, stakeVal, stakeCost, stakeBack, stakeBar, stakePays, buyStake, sellStake, takeOver, takePrice, mergeBar, mergedLine, leaveGap, rivBlock, blockMonth, blockCard, blockCost, clearBlock, rvIn, rvThere, rvCities, shareBar, shareBureau, unshare, sharer, raceFor, raceOdds, raceEnds, raceCard, offerCard, offerKinds, dealMonth, luck, luckMonth, luckSay, rvPast, seedNow:() => seed, NUMPAGE, PSORT, FAMILY, rvRoom, BU, AP, EYE, SHUT, STRICT, CABLES, WARCARDS, access, chiefOf, chiefIn, bureauOf, burShut, strict, censored, postChief, postBar, burFree, bringHome, openBureau, closeBureau, burWeights, burEarns, burMo, fsvcIncome, bureauMonth, bureauDay, settleRisk, cableOf, isForeign, crisisOf, isPosted, coverer, statusOf, RIVALS, OWNERS, RV, YOU, owner, rivalMonth, rivalSync, rivalMove, rivalDay, suggestMove, rivalAct, courtStar, starOdds, starBar, moveScores, mains, relate, rvCred, rvPrice, rivalGain, signCon, conBar, findings, wontSell, DEBT, BACKERS, CREDITWHY, BOARDASK, DB, SH, credit, owedAll, owedFeels, bondRoom, bankLine, bondPay, sellBonds, canPay, props, sellProp, salePrice, takeBacker, crusadeBar, scandalBar, startCourt, courtCuts, inCourt, canCourt, lendersCard, debtMonth, stockMonth, ipoBar, paperValue, sellStock, buyBack, buybackCost, investorsRule, mine, moodWord, boardAsk, boardAnswer, boardNo, bureauBar, courtSays, moneyClick, buyWithBonds, trad, tradMonth, houseMonth, houseExit, pair, graduate, pairIdeas, careerDue, careerPair, setCareer, addTrait, tagsOf, perk, mark, byId, juniorsOf, canTeach, canLearn, offerCustom, keepCustom, custom, digsAll, fluDay, fluWeek, fluChoice, fluOn, fluState, FLU, FLUCARD, EARNED, LEARNED, CUSTOMS, CAREER, rollPage, openSheet, januaryDone, returned, perReader, deskSize, payMonth, readerCost, churnOf, appeal, pNow, PRICES, SLUMPS_:SLUMPS, failPaper, hireCub, nextCub, hireAsk, newsroom, quality, worth, skill, score, ageOf, makePerson, people, storyText, addStory, endanger, die, fallIll, planRetire, january, learn, teach, livesMonth, LINES, TRAITS, LIVES, PAGES, PAY, SLUMPS, HEARD, feed, bookkeeper, race, payTarget, real1877, retraction, get S() { return S; }, set S(v) { S = v; }, advanceDay, dispatch, printMajor, answerQuick, applyOpt, buy, ALL, MAJORS, QUICKS, EVENTS, SOFT, BAD, CHAPTERS, BUR, RIVALS, monthBooks, cred, sens, desk, CARDS, CONDS, LATER, hire, departRep, econ, allCirc, circ, dow, wireCost, trip, burFor, nextChapter, readyLead, endChapter, render, closeSheet, get sheet() { return sheet; }, set sheet(v) { sheet = v; }, chStats, exportCode, importCode, beginGame, cl, which, namedAfter, netTouch, netPush, save, get L() { return L; }, get netState() { return netState; }, get netAsk() { return netAsk; }, upList, newGame, D, openSheet, drawSheet, wage, era, WAGE_ERA, COST_ERA, PRESSES, pressCap, unitCost, marginMax, burOpenCost, bigness, holdCount, LGEV };
+window.__dl = { SAVEKEY, showPause, slotGet, IMGS, anglesOf, isRec, recMix, placeArt, FIGHTS, fightOn, openFights, takeSide, sideBar, turncoat, sway, fightDay, goalsLeft, goalSay, migrate, readerLines, econBill, yearAgo, slumpName, SLUMPSAY, SLUMPS, BADGE, TYPES, CAREER, TRAITS, EARNED, LEARNED, forNet, PAST, ASK, RULES, RETURNS, KINDS, foundPaper, foundBooks, KINDBEAT, foundDay, kindOf, rule, breakRule, stood, foundFx, upFacts, UPPIC, UPIMG, upPicKey, wireItems, wireAlerts, LESSON, coach, NR, newsroomAds, closed, RIVALS, step, DEAL, LUCK, LUCKS, RBUR, RACES, UPS, truceWith, truceOdds, makeTruce, breakTruce, stakeIn, stakeVal, stakeCost, stakeBack, stakeBar, stakePays, buyStake, sellStake, takeOver, takePrice, mergeBar, mergedLine, leaveGap, rivBlock, blockMonth, blockCard, blockCost, clearBlock, rvIn, rvThere, rvCities, shareBar, shareBureau, unshare, sharer, raceFor, raceOdds, raceEnds, raceCard, offerCard, offerKinds, dealMonth, luck, luckMonth, luckSay, rvPast, seedNow:() => seed, NUMPAGE, PSORT, FAMILY, rvRoom, BU, AP, EYE, SHUT, STRICT, CABLES, WARCARDS, access, chiefOf, chiefIn, bureauOf, burShut, strict, censored, postChief, postBar, burFree, bringHome, openBureau, closeBureau, burWeights, burEarns, burMo, fsvcIncome, bureauMonth, bureauDay, settleRisk, cableOf, isForeign, crisisOf, isPosted, coverer, statusOf, RIVALS, OWNERS, RV, YOU, owner, rivalMonth, rivalSync, rivalMove, rivalDay, suggestMove, rivalAct, courtStar, starOdds, starBar, moveScores, mains, relate, rvCred, rvPrice, rivalGain, signCon, conBar, findings, wontSell, DEBT, BACKERS, CREDITWHY, BOARDASK, DB, SH, credit, owedAll, owedFeels, bondRoom, bankLine, bondPay, sellBonds, canPay, props, sellProp, salePrice, takeBacker, crusadeBar, scandalBar, startCourt, courtCuts, inCourt, canCourt, lendersCard, debtMonth, stockMonth, ipoBar, paperValue, sellStock, buyBack, buybackCost, investorsRule, mine, moodWord, boardAsk, boardAnswer, boardNo, bureauBar, courtSays, moneyClick, buyWithBonds, trad, tradMonth, houseMonth, houseExit, pair, graduate, pairIdeas, careerDue, careerPair, setCareer, addTrait, tagsOf, perk, mark, byId, juniorsOf, canTeach, canLearn, offerCustom, keepCustom, custom, digsAll, fluDay, fluWeek, fluChoice, fluOn, fluState, FLU, FLUCARD, EARNED, LEARNED, CUSTOMS, CAREER, rollPage, openSheet, januaryDone, returned, perReader, deskSize, payMonth, readerCost, churnOf, appeal, pNow, PRICES, SLUMPS_:SLUMPS, failPaper, hireCub, nextCub, hireAsk, newsroom, quality, worth, skill, score, ageOf, makePerson, people, storyText, addStory, endanger, die, fallIll, planRetire, january, learn, teach, livesMonth, LINES, TRAITS, LIVES, PAGES, PAY, SLUMPS, HEARD, feed, bookkeeper, race, payTarget, real1877, retraction, get S() { return S; }, set S(v) { S = v; }, advanceDay, dispatch, printMajor, answerQuick, applyOpt, buy, ALL, MAJORS, QUICKS, EVENTS, SOFT, BAD, CHAPTERS, BUR, RIVALS, monthBooks, cred, sens, desk, CARDS, CONDS, LATER, hire, departRep, econ, allCirc, circ, dow, wireCost, trip, burFor, nextChapter, readyLead, endChapter, render, closeSheet, get sheet() { return sheet; }, set sheet(v) { sheet = v; }, chStats, exportCode, importCode, beginGame, cl, which, namedAfter, netTouch, netPush, save, get L() { return L; }, get netState() { return netState; }, get netAsk() { return netAsk; }, upList, newGame, D, openSheet, drawSheet, wage, era, WAGE_ERA, COST_ERA, PRESSES, pressCap, unitCost, marginMax, burOpenCost, bigness, holdCount, LGEV };
 window.claude?.hot?.snapshot?.(() => S ? { ...S, seed } : {});
 const boot = data => { if (data && data.v >= 7 && typeof data.d === "number") { S = migrate(data); seed = S.seed || seed; S.speed = 0; render(); } else startScreen(); requestAnimationFrame(frame); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
