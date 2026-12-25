@@ -3706,7 +3706,7 @@ const EVFIX = {
   c5_e_tabloid:e => { e.skip = () => true; },
   c3_e_raid:e => { e.skip = () => true; }, /* a real raid by the Journal takes its place that month */
   c6_e_guild:e => { e.skip = () => true; },
-  c5_e_radio:e => { e.skip = () => !!S.radio; e.opts[0] = { l:"Buy the station", up:"radio", fx:{op:{business:2}}, msg:"Your paper is on the air. The station sells ads every month, and its audience grows. Your radio station now shows under Expansion." }; },
+  c5_e_radio:e => { e.skip = () => !!S.radio; e.opts[0] = { l:"Buy the station", up:"radio", fx:{op:{business:2}}, msg:"We are on the air, and half the newsroom has offered to sing. The station sells ads every month, and its audience grows. You will find it under Expansion." }; },
   c6_e_wirephoto:e => { e.skip = () => !!S.wirephoto; e.opts[0] = { l:"Subscribe to AP Wirephoto", up:"wirephoto", fx:{cred:[2,12]}, msg:e.opts[0].msg }; },
   c6_e_tv:e => { e.skip = () => !!S.tv; e.opts[0] = { l:"Buy an experimental TV station", up:"tv", fx:{cred:[2,12]}, msg:e.opts[0].msg }; },
   c3_e_halftone:e => { e.skip = () => !!S.halftone; },
@@ -3799,195 +3799,196 @@ const TRACKS = { labor:"Strikes and unions", silver:"Gold or silver", tenements:
    t: the influence track. a and b: the two sides. Influence above zero belongs to side a, below zero to side b. No b: no paper took the other side as a crusade.
    n: the side in the words of the time. k: "Your paper is crusading ___." op: what readers think of it each month.
    g: what the side can win. goal: shown on the page, and never says how it came out in our timeline. need: influence. from and by: when it can be won.
+   title: the headline of the card that announces the win, one for each. On lynching, the Klan and the raids it is plain. yours: opens with what happened, not with the paper.
    last: the same win in one line on the paper's last front page, with no hint of how it came out in our timeline. ly: its year, when that is not the year it was won.
    pre: what to call the goal until the date when anyone could have known better.
    ours and yours: what happened, and what your paper makes happen. A win must not contradict a dated story. Sources: README, "Crusades" */
 const FIGHTS = [
  { id:"strikes", t:"labor", n:"Strikes and unions", from:D(1886,5,1), to:D(1894,10,2), q:"Workers are striking for shorter days and better pay. Employers answer with guards, courts and soldiers.",
   a:{ n:"Stand with the strikers", k:"for the strikers", op:{ workers:.8, immigrants:.4, business:-.8 }, g:[
-   { id:"c2_soft_arbitration", from:D(1894,7,5), by:D(1894,10,1), need:30, city:"chicago", goal:"A law to settle railroad strikes fairly",
+   { id:"c2_soft_arbitration", title:"Both Sides of the Table", from:D(1894,7,5), by:D(1894,10,1), need:30, city:"chicago", goal:"A law to settle railroad strikes fairly",
      last:"Washington offers to referee the railroad strikes.", ly:1895,
      ours:"After the Pullman strike, Congress waited until the Erdman Act of 1898 to offer federal mediation in railroad labor disputes.",
-     yours:"Your paper's labor coverage helps push Congress to pass a railroad arbitration law in 1895, three years early. The Pullman strike was still broken by federal troops.",
-     news:"Congress has agreed to set up a board to settle railroad strikes. Union men in Chicago have pinned your front page to the wall of their hall." } ] },
+     yours:"In 1895, three years early, Congress passes a law to settle railroad strikes by talking. Federal troops had already broken the Pullman strike.",
+     news:"Congress has agreed to set up a board to settle railroad strikes. Union men in Chicago want to know who will sit on it. So do the railroads." } ] },
   b:{ n:"Stand for law and order", k:"for law and order in strikes", op:{ business:.8, workers:-.8, immigrants:-.4 }, g:[
-   { id:"cr_order", from:D(1894,7,5), by:D(1894,10,1), need:30, city:"chicago", goal:"Keep Washington from bargaining with strikers",
+   { id:"cr_order", title:"Take It to the Judge", from:D(1894,7,5), by:D(1894,10,1), need:30, city:"chicago", goal:"Keep Washington from bargaining with strikers",
      last:"Congress stays out of the railroad strikes. The judges do not.", ly:1898,
      ours:"The Erdman Act of 1898 let the federal government step in as a mediator between railroads and their workers.",
-     yours:"Your paper's case against the railroad strikes is read aloud in Congress. The Erdman Act of 1898 never passes, and railroads settle strikes in court.",
-     news:"Congress has dropped every plan to sit down with railroad strikers. The railroads are buying copies of your editorial by the thousand." } ] } },
+     yours:"The Erdman Act of 1898 never passes. Railroad strikes are settled in court, and your editorial was read aloud in Congress to explain why.",
+     news:"Congress has dropped every plan to sit down with railroad strikers. The railroads are buying copies of our editorial by the thousand." } ] } },
  { id:"silver", t:"silver", n:"Gold or silver", from:D(1892,11,1), to:D(1896,11,10), q:"Farmers in debt want the government to coin silver and put more money into circulation. Bankers want every dollar backed by gold.",
   a:{ n:"Free silver", k:"for free silver", op:{ workers:.5, business:-.9 }, g:[
-   { id:"cr_silver", from:D(1896,11,3), by:D(1896,11,9), need:18, city:"louisville", goal:"Carry a close state for silver in 1896",
+   { id:"cr_silver", title:"A Silver Lining", from:D(1896,11,3), by:D(1896,11,9), need:18, city:"louisville", goal:"Carry a close state for silver in 1896",
      last:"Bryan carries Kentucky. McKinley carries the country.",
      ours:"William Jennings Bryan lost Kentucky in 1896 by 281 votes, and lost the election to William McKinley.",
-     yours:"Your paper's silver editorials are read all over Kentucky, and Bryan carries the state in 1896. McKinley still wins the White House.",
+     yours:"Bryan carries Kentucky in 1896 and loses the country anyway.",
      news:"Bryan has carried Kentucky by a few hundred votes. McKinley has won the country, but Louisville sends us a barrel of something to say thank you." } ] },
   b:{ n:"Sound money", k:"for the gold standard", op:{ business:.8, workers:-.4 }, g:[
-   { id:"cr_gold", from:D(1896,11,3), by:D(1896,11,9), need:18, city:"dc", goal:"Put the gold standard into law",
+   { id:"cr_gold", title:"Good as Gold", from:D(1896,11,3), by:D(1896,11,9), need:18, city:"dc", goal:"Put the gold standard into law",
      last:"Congress writes the gold standard into law.", ly:1897,
      ours:"The United States ran on gold for years without saying so in law. Congress passed the Gold Standard Act in March 1900.",
-     yours:"Your paper's campaign for sound money makes gold the first business of the new Congress. The Gold Standard Act passes in 1897, three years early.",
-     news:"With the election won, the leaders of Congress have promised to put the gold standard into law in 1897. One of them read your editorial into a speech." } ] } },
+     yours:"The Gold Standard Act passes in 1897, three years early. It was the new Congress's first business.",
+     news:"With the election won, the leaders of Congress have promised to put the gold standard into law in 1897. The president of our bank has asked us to lunch." } ] } },
  { id:"tenements", t:"tenements", n:"The tenements", from:D(1895,1,1), to:D(1901,4,12), q:"Most of the city lives in crowded buildings, many of them with dark rooms and no running water.",
   a:{ n:"Tear down the worst of them", k:"for better tenements", op:{ immigrants:.7, reformers:.6, business:-.2 }, g:[
-   { id:"sd_tenement", from:D(1899,1,1), by:D(1899,6,1), need:22, city:"nyc", goal:"Light, air and toilets in every new tenement",
+   { id:"sd_tenement", title:"A Breath of Air", from:D(1899,1,1), by:D(1899,6,1), need:22, city:"nyc", goal:"Light, air and toilets in every new tenement",
      last:"Every new tenement gets light, air and a toilet.",
      ours:"New York passed its Tenement House Act in 1901, requiring light, air and toilets in new tenements.",
-     yours:"Your paper's tenement crusade gets New York's Tenement House Act passed in 1899, two years early.",
-     news:"Albany has passed the Tenement House Act. A copy of your editorial was found on most of the desks." } ] } },
+     yours:"In 1899, two years early, New York requires light, air and toilets in every new tenement.",
+     news:"Albany has passed the Tenement House Act. A landlord has come up our stairs to ask what we mean by air." } ] } },
  { id:"empire", t:"empire", n:"War and empire", from:D(1898,2,1), to:D(1902,7,2), q:"The country is looking overseas, at Cuba, Hawaii and the Philippines. Should the flag go there, and should it stay?",
   a:{ n:"No empire", k:"against empire", op:{ reformers:.5, business:-.5, workers:.2 }, g:[
-   { id:"c3_soft_philippines", from:D(1902,1,7), by:D(1902,7,1), need:28, city:"manila", goal:"A promise of independence for the Philippines", pre:[D(1899,2,6), "Keep the flag off other people's islands"],
+   { id:"c3_soft_philippines", title:"A Promise in Writing", from:D(1902,1,7), by:D(1902,7,1), need:28, city:"manila", goal:"A promise of independence for the Philippines", pre:[D(1899,2,6), "Keep the flag off other people's islands"],
      last:"Congress promises the Philippines independence.",
      ours:"The Jones Act of 1916 promised the Philippines independence, which came in 1946.",
-     yours:"Pressure from your paper's crusade against empire pushes Congress to promise Filipino independence in 1902, and the Philippine-American War winds down sooner.",
-     news:"Congress has promised the Philippines independence. Your editorials were read into the record, all of them, at length." } ] },
+     yours:"In 1902 Congress promises the Philippines independence, and the war there winds down sooner.",
+     news:"Congress has promised the Philippines independence. It has not said when." } ] },
   b:{ n:"The flag should stay", k:"for expansion overseas", op:{ workers:.5, business:.4, immigrants:-.1, reformers:-.5 }, g:[
-   { id:"cr_expand", from:D(1902,2,17), by:D(1902,7,1), need:28, city:"sanjuan", goal:"Buy the Danish West Indies",
+   { id:"cr_expand", title:"Something in the State of Denmark", from:D(1902,2,17), by:D(1902,7,1), need:28, city:"sanjuan", goal:"Buy the Danish West Indies",
      last:"Denmark sells us its islands for $5 million.",
      ours:"The Senate approved a treaty to buy the Danish West Indies for $5 million in 1902, but a tie vote in Denmark's parliament stopped the sale. The United States bought them in 1917 for $25 million and named them the Virgin Islands.",
-     yours:"Your paper's campaign for island bases carries as far as Copenhagen. Denmark sells the Danish West Indies in 1902 for $5 million, fifteen years early.",
+     yours:"Denmark sells its Caribbean islands in 1902 for $5 million. That is fifteen years early, and a fifth of the later price.",
      news:"Denmark has agreed to sell its islands in the Caribbean. The price is $5 million, and the harbor at St. Thomas is ours." } ] } },
  { id:"trusts", t:"trusts", n:"The trusts", from:D(1902,11,1), to:D(1911,5,1), q:"A few giant companies control oil, steel, sugar and railroads. Some people want them broken up. Others say they made the country rich.",
   a:{ n:"Break them up", k:"against the trusts", op:{ reformers:.6, business:-.8, workers:.3 }, g:[
-   { id:"c3_soft_standard", from:D(1909,11,22), by:D(1910,12,1), need:34, city:"cleveland", goal:"Break up Standard Oil",
+   { id:"c3_soft_standard", title:"Spilled Oil", from:D(1909,11,22), by:D(1910,12,1), need:34, city:"cleveland", goal:"Break up Standard Oil",
      last:"The Supreme Court breaks up Standard Oil.", ly:1910,
      ours:"The Supreme Court broke up Standard Oil in May 1911.",
-     yours:"Your paper's trust-busting crusade keeps the case against Standard Oil moving, and the Supreme Court breaks up the company in 1910, a year early.",
-     news:"The Supreme Court has taken the case out of turn and ordered Standard Oil broken up. Its lawyers would like to know who started this. You did." } ] },
+     yours:"The Supreme Court breaks up Standard Oil in 1910, a year early.",
+     news:"The Supreme Court has taken the case out of turn and ordered Standard Oil broken up. Its lawyers would like to know who started this. We did." } ] },
   b:{ n:"Big business built this country", k:"for big business", op:{ business:.8, reformers:-.6, workers:-.3 }, g:[
-   { id:"cr_business", from:D(1909,11,22), by:D(1910,12,1), need:34, city:"dc", goal:"Let large companies register with Washington and be left alone",
+   { id:"cr_business", title:"Sign Here", from:D(1909,11,22), by:D(1910,12,1), need:34, city:"dc", goal:"Let large companies register with Washington and be left alone",
      last:"Washington opens a register, and big business signs it.", ly:1910,
      ours:"A 1908 bill would have let large companies file their plans with Washington and be judged only on whether they were unreasonable. It met strong opposition and never passed.",
-     yours:"Your paper makes the case for fair rules in place of lawsuits. In 1910 Congress lets large companies register with Washington, and most of them do. Standard Oil is still broken up in 1911.",
+     yours:"In 1910 Congress lets large companies register with Washington, and most of them do. Standard Oil is broken up in 1911 all the same.",
      news:"Congress will let large companies register their agreements with Washington instead of facing a lawsuit. Three railroad presidents have sent cigars." } ] } },
  { id:"suffrage", t:"suffrage", n:"Votes for women", from:D(1912,11,1), to:D(1920,8,18), q:"Women vote in nine western states. The rest of the country is still arguing, at the polls and in the street.",
   a:{ n:"Votes for women", k:"for woman suffrage", op:{ reformers:.8, business:-.1 }, g:[
-   { id:"c4_soft_senate", from:D(1918,9,30), by:D(1918,10,2), need:34, city:"dc", goal:"Get the suffrage amendment through the Senate",
+   { id:"c4_soft_senate", title:"With No Votes to Spare", from:D(1918,9,30), by:D(1918,10,2), need:34, city:"dc", goal:"Get the suffrage amendment through the Senate",
      last:"The Senate says yes to votes for women. The states take two years.",
      ours:"The Senate fell two votes short of passing the suffrage amendment in the fall of 1918 and did not pass it until June 4, 1919. It was ratified in August 1920.",
-     yours:"Pushed by your paper's suffrage crusade, the Senate passes the amendment in the fall of 1918, right after Wilson asks it to. Ratification still takes until August 1920.",
-     news:"Wilson went to the Senate in person to ask for the suffrage amendment, and got it with no votes to spare. Two senators blame your paper." },
-   { id:"sd_suffrage", from:D(1919,6,5), by:D(1919,6,9), need:26, city:"albany", goal:"Make New York the first state to ratify",
+     yours:"The Senate passes the suffrage amendment in the fall of 1918, right after Wilson asks for it. The states still take until August 1920.",
+     news:"Wilson went to the Senate in person to ask for the suffrage amendment, and got it with no votes to spare. Two senators blame this paper." },
+   { id:"sd_suffrage", title:"Ladies First", from:D(1919,6,5), by:D(1919,6,9), need:26, city:"albany", goal:"Make New York the first state to ratify",
      last:"New York is the first state to ratify votes for women.",
      ours:"New York ratified the 19th Amendment on June 16, 1919, a few days after the first states.",
-     yours:"New York becomes the first state to ratify the 19th Amendment, and suffrage leaders quote your paper on the floor.",
-     news:"New York has ratified the suffrage amendment, the first state to do it. Suffragists on the capitol steps hold up your front page." } ] },
+     yours:"New York ratifies the 19th Amendment before any other state does.",
+     news:"New York has ratified the suffrage amendment, the first state to do it. The legislators have gone home to tell their wives, who already knew." } ] },
   b:{ n:"Keep the vote as it is", k:"against woman suffrage", op:{ immigrants:.3, business:.1, reformers:-.8 }, g:[
-   { id:"cr_antis", from:D(1918,11,5), by:D(1918,11,12), need:34, city:"detroit", goal:"Win a state vote against woman suffrage",
+   { id:"cr_antis", title:"The Nays Have It", from:D(1918,11,5), by:D(1918,11,12), need:34, city:"detroit", goal:"Win a state vote against woman suffrage",
      last:"Michigan tells its women no for the third time.",
      ours:"Michigan's voters turned woman suffrage down in 1912 and again in 1913. In November 1918 they approved it.",
-     yours:"Your paper's case against woman suffrage is reprinted all over the Middle West, and Michigan's voters say no a third time in 1918. The 19th Amendment is still ratified in 1920.",
+     yours:"Michigan's voters turn down woman suffrage a third time in 1918. The 19th Amendment is ratified in 1920 anyway.",
      news:"Michigan has voted down woman suffrage for the third time. The women who campaigned against it have sent us flowers, with a very correct note." } ] } },
  { id:"europe", t:"europe", n:"The war in Europe", from:D(1914,8,10), to:D(1917,4,2), q:"Europe is at war and America is not. Should the country keep its distance, or arm itself in case?",
   a:{ n:"Keep out of it", k:"to stay out of the war", op:{ immigrants:.6, workers:.3, business:-.5 }, g:[
-   { id:"cr_neutral", from:D(1916,2,17), by:D(1916,3,7), need:14, city:"dc", goal:"Warn Americans to stay off armed ships", pre:[D(1916,1,10), "Keep Americans off the ships of countries at war"],
+   { id:"cr_neutral", title:"Passengers Are Advised", from:D(1916,2,17), by:D(1916,3,7), need:14, city:"dc", goal:"Warn Americans to stay off armed ships", pre:[D(1916,1,10), "Keep Americans off the ships of countries at war"],
      last:"Congress warns Americans off armed ships. A year later we are at war.",
      ours:"In March 1916 both houses of Congress set aside resolutions warning Americans not to travel on the armed ships of countries at war. Wilson had fought hard against them.",
-     yours:"Your paper's plea to keep out of the war is felt in Washington. In March 1916 Congress warns Americans off armed ships, over Wilson's protest. The country still goes to war in 1917.",
+     yours:"In March 1916 Congress warns Americans off armed ships, over Wilson's protest. The country goes to war in 1917 anyway.",
      news:"Congress has warned Americans to stay off the armed ships of countries at war. The White House is furious, and the steamship lines are worse." } ] },
   b:{ n:"Be prepared", k:"for a stronger army and navy", op:{ business:.6, immigrants:-.6 }, g:[
-   { id:"cr_prepare", from:D(1916,2,1), by:D(1916,5,20), need:14, city:"dc", goal:"Give the country a reserve army of 400,000", pre:[D(1915,11,5), "A larger army and navy"],
+   { id:"cr_prepare", title:"Held in Reserve", from:D(1916,2,1), by:D(1916,5,20), need:14, city:"dc", goal:"Give the country a reserve army of 400,000", pre:[D(1915,11,5), "A larger army and navy"],
      last:"Congress puts 400,000 men in reserve. A year later it needs them.",
      ours:"Secretary of War Lindley Garrison asked for a national reserve of 400,000 men. Congress preferred to build up the states' National Guard, and Garrison resigned in February 1916.",
-     yours:"Your paper's campaign for preparedness wins over Congress. In 1916 it approves a national reserve of 400,000 men, and the army has a head start when war comes.",
+     yours:"In 1916 Congress approves a national reserve of 400,000 men. When war comes, the army has a head start.",
      news:"Congress has voted for a national reserve of 400,000 men. A recruiting sergeant has asked if he may put a table in our lobby." } ] } },
  { id:"dry", t:"dry", n:"Prohibition", from:D(1917,4,10), to:D(1919,10,28), q:"The drys say the saloon ruins families and wastes grain the army needs. The wets say a man's beer is his own business.",
   a:{ n:"Close the saloons", k:"for Prohibition", op:{ reformers:.7, immigrants:-.8, workers:-.5 }, g:[
-   { id:"cr_dry", from:D(1919,1,20), by:D(1919,10,20), need:17, city:"newlondon", goal:"Win over the last states holding out", pre:[D(1919,1,17), "Get every state to agree"],
+   { id:"cr_dry", title:"High and Dry", from:D(1919,1,20), by:D(1919,10,20), need:17, city:"newlondon", goal:"Win over the last states holding out", pre:[D(1919,1,17), "Get every state to agree"],
      last:"The last two states agree to go dry.",
      ours:"Prohibition was ratified in January 1919 and nearly every state agreed to it. Connecticut and Rhode Island never did.",
-     yours:"Your paper follows the holdouts to their own capitals. Connecticut and Rhode Island ratify Prohibition in 1919 too, and every state has agreed to it.",
+     yours:"Connecticut and Rhode Island give in and ratify Prohibition in 1919. Every state has now agreed to it.",
      news:"Connecticut and Rhode Island have come around and ratified Prohibition. Neither one sounds pleased with itself, or with us." } ] },
   b:{ n:"Leave the beer alone", k:"against Prohibition", op:{ immigrants:.7, workers:.5, reformers:-.7 }, g:[
-   { id:"cr_wet", from:D(1919,1,20), by:D(1919,1,28), need:17, city:"albany", goal:"Keep New York from ratifying", pre:[D(1917,12,19), "Keep New York out of it"],
+   { id:"cr_wet", title:"On the House", from:D(1919,1,20), by:D(1919,1,28), need:17, city:"albany", goal:"Keep New York from ratifying", pre:[D(1917,12,19), "Keep New York out of it"],
      last:"New York stays wet. The country goes dry without it.",
      ours:"New York ratified Prohibition on January 29, 1919, two weeks after the amendment already had enough states.",
-     yours:"Your paper is read aloud in every saloon in the state. New York refuses to ratify Prohibition in 1919. The rest of the country goes dry anyway.",
+     yours:"New York refuses to ratify Prohibition in 1919. The rest of the country goes dry anyway.",
      news:"Albany has refused to ratify Prohibition. Enough other states already have, but tonight nobody in New York is buying his own drink." } ] } },
  { id:"lynching", t:"civilrights", n:"Lynching and the Klan", from:D(1919,11,1), to:D(1925,1,1), q:"Mobs are killing Black Americans, and few killers are ever tried. Who should stop it, Washington or the states?",
   a:{ n:"A federal law", k:"for a federal law against lynching", op:{ reformers:.6, workers:-.2 }, g:[
-   { id:"c4_soft_dyer", from:D(1920,1,5), by:D(1920,6,1), need:7, city:"dc", goal:"Get an anti-lynching bill through the House",
+   { id:"c4_soft_dyer", title:"The Dyer Bill", from:D(1920,1,5), by:D(1920,6,1), need:7, city:"dc", goal:"Get an anti-lynching bill through the House",
      last:"The House passes a bill against lynching. The Senate stops it.",
      ours:"The House passed the Dyer anti-lynching bill in January 1922, but a Senate filibuster killed it. Lynching did not become a federal crime until 2022.",
-     yours:"Your paper's coverage of lynching pushes the House to pass the Dyer anti-lynching bill in 1920, two years early. A Senate filibuster still blocks it.",
+     yours:"The House passes the Dyer bill against lynching in 1920, two years early. A filibuster in the Senate still blocks it.",
      news:"The House has passed an anti-lynching bill. A letter of thanks has come from the NAACP, and goes up in the newsroom." },
-   { id:"c5_soft_klan", from:D(1923,1,9), by:D(1923,6,14), need:28, city:"austin", goal:"Ban Klan masks in Texas",
+   { id:"c5_soft_klan", title:"No Masks in Texas", from:D(1923,1,9), by:D(1923,6,14), need:28, city:"austin", goal:"Ban Klan masks in Texas",
      last:"Texas bans the mask, and the Klan there shrinks.",
      ours:"Texas banned wearing masks in public in 1925, after Miriam “Ma” Ferguson defeated the Klan-backed candidate for governor in 1924.",
-     yours:"Your paper's reporting turns Texas against the Klan early. The legislature bans public masks in 1923, two years sooner, and the Texas Klan shrinks faster.",
-     news:"Texas has made it a crime to wear a mask in public. In Austin they are passing your reporters' stories from desk to desk." } ] },
+     yours:"Texas bans masks in public in 1923, two years early, and the Klan there shrinks faster.",
+     news:"Texas has made it a crime to wear a mask in public. In Austin they are passing our reporters' stories from desk to desk." } ] },
   b:{ n:"Leave it to the states", k:"to leave lynching to state law", op:{ business:.2, reformers:-.6 }, g:[
-   { id:"cr_states", from:D(1924,1,9), by:D(1924,3,20), need:28, city:"richmond", goal:"A state law against lynching in Virginia",
+   { id:"cr_states", title:"A Law in Virginia", from:D(1924,1,9), by:D(1924,3,20), need:28, city:"richmond", goal:"A state law against lynching in Virginia",
      last:"Virginia passes a law against lynching. It is seldom used.",
      ours:"Virginia passed its law against lynching in 1928, pushed by the editor Louis Jaffé of Norfolk. No white person was ever convicted under it for lynching a Black Virginian.",
-     yours:"Your paper argues that the states must act for themselves, and Virginia does. It passes its law against lynching in 1924, four years early. In your America too, it is seldom used.",
+     yours:"Virginia passes its law against lynching in 1924, four years early. In your America too, it is seldom used.",
      news:"Virginia has made lynching a crime under state law. Its supporters say that Washington can now stay out of it. The NAACP says to wait for the first conviction." } ] } },
  { id:"quotas", t:"quotas", n:"Who may come in", from:D(1921,5,1), to:D(1924,6,1), q:"Congress has put the first limits on immigration from Europe, and is arguing about tighter ones.",
   a:{ n:"Tighter limits", k:"for tighter limits on immigration", op:{ workers:.6, immigrants:-.9, business:-.2 }, g:[
-   { id:"cr_restrict", from:D(1924,1,7), by:D(1924,5,25), need:20, city:"nyc", goal:"Make every foreigner register with the government",
+   { id:"cr_restrict", title:"Name and Address", from:D(1924,1,7), by:D(1924,5,25), need:20, city:"nyc", goal:"Make every foreigner register with the government",
      last:"Every foreigner in the country has to register.",
      ours:"The Immigration Act of 1924 did not make foreigners already in the country register. Congress first required that in 1940.",
-     yours:"Your paper's campaign for tighter limits adds one more line to the Immigration Act of 1924: every foreigner in the country must register, sixteen years early.",
+     yours:"The Immigration Act of 1924 gains one line: every foreigner in the country must register. That is sixteen years early.",
      news:"Congress has added registration to its immigration bill. Every foreigner in the country will have to give his name and address. There is a line outside our foreign desk." } ] },
   b:{ n:"Keep the door open", k:"to keep the door open", op:{ immigrants:.9, business:.2, workers:-.4 }, g:[
-   { id:"cr_door", from:D(1923,2,15), by:D(1924,5,25), need:20, city:"nyc", goal:"Let refugees in outside the limits",
+   { id:"cr_door", title:"Outside the Limits", from:D(1923,2,15), by:D(1924,5,25), need:20, city:"nyc", goal:"Let refugees in outside the limits",
      last:"Refugees join their families here, outside the limits.",
      ours:"A House committee approved a bill in February 1923 to admit refugees from the Near East, many of them Armenians, outside the limits. It never became law.",
-     yours:"Your paper prints the letters of families split between New York and the camps. Congress lets Near East refugees join relatives here outside the limits, and thousands come before the quotas tighten.",
+     yours:"Congress lets refugees from the Near East join relatives here, outside the limits. Thousands come before the quotas tighten.",
      news:"Congress will let refugees from the Near East join their families here, outside the limits. The first ship is due in three weeks." } ] } },
  { id:"repeal", t:"dry", n:"Repeal", from:D(1926,4,5), to:D(1933,12,6), q:"Prohibition is the law, and the speakeasies are full. Should the country enforce it or end it?",
   a:{ n:"Enforce the law", k:"to keep Prohibition", op:{ reformers:.7, immigrants:-.8, workers:-.5 }, g:[
-   { id:"cr_enforce", from:D(1933,7,20), by:D(1933,8,10), need:34, city:"nashville", goal:"Keep a state in the dry column to the end",
+   { id:"cr_enforce", title:"Dry to the Last", from:D(1933,7,20), by:D(1933,8,10), need:34, city:"nashville", goal:"Keep a state in the dry column to the end",
      last:"Tennessee votes to stay dry. The country does not.",
      ours:"Tennessee voted for repeal at its convention in August 1933. Only North Carolina and South Carolina voted no.",
-     yours:"Your paper keeps making the case for Prohibition when most have given it up. Tennessee votes against repeal in 1933. The 21st Amendment is still ratified that December.",
+     yours:"Tennessee votes against repeal in 1933. The 21st Amendment is ratified that December anyway.",
      news:"Tennessee has voted to stay dry, whatever the rest of the country does. The Woman's Christian Temperance Union has sent us a cake." } ] },
   b:{ n:"End it", k:"for repeal", op:{ immigrants:.7, workers:.5, reformers:-.7 }, g:[
-   { id:"cr_repeal", from:D(1933,11,7), by:D(1933,12,5), need:34, city:"raleigh", goal:"Carry even a dry state for repeal",
+   { id:"cr_repeal", title:"A Change of Spirits", from:D(1933,11,7), by:D(1933,12,5), need:34, city:"raleigh", goal:"Carry even a dry state for repeal",
      last:"Even North Carolina votes for repeal.",
      ours:"North Carolina's voters turned repeal down in November 1933. The 21st Amendment was ratified without them.",
-     yours:"Your paper has argued for repeal for so long that even North Carolina listens. Its voters choose repeal in November 1933, a month before Prohibition ends.",
+     yours:"Even North Carolina votes for repeal in November 1933, a month before Prohibition ends.",
      news:"North Carolina has voted for repeal, which nobody there would have bet on, at least not in public. The newsroom is quiet and smells faintly of rye." } ] } },
  { id:"raids", t:"civilrights", n:"The repatriation raids", from:D(1930,1,10), to:D(1932,6,2), q:"Jobs are gone. Officials are raiding parks and streets and sending Mexican families, some of them born here, to Mexico.",
   a:{ n:"Stop the raids", k:"against the raids", op:{ immigrants:.6, reformers:.5, workers:-.4 }, g:[
-   { id:"c6_soft_repat", from:D(1931,2,26), by:D(1932,6,1), need:14, city:"losangeles", goal:"Stop the trains taking Mexican families to Mexico", pre:[D(1931,3,1), "Stop the raids on Mexican families"],
+   { id:"c6_soft_repat", title:"The Trains Stop", from:D(1931,2,26), by:D(1932,6,1), need:14, city:"losangeles", goal:"Stop the trains taking Mexican families to Mexico", pre:[D(1931,3,1), "Stop the raids on Mexican families"],
      last:"Los Angeles stops the trains taking families to Mexico.",
      ours:"Los Angeles County kept paying for trains to send families of Mexican descent, including U.S. citizens, to Mexico for several more years.",
-     yours:"After your paper's reports on U.S.-born children sent to Mexico, Los Angeles County ends its repatriation trains in 1932.",
+     yours:"Los Angeles County ends its repatriation trains in 1932, after your paper reports on U.S.-born children sent to Mexico.",
      news:"Los Angeles County has stopped paying for the trains. A schoolteacher writes to say that eleven of her pupils have come back." } ] },
   b:{ n:"Jobs for citizens first", k:"to save jobs for citizens", op:{ workers:.6, immigrants:-.6, reformers:-.4 }, g:[
-   { id:"cr_jobs", from:D(1931,3,2), by:D(1932,6,1), need:14, city:"dc", goal:"Cut immigration by nine tenths until there is work",
+   { id:"cr_jobs", title:"Nine Tenths", from:D(1931,3,2), by:D(1932,6,1), need:14, city:"dc", goal:"Cut immigration by nine tenths until there is work",
      last:"Congress cuts immigration by nine tenths.",
      ours:"The House voted in March 1931 to cut immigration quotas by 90 percent, but the Senate never took it up. The Hoover administration refused most visas instead.",
-     yours:"Your paper asks why ships still land workers when there is no work. The Senate follows the House, and a 90 percent cut in immigration becomes law.",
-     news:"Congress has cut immigration by nine tenths until there is work again. Union halls cheer it. In some kitchens, a brother's bed will stay empty." } ] } },
+     yours:"The Senate follows the House, and a 90 percent cut in immigration becomes law.",
+     news:"Congress has cut immigration by nine tenths until there is work again. In some kitchens, a brother's bed will stay empty." } ] } },
  { id:"newdeal", t:"newdeal", n:"The New Deal", from:D(1933,3,5), to:D(1939,8,10), q:"Washington is hiring men, paying farmers and writing rules for business. Is that a rescue, or too much power in one place?",
   a:{ n:"Back it", k:"for the New Deal", op:{ workers:.8, immigrants:.5, business:-.9 }, g:[
-   { id:"c6_soft_socsec", from:D(1939,6,12), by:D(1939,8,9), need:34, city:"dc", goal:"Old-age pensions for maids and other household workers", pre:[D(1935,8,15), "Help for the workers everyone forgets"],
+   { id:"c6_soft_socsec", title:"Household Names", from:D(1939,6,12), by:D(1939,8,9), need:34, city:"dc", goal:"Old-age pensions for maids and other household workers", pre:[D(1935,8,15), "Help for the workers everyone forgets"],
      last:"Cooks and maids get Social Security.",
      ours:"Farmworkers and household workers were left out of Social Security until the 1950s.",
-     yours:"Your paper's crusade for left-out workers wins household workers Social Security coverage in the 1939 amendments, more than a decade early.",
+     yours:"Maids, cooks and other household workers win Social Security in 1939, more than a decade early.",
      news:"Congress has extended Social Security to household workers. The cooks and maids of the Upper East Side have bought every copy on the avenue." } ] },
   b:{ n:"Rein in Washington", k:"to rein in Washington", op:{ business:.9, workers:-.7, immigrants:-.4 }, g:[
-   { id:"cr_limits", from:D(1937,4,12), by:D(1937,6,10), need:34, city:"dc", goal:"Stop the president from adding Supreme Court justices", pre:[D(1937,2,6), "Keep Washington inside the Constitution"],
+   { id:"cr_limits", title:"Nine Is Enough", from:D(1937,4,12), by:D(1937,6,10), need:34, city:"dc", goal:"Stop the president from adding Supreme Court justices", pre:[D(1937,2,6), "Keep Washington inside the Constitution"],
      last:"Roosevelt gives up on a bigger Supreme Court.",
      ours:"Roosevelt's plan to add justices to the Supreme Court dragged on until the Senate sent it back to committee in July 1937.",
-     yours:"Your paper leads the fight for an independent Supreme Court, and Roosevelt gives up his plan to add justices in the spring of 1937, before it reaches a vote.",
+     yours:"Roosevelt gives up his plan to add Supreme Court justices in the spring of 1937, before it reaches a vote.",
      news:"The president has given up his plan to add justices to the Supreme Court. Letters are coming in by the sack, and most of them are kind." } ] } },
  { id:"aid", t:"aid", n:"Aid or isolation", from:D(1939,9,3), to:D(1941,12,7), q:"Europe is at war again. Should America help Britain, or stay behind its two oceans?",
   a:{ n:"Help Britain", k:"for aid to Britain", op:{ reformers:.4, business:.4, immigrants:.2, workers:-.2 }, g:[
-   { id:"cr_aid", from:D(1941,6,1), by:D(1941,9,30), need:24, city:"dc", goal:"Let American merchant ships carry guns",
+   { id:"cr_aid", title:"Armed Merchants", from:D(1941,6,1), by:D(1941,9,30), need:24, city:"dc", goal:"Let American merchant ships carry guns",
      last:"Congress lets merchant ships carry guns.",
      ours:"Congress let merchant ships arm themselves in November 1941, three weeks before Pearl Harbor.",
-     yours:"Your paper prints the name of every ship lost to the U-boats, and Congress lets merchant ships arm themselves months early.",
+     yours:"Congress lets merchant ships carry guns months early. Your paper had printed the name of every ship lost to the U-boats.",
      news:"Congress will let American merchant ships carry guns. A ship's cook has written to thank us, and to ask who will show him how to use one." } ] },
   b:{ n:"America first", k:"to stay out of the war", op:{ workers:.4, immigrants:.1, reformers:-.5 }, g:[
-   { id:"cr_isolation", from:D(1941,8,12), by:D(1941,8,20), need:24, city:"dc", goal:"Send the drafted men home on time", pre:[D(1941,7,5), "Keep American soldiers at home"],
+   { id:"cr_isolation", title:"Time's Up", from:D(1941,8,12), by:D(1941,8,20), need:24, city:"dc", goal:"Send the drafted men home on time", pre:[D(1941,7,5), "Keep American soldiers at home"],
      last:"The drafted men go home. In December they go back.",
      ours:"In August 1941 the House kept the drafted men in the army by a single vote, 203 to 202.",
-     yours:"Your paper asks why men drafted for a year should serve two and a half. In August 1941 the House votes to send them home on time. In December they are called back.",
+     yours:"In August 1941 the House votes to send the drafted men home on time. In December they are called back.",
      news:"The House has voted to send the drafted men home when their year is up. The margin was one vote. In the camps they are packing." } ] } }
 ];
 /* which side a crusading reporter is on: the influence track, and side a (1) or side b (-1). Other causes are side a of the track with the same name */
@@ -4300,7 +4301,7 @@ c5_q_klanmarch:["They Marched With Their Faces Bare, and We Looked|ir"],
 c5_q_stephenson:["Indiana Klan Leader Convicted of Murder|*","He Preached Virtue, and Madge Oberholtzer Is Dead|r","Klan Boss Guilty! Ruler of Indiana Falls!|!wi"],
 c5_q_mellon:["Coolidge Signs Income Tax Cut|*","Mr. Mellon Helps Those Who Have Helped Themselves|w","More Money to Invest|b"],
 c5_q_ederle:["A New York Girl Did It Two Hours Faster Than Any Man|wi"],
-c5_q_miami:["Hurricane Strikes a Falling Florida Land Market|*","The Lot You Bought by Mail Is Under Water|w","What the Boom Began, the Wind Finished|b"],
+c5_q_miami:["Hurricane Strikes a Falling Florida Land Market|*","Who Built Those Houses, and How Well?|w","Florida Must Now Build for Storms|b"],
 c5_q_farm:["Prices Are Not a Government's Business, Says Coolidge|b"],
 c5_q_flood:["Mississippi Flood Drives Hundreds of Thousands From Homes|*","Mr. Hoover Will Handle It|b","Seven States Under Water, and the Poorest Lowest Down|r"],
 c5_q_execution:["Massachusetts Executes Sacco and Vanzetti|*","The World Protested, and Boston Went Ahead|ir","The Case Is Closed|b"],
@@ -4402,7 +4403,7 @@ function anglePage(L) {
   const st = ALL[L.id], done = L.status === "printed" ? S.quick.find(q => q.id === L.id) : null, past = L.past, A = anglesOf(st), more = st.art && IMGS[st.art] && !S.art.some(a => a.k === st.art);
   const gl = done ? G.filter(g => done.gains[g]).map(g => `${GN[g]} ${sgn(done.gains[g])}`).join(", ") : "";
   return [true, esc(ttl(L.id)), `${st.wire ? `<div class="wirecopy">${esc(st.wire)}</div>` : ""}<p class="step" style="margin:9px 0 0">${done ? "What we printed" : "What does our headline say?"}</p><div class="opts">${A.map((a, i) => `<button class="opt ${done && done.choice === i ? "sel" : ""}" data-qa="${i}" ${done ? "disabled" : ""}>${esc(a.h)}<small class="lockwhy">${angleSay(a)}</small></button>`).join("")}</div>
-  ${done && !past ? `<div class="feedback">${gl ? `<b>New readers next month:</b> ${gl}.` : "No new readers this time."}${allCirc() >= pressCap() * .98 ? ` <span class="no">Your press is full, so new readers can't get a copy. Add press capacity under Expansion.</span>` : ""}<div class="row" style="margin-top:8px"><button class="primary" data-after="${L.id}">${more ? "Next: the picture" : "Done"}</button></div></div>` : ""}`];
+  ${done && !past ? `<div class="feedback">${gl ? `<b>New readers next month:</b> ${gl}.` : "No new readers this time. The regulars bought it."}${allCirc() >= pressCap() * .98 ? ` <span class="no">Our press is full, and people are asking for copies we can't print. Add press capacity under Expansion.</span>` : ""}<div class="row" style="margin-top:8px"><button class="primary" data-after="${L.id}">${more ? "Next: the picture" : "Done"}</button></div></div>` : ""}`];
 }
 
 /* ---- big stories: any card may run. What the mix does ---- */
@@ -4438,21 +4439,21 @@ function recTraits(f) {
   const top = Object.entries(said).sort((a, b) => b[1] - a[1])[0];
   return { M, Q, fair:M.filter(e => e.opp).length, hardL:M.filter(e => e.sup === e.picks.length).length, rum:M.reduce((t, e) => t + (e.rum || 0), 0), loud:A.filter(k => k.includes("!")).length, plain:A.filter(k => k.includes("*")).length, top:top ? top[0] : null, topN:top ? top[1] : 0 };
 }
-const recFigs = t => figs([["Editorials", t.M.length || "None yet", t.M.length ? `${t.hardL} argued one side, ${t.fair} gave both` : "No big story yet"], ["Small stories", t.Q.length || "None yet", t.Q.length ? `${t.plain} plain, ${t.loud} loud` : "No small story yet"], ["We spoke most to", t.top ? GN[t.top] : "Nobody yet", t.top ? `in ${many(t.topN, "headline")}` : "Every headline speaks to somebody"], ["Rumors", t.rum, "printed as news"]], 4);
+const recFigs = t => figs([["Editorials", t.M.length || "None yet", t.M.length ? `${t.hardL} took a side, ${t.fair} heard both` : "No big story yet"], ["Small stories", t.Q.length || "None yet", t.Q.length ? `${t.plain} plain, ${t.loud} loud` : "No small story yet"], ["We spoke most to", t.top ? GN[t.top] : "Nobody yet", t.top ? `in ${many(t.topN, "headline")}` : "Every headline speaks to somebody"], ["Rumors", t.rum, "printed as news"]], 4);
 function recReport() {
   const C = CHAPTERS[S.ch - 1], inCh = e => (e.ch || 1) === S.ch, st = (S.chStart || {})[S.ch], g = st && st.readers ? Math.round((allCirc() - st.readers) / st.readers * 100) : null, f = (l, sub, v) => `<div class="ofp"><span>${l}${sub ? `<small>${sub}</small>` : ""}</span><b>${v}</b></div>`, old = Object.keys(S.chRep).map(Number).sort(), t = recTraits(inCh), ch = S.div.slice().reverse();
   return [false, "The Morgue", `${offTop(`${esc(S.paper)} has printed ${many(S.morgue.length + S.quick.length, "story", "stories")}.`, `This is chapter ${S.ch}, ${C.name}. ${esc(S.name)}, publisher. ${fmt(S.d)}.`)}
   ${recFigs(t)}
   <div class="ofneed half repc"><div><h3>The business</h3>${f("Readers", g == null ? "" : g ? `${g > 0 ? "Up" : "Down"} ${Math.abs(g)}% this chapter` : "The same as when the chapter began", num(allCirc()))}${f("Cash", S.d > 365 ? `${mny(real1877(S.cash + S.safe))} in 1877 money` : "", mny(S.cash + S.safe))}${f("Place on Park Row", "", `${race().findIndex(p => p.me) + 1} of ${race().length}`)}${f("Stories taken back", "", (S.retN || {})[S.ch] || 0)}${(S.expN || {})[S.ch] ? f("Caught taking a bribe", "", S.expN[S.ch]) : ""}</div>
-  <div><h3>What the paper has changed</h3>${ch.length ? ch.slice(0, 5).map(d => `<p style="margin:0 0 6px"><b>${fmtM(d.d)}.</b> ${esc(d.yours)}</p>`).join("") : `<p>Nothing yet. A crusade that pushes hard enough changes how things turn out.</p>`}${netOn() && S.num ? `<div class="code"><small>Save number</small><b class="allowcopy">${showNumber(S.num)}</b><small>It opens this paper on any computer.</small></div>` : ""}</div></div>
+  <div><h3>Taking the Credit</h3>${ch.length ? ch.slice(0, 5).map(d => `<p style="margin:0 0 6px"><b>${fmtM(d.d)}.</b> ${esc(d.yours)}</p>`).join("") : `<p>Nothing yet. History has gone ahead without us. A crusade that pushes hard enough can change that.</p>`}${netOn() && S.num ? `<div class="code"><small>Save number</small><b class="allowcopy">${showNumber(S.num)}</b><small>It opens this paper on any computer.</small></div>` : ""}</div></div>
   ${old.length ? `<h3 class="hh">Earlier chapters</h3><div class="past">${old.map(n => `<div><span><b>${n}. ${CHAPTERS[n - 1].name}</b>${many(S.chRep[n].ran, "story", "stories")}</span><b class="cd">${num(S.chRep[n].readers)} readers</b></div>`).join("")}</div>` : ""}`];
 }
 /* the end of a chapter */
 function recChapter(n) {
   const t = recTraits(e => (e.ch || 1) === n), R = S.chRep[n], D0 = S.div.filter(d => d.d >= CHAPTERS[n - 1].start && d.d <= CHAPTERS[n - 1].end + 1), row = (a, b) => `<tr><td>${a}</td><td class="n">${b}</td></tr>`;
   return [true, `The end of chapter ${n}: ${CHAPTERS[n - 1].name}`, `<p style="margin:0 0 10px">${esc(S.paper)} is still printing on ${fmt(S.d)}, which is more than several of its neighbors can say.</p>
-  <table class="t rcard">${row("Editorials", t.M.length ? `${t.M.length} (${t.hardL} argued one side, ${t.fair} gave both)` : "None")}${row("Small stories", t.Q.length ? `${t.Q.length} (${t.plain} plain, ${t.loud} loud)` : "None")}${t.top ? row("We spoke most to", GN[t.top]) : ""}${row("Readers · cash", `${num(R.readers)} · ${money(R.cash)}`)}${bizRows(n, true)}</table>
-  ${D0.length ? `<p class="step" style="margin-top:10px">What the paper changed</p>${D0.map(d => `<p style="margin:4px 0">${esc(d.yours)}</p>`).join("")}` : ""}
+  <table class="t rcard">${row("Editorials", t.M.length ? `${t.M.length} (${t.hardL} took a side, ${t.fair} heard both)` : "None")}${row("Small stories", t.Q.length ? `${t.Q.length} (${t.plain} plain, ${t.loud} loud)` : "None")}${t.top ? row("We spoke most to", GN[t.top]) : ""}${row("Readers · cash", `${num(R.readers)} · ${money(R.cash)}`)}${bizRows(n, true)}</table>
+  ${D0.length ? `<p class="step" style="margin-top:10px">Taking the Credit</p>${D0.map(d => `<p style="margin:4px 0">${esc(d.yours)}</p>`).join("")}` : ""}
   <div class="row" style="margin-top:12px"><button class="primary" data-nextch>Go on to Chapter ${n + 1}: ${CHAPTERS[n].name}</button><button data-open="saves">Check your save first</button></div>`];
 }
 const angleHead = q => (anglesOf(ALL[q.id])[q.choice] || { h:ALL[q.id].ok || ALL[q.id].title }).h;
@@ -6343,11 +6344,11 @@ function fightDay() {
     if (S.d >= f.from && S.d < f.to && !F) { fightRec(f); S.inf[f.t] = 0; if (f === FIGHTS[0]) notice("crusade"); else S.notices.push(`${FIGHTNEWS} ${f.n}. ${f.q}`); }
   }
   for (const s of SOFT) {
-    const f = s.f, v = S.inf[s.track] * s.side; if (S.soft[s.id] || S.d < s.from || !(S.fights || {})[f.id] || !goalsLeft(f, s.side).includes(s)) { if (S.d === s.by + 1 && !S.soft[s.id] && v >= 3 && S.d <= f.to) S.notices.push(`Your crusade has run out of time. You wanted this: ${s.goal.charAt(0).toLowerCase() + s.goal.slice(1)}.${isRec() ? "" : " " + s.ours}`); continue; }
-    if (v >= s.need) { S.soft[s.id] = S.d; const F = fightRec(f); F.won = s.side; addDivergence({ id:s.id, city:s.city, ours:s.ours, yours:s.yours }); desk.offer({ id:"soft_" + s.id, title:"History bends", text:isRec() ? s.news : `${s.news} (In our timeline: ${s.ours})`, opts:[{l:"Pin it on the map", msg:isRec() ? "The clipping is pinned to our map. We did that, or at least we were shouting when it happened." : "A new divergence is pinned on your map. Students in one other America will have to learn it your way."}] }); S.inf[s.track] *= .6;
+    const f = s.f, v = S.inf[s.track] * s.side; if (S.soft[s.id] || S.d < s.from || !(S.fights || {})[f.id] || !goalsLeft(f, s.side).includes(s)) { if (S.d === s.by + 1 && !S.soft[s.id] && v >= 3 && S.d <= f.to) S.notices.push(`Our crusade has run out of time. We asked for this and did not get it: ${s.goal.charAt(0).toLowerCase() + s.goal.slice(1)}.${isRec() ? "" : " " + s.ours}`); continue; }
+    if (v >= s.need) { S.soft[s.id] = S.d; const F = fightRec(f); F.won = s.side; addDivergence({ id:s.id, city:s.city, ours:s.ours, yours:s.yours }); desk.offer({ id:"soft_" + s.id, title:s.title, text:isRec() ? s.news : `${s.news} (In our timeline: ${s.ours})`, opts:[{l:"Pin it on the map", msg:isRec() ? "The clipping is pinned to our map. We did that, or at least we were shouting when it happened." : "A new divergence is pinned on your map. Students in one other America will have to learn it your way."}] }); S.inf[s.track] *= .6;
       if (!goalsLeft(f, s.side).length) { F.done = 1; if (S.crusade === f.t) S.crusade = null; } }
   }
-  for (const f of FIGHTS) { const F = (S.fights || {})[f.id]; if (S.d >= f.to && F && F.at === 1) { F.at = 2; if (S.crusade === f.t) { S.crusade = null; S.notices.push(`The fight is over: ${f.n}. Your crusade has ended with it.`); } S.inf[f.t] = 0; } }
+  for (const f of FIGHTS) { const F = (S.fights || {})[f.id]; if (S.d >= f.to && F && F.at === 1) { F.at = 2; if (S.crusade === f.t) { S.crusade = null; S.notices.push(`The fight is over: ${f.n}. We can take the signs down.`); } S.inf[f.t] = 0; } }
 }
 const burFor = city => { if (!city) return null; let best = null, bd = 1e9; for (const k in S.bur) { if (k === "harlem") { if (city === "harlem") return k; continue; } const dd = k === city ? 0 : distKm(k, city); if (dd <= BUR[k].r && dd < bd) { bd = dd; best = k; } } return best; };
 function addLead(st) {
@@ -9980,7 +9981,7 @@ function shell() {
       showTip(ev, `<b>${esc(name)}</b>${tn ? `<br>A U.S. territory in ${dt(S.d).getUTCFullYear()}, not yet a state` : ""}${mapMode === "wire" ? `<br>${esc(wireNote(k))}` : ""}<br>${cov.length ? cov.map(c => `${fmtM(c[0])}: ${esc(c[1])}`).join("<br>") : "Nothing from here yet"}`); }
     else if (p.dataset.pin) { const L = S.leads.find(l => l.id === p.dataset.pin), st = ALL[p.dataset.pin]; if (!L) return; showTip(ev, `<b>${esc(ttl(st.id))}</b><br>${esc(placeName(st.city))}<br>${L.status === "new" ? "New story. Click to assign." : L.status === "ready" ? "Filed. Click to write it." : `${L.src === "wire" ? "Wire copy" : L.src === "bureau" ? `Your ${burName(L.bur)} bureau` : esc(repName(L.rep))} files ${fmtS(L.ready)}`}`); }
     else if (p.dataset.city) { const k = p.dataset.city, cov = coverage(c => c === k); showTip(ev, `<b>${esc(burName(k))}</b>${S.bur[k] ? `<br>${k === "harlem" ? "Your bureau" : `Your bureau: access ${access(k)}`}${chiefOf(k) ? `<br>Run by ${esc(chiefOf(k).name)}` : isForeign(k) ? "<br><b>No chief</b>" : ""}${crisisOf(k) ? `<br>Now: ${esc(crisisOf(k))}` : ""}${BUR[k].cap ? `<br>${num(S.out[k] || 0)} regional readers` : ""}` : BUR[k] ? `<br>A bureau can open here${S.d < BUR[k].from ? ` from ${dt(BUR[k].from).getUTCFullYear()}` : ""}` : ""}${mapMode === "wire" ? `<br>${CITY[k] ? `Cable or telegraph: about ${Math.max(1, Math.round(CITY[k][4] * teleF()))}¢ a word` : ""}` : ""}<br>${cov.length ? cov.map(c => `${fmtM(c[0])}: ${esc(c[1])}`).join("<br>") : "Nothing from here yet"}`); }
-    else if (p.dataset.div) { const x = S.div.find(d => d.id === p.dataset.div); if (x) showTip(ev, isRec() ? `<b>What the paper changed</b><br>${esc(x.yours)}` : `<b>Your America</b><br>${esc(x.yours)}<br><br><b>Ours</b><br>${esc(x.ours)}`); }
+    else if (p.dataset.div) { const x = S.div.find(d => d.id === p.dataset.div); if (x) showTip(ev, isRec() ? `<b>Taking the Credit</b><br>${esc(x.yours)}` : `<b>Taking the Credit</b><br>${esc(x.yours)}<br><br><b>In our timeline</b><br>${esc(x.ours)}`); }
     else { const r = S.staff.find(x => x.id === p.dataset.rep); if (r) showTip(ev, `<b>${esc(r.name)}</b><br>${esc(statusOf(r))}`); }
   });
   svg.addEventListener("mouseleave", hideTip);
@@ -10052,7 +10053,7 @@ const wireLine = x => { const i = x.t.indexOf(". "), head = x.go && i > 0 && i <
 let wireKey = "", wireTop = "";
 /* the column shows only the newest books report, so that a quiet year is not a column of them */
 function drawWire() {
-  const el = $("#log"), B = {}, L = wireItems().filter(x => !/^The books for/.test(x.t) || !B.n && (B.n = 1)).slice(0, 25), h = L.map(wireLine).join("") || `<p class="muted">Quiet so far. News, results and business will come in here.</p>`, key = `${el.clientHeight}|${el.clientWidth}|${h}`;
+  const el = $("#log"), B = {}, L = wireItems().filter(x => !/^The books for/.test(x.t) || !B.n && (B.n = 1)).slice(0, 25), h = L.map(wireLine).join("") || `<p class="muted">The wire is quiet. News, results and business come in here.</p>`, key = `${el.clientHeight}|${el.clientWidth}|${h}`;
   if (key === wireKey) return; wireKey = key; el.innerHTML = h;
   const top = L[0] ? L[0].d + L[0].t : ""; if (wireTop && top !== wireTop && el.firstChild) el.firstChild.classList.add("fresh"); wireTop = top;
   while (el.children.length > 1 && el.lastChild.offsetTop + el.lastChild.offsetHeight > el.clientHeight + 1) el.lastChild.remove();
@@ -10061,10 +10062,10 @@ function drawWire() {
 /* alerts: each one is sent once, when the trouble starts, and may come again only after it has passed. Reads the game and changes nothing in it */
 function wireAlerts() {
   const A = S.al = S.al || {}, on = {}, put = (key, t, k = "alert") => { on[key] = 1; if (!A[key]) toast(t, k); };
-  if (S.cash + S.safe < 0) put("cash", "The paper is out of money and running on credit.");
-  for (const r of S.staff) if (r.loyalty < 30) put("q:" + r.id, `${r.name} is unhappy and may quit.`);
-  if (S.books && allCirc() > pressCap() * .9) put("press", "Your presses are nearly full. Soon new readers won't be able to get a copy.");
-  for (const k of burNeedsChief()) put("b:" + k, `Your ${burName(k)} bureau has no chief.`);
+  if (S.cash + S.safe < 0) put("cash", "The cash drawer is empty. We are running on credit.");
+  for (const r of S.staff) if (r.loyalty < 30) put("q:" + r.id, `${r.name} has been reading other papers' help-wanted columns, and may quit.`);
+  if (S.books && allCirc() > pressCap() * .9) put("press", "Our presses run most of the night and are nearly full. Soon new readers won't be able to get a copy.");
+  for (const k of burNeedsChief()) put("b:" + k, `Our ${burName(k)} bureau has no chief, and nobody there will admit to being in charge.`);
   S.al = on;
 }
 /* ---------- dynamic render ---------- */
@@ -10115,7 +10116,7 @@ function render() {
   renderMap(); coach(); drawWire();
 }
 const drawNews = () => { const n = newsroom(), x = Math.round(n.strength * 100); setHTML("staff", staffCards());
-  setHTML("nrbar", S.unl.staff ? `<span title="How good your staff is, next to what a paper with your readers needs (about ${n.need} good reporters). It changes how many readers you win and keep. Tradition is what long service has built: everyone learns faster, and loyalty holds up better.">strength ${x < 35 ? `<b class="red">${x}%</b>` : x + "%"}, tradition ${Math.round(trad())}</span>` : "hiring opens in 1878");
+  setHTML("nrbar", S.unl.staff ? `<span title="A paper this size needs about ${n.need} good reporters. A stronger staff wins and keeps more readers. Tradition comes from long service. It teaches everyone faster and keeps them loyal.">strength ${x < 35 ? `<b class="red">${x}%</b>` : x + "%"}, tradition ${Math.round(trad())}</span>` : "hiring opens in 1878");
   $("#go_news").disabled = !S.unl.staff; };
 function drawBiz() { const B = S.books, fact = (l, v) => `<div><span>${l}</span><span>${v}</span></div>`;
   if (B) {
@@ -10683,10 +10684,10 @@ var READER_SHEETS = {
  crusades: () => { const cost = crusadeBase(allCirc()) * econ.cost(), L = openFights(), on = S.crusade && fightOn(S.crusade), past = FIGHTS.filter(f => { const F = (S.fights || {})[f.id]; return S.d >= f.to && F && (F.side || F.won); }).slice(-4);
   const GW = { workers:"workers", immigrants:"immigrants", business:"business readers", reformers:"reformers" }, names = L => ((a, z) => a.length ? `${a.join(", ")} and ${z}` : z)(L.slice(0, -1).map(g => GW[g]), GW[L[L.length - 1]]), likes = s => { const E = Object.entries(s.op).filter(x => Math.abs(x[1]) >= .15), u = E.filter(x => x[1] > 0).map(x => x[0]), d = E.filter(x => x[1] < 0).map(x => x[0]); return `${u.length ? `${cap1(names(u))} like it. ` : ""}${d.length ? `${cap1(names(d))} don't.` : ""}`; };
   const card = (f, sd) => { const s = sideOf(f, sd), g = goalsLeft(f, sd)[0], F = S.fights[f.id] || {}, run = S.crusade === f.t && S.cside === sd, bar = crusadeBar(f.t, sd), v = S.inf[f.t] * sd, flip = turncoat(f, sd);
-    const say = g ? `Could win by ${fmtM(g.by)}: <b>${esc(goalSay(g))}.</b>${v >= g.need ? " You have pushed hard enough. Now hold on." : ""}` : F.won === sd ? "You changed history here." : F.won ? "The other side has already won something, with your help." : "Too late to win anything now.";
+    const say = g ? `Could win by ${fmtM(g.by)}: <b>${esc(goalSay(g))}.</b>${v >= g.need ? " You have pushed hard enough. Now hold on." : ""}` : F.won === sd ? "This one is our doing." : F.won ? "The other side has already won something, with your help." : "Too late to win anything now.";
     return `<div class="${run ? "on" : ""}"><div><b class="tmid">${esc(s.n)}</b><span>${likes(s)}</span><span>${say}</span>${bar ? `<span class="red">${esc(bar)}.</span>` : flip && !run && g ? `<span class="red">Changing sides will cost you trust.</span>` : ""}</div><button data-crusade="${run ? "none" : `${f.t}:${sd}`}" class="${run ? "primary" : ""}" ${bar || (!g && !run) ? "disabled" : ""}>${run ? "Running. Stop" : flip && g ? (sheet && sheet.flip === `${f.t}:${sd}` ? "Click again to change sides" : "Change sides") : "Crusade for this"}</button></div>`; };
   const tug = f => { const v = S.inf[f.t], ga = goalsLeft(f, 1)[0], gb = f.b && goalsLeft(f, -1)[0], top = Math.max(ga ? ga.need : 0, gb ? gb.need : 0, 12) * 1.25, pc = x => f.b ? 50 - clamp(x / top, -1, 1) * 50 : 100 - clamp(x / top, 0, 1) * 100, at = pc(v), mid = pc(0), lead = v > 0 ? 1 : -1, s = sideOf(f, lead), g = lead > 0 ? ga : gb;
-    const w = Math.abs(v) < .5 ? "Your paper hasn't moved this fight yet." : `Your paper has moved it ${Math.round(Math.abs(v))}${g ? ` of the ${g.need} it takes` : ""} toward “${esc(s.n)}.”`;
+    const w = Math.abs(v) < .5 ? "Neither side has noticed us yet." : `Your paper has moved it ${Math.round(Math.abs(v))}${g ? ` of the ${g.need} it takes` : ""} toward “${esc(s.n)}.”`;
     return `<div class="tug"><i class="fil" style="left:${Math.min(at, mid)}%;width:${Math.abs(at - mid)}%"></i>${f.b ? `<i class="mid"></i>` : ""}${ga ? `<i class="gm" style="left:${pc(ga.need)}%"></i>` : ""}${gb ? `<i class="gm" style="left:${pc(-gb.need)}%"></i>` : ""}</div><p class="offn flush">${w}</p>`; };
   const fight = f => `<section class="fight"><p><b>${esc(f.n)}.</b> ${esc(f.q)}</p><div class="tiles" style="--n:${f.b ? 2 : 1}">${card(f, 1)}${f.b ? card(f, -1) : ""}</div>${tug(f)}</section>`;
   const res = f => { const F = S.fights[f.id], w = F.won; return `${esc(f.n)} (${w ? `you changed history: “${esc(sideOf(f, w).n)}”` : `“${esc(sideOf(f, F.side).n)}”`})`; };
@@ -10708,7 +10709,7 @@ function reportPage() {
 /* every story you ran. The ones that went wrong come first, because those are worth reading again */
 function storiesPage() {
   const chs = [...new Set([...S.morgue, ...S.quick].map(e => e.ch || 1))].sort((a, b) => a - b), rec = isRec(), bad = e => !rec && e.sup < e.picks.length, badq = q => !rec && q.res !== "ok", big = S.morgue.filter(e => ALL[e.id]), sm = S.quick.filter(q => ALL[q.id]), art = S.art.filter(a => IMGS[a.k]), miss = big.filter(bad).length + sm.filter(badq).length + art.filter(a => !a.right).length, at = sheet.mt || (miss && chs.length > 1 ? "miss" : String(chs[chs.length - 1] || 1));
-  if (!big.length && !sm.length) return [false, "The Morgue", offTop("You have not run a story yet.", rec ? "Every story you print is kept here." : "Every story you print is kept here, with what really happened.")];
+  if (!big.length && !sm.length) return [false, "The Morgue", offTop("The drawers are empty.", rec ? "Every story you print is kept here." : "Every story you print is kept here, with what really happened.")];
   const inn = (e, b) => at === "miss" ? b : String(e.ch || 1) === at, new1 = (x, y) => y.d - x.d, B = big.filter(e => inn(e, bad(e))).sort(new1), Q = [...sm.map(q => ({ d:q.d, ch:q.ch, t:ttl(q.id), r:rec ? `“${angleHead(q)}”` : q.res === "ok" ? "Right" : q.res === "sens" ? "Right, but shouted" : "Missed", b:badq(q), a:"q:" + S.quick.indexOf(q) })), ...art.map(a => ({ d:a.d, ch:a.ch, t:`Picture: ${IMGS[a.k].cap.split(/[.,;:(]/)[0]}`, r:rec ? (RECPIC[a.size] || RECPIC[1]).done : a.right ? "Right picture" : "Wrong picture", b:!a.right, a:"a:" + S.art.indexOf(a) }))].filter(q => inn(q, q.b)).sort(new1);
   const row = (at, d, t, r, no) => `<button class="mr" ${at}><b>${esc(t)}</b><small>${fmtM(d)}. ${no ? `<span class="red">${r}</span>` : r}</small></button>`, slim = beside() && innerWidth < 1300 ? [430, 60] : [395, 46] /* beside the pause list, titles take two lines sooner */, nb = sheet.more ? 1e3 : clamp(Math.floor((innerHeight - slim[0]) / slim[1]), 5, 14), nq = (rec && !sheet.more ? clamp(Math.floor((innerHeight - slim[0]) / Math.max(66, slim[1] + 8)), 4, 10) : nb) * 2, more = Math.max(0, B.length - nb) + Math.max(0, Q.length - nq), tab = (k, l) => `<button data-mt="${k}" class="${at === String(k) ? "primary" : ""}" aria-pressed="${at === String(k)}">${l}</button>`;
   return [false, "The Morgue", `${offTop(`You have run ${many(big.length, "big story", "big stories")} and ${many(sm.length, "small one")}.${miss ? ` ${miss} ${miss === 1 ? "is" : "are"} worth another look.` : ""}`, rec ? "Click a story to read it again." : "Click a story to read it again, with what really happened.")}
@@ -10995,7 +10996,7 @@ const FAMILY = {
   Readers:() => [["who", "Who reads us", 1], ["repute", "What they think", hasPan("cred")], ["pricing", "Price and pages", hasPan("price")], ["ads", "Advertising", hasPan("price")], ["crusades", "Crusades", S.d >= D(1898,1,1)]],
   "Park Row":() => [["rowall", "Every paper", 1], ...race().filter(p => !p.me).map(p => ["rival", esc(p.n.replace(/^The /, "")), 1, p.k])],
   Bureaus:() => [["bureaus", "Your bureaus", burOpen().length], ["buropen", "Open another", 1]],
-  "The Morgue":() => [["morgue", "Stories you ran", 1], ["report", isRec() ? "The paper so far" : "Report card", 1], ["feed", "The wire", 1], ["founding", "What we said", S.fd], ["roll", "Roll of Honor", S.done]]
+  "The Morgue":() => [["morgue", "Stories you ran", 1], ["report", isRec() ? "The paper so far" : "Report card", 1], ["feed", "The wire", 1], ["founding", "Our Word", S.fd], ["roll", "Roll of Honor", S.done]]
 };
 const famOf = k => { for (const n in FAMILY) { const L = FAMILY[n]().filter(x => x[2]); if (L.some(x => x[0] === k)) return { n, L }; } return null; };
 function openSheet(kind, arg) {
@@ -11070,7 +11071,7 @@ const SHEETS = {
   else { prompt = st.q; const o = L.order || (L.order = shuffle(st.opts.map((_, i) => i)));
     opts = o.map(i => `<button class="opt ${done ? (i === st.a ? "right" : done.choice === i ? "wrong" : "") : ""}" data-qa="${i}" ${done ? "disabled" : ""}>${esc(st.opts[i])}</button>`).join(""); }
   const gl = done && done.gains ? G.filter(g => done.gains[g]).map(g => `${GN[g]} ${sgn(done.gains[g])}`).join(", ") : "";
-  const fb = done ? `<div class="feedback"><b>${done.res === "ok" ? "✓ Right." : done.sw ? "✗ Sensational and wrong. The wire never said that. You lose readers, credibility drops harder, and you still take on the sensationalism and the libel risk." : done.res === "sens" ? "~ Sensational. The facts are right, and the headline is shouting them. It sells. It also raises sensationalism, adds to your libel risk, costs a little credibility with business and reform readers, and does not count as accurate on your report card." : "✗ The facts say otherwise."}</b> ${esc(st.why)}${gl && !past ? ` <span>New readers next month: ${gl}.</span>` : ""}${!past && allCirc() >= pressCap() * .98 ? ` <span class="no">Your press is full, so new readers can't get a copy. Add press capacity under Expansion.</span>` : ""}${past ? "" : `<div class="row" style="margin-top:8px"><button class="primary" data-after="${L.id}">${st.art && IMGS[st.art] && !S.art.some(a => a.k === st.art) ? "Next: choose the illustration" : "Done"}</button></div>`}</div>` : "";
+  const fb = done ? `<div class="feedback"><b>${done.res === "ok" ? "✓ Right." : done.sw ? "✗ Sensational and wrong. The wire never said that. You lose readers, credibility drops harder, and you still take on the sensationalism and the libel risk." : done.res === "sens" ? "~ Sensational. The facts are right, and the headline is shouting them. It sells. It also raises sensationalism, adds to your libel risk, costs a little credibility with business and reform readers, and does not count as accurate on your report card." : "✗ The facts say otherwise."}</b> ${esc(st.why)}${gl && !past ? ` <span>New readers next month: ${gl}.</span>` : ""}${!past && allCirc() >= pressCap() * .98 ? ` <span class="no">Our press is full, and people are asking for copies we can't print. Add press capacity under Expansion.</span>` : ""}${past ? "" : `<div class="row" style="margin-top:8px"><button class="primary" data-after="${L.id}">${st.art && IMGS[st.art] && !S.art.some(a => a.k === st.art) ? "Next: choose the illustration" : "Done"}</button></div>`}</div>` : "";
   return [true, esc(ttl(L.id)), `${st.wire ? `<div class="wirecopy">${esc(st.wire)}</div>` : ""}<p class="step" style="margin:9px 0 0">${esc(prompt)}</p><div class="opts">${opts}</div>${fb}`]; },
  page: ed => { const st = ALL[ed.id], h = st[ed.stance], recent = S.morgue.filter(e => e !== ed && ALL[e.id] && e.d <= ed.d && ed.d - e.d < 45).slice(-3).reverse();
   const rivals = [["world", "The World"], ["journal", "The Journal"]].filter(([k]) => st[k] && st[k].head && (S.rivals[k].on || S.rivals[k].gone && S.rivals[k].gone > ed.d));
@@ -11082,7 +11083,7 @@ const SHEETS = {
    ${ed.fb.map(([i, v, m]) => `<div class="fb"><span class="k ${v}">${v === "ok" || v === "hot" ? "✓" : v === "no" ? "✗" : "~"}</span>${esc(st.cards[i].t.replace("UNCONFIRMED: ", "").slice(0, 80))}${st.cards[i].t.length > 80 ? "…" : ""} <span class="${v}">${esc(m)}</span></div>`).join("")}`}
    <div class="fb">New readers arrive with next month's books: ${G.map(g => `<span style="white-space:nowrap"><i class="sw" style="background:${GHEX[g]}"></i>${GN[g]} ${sgn(ed.gains[g])}</span>`).join(" · ")}</div>
    ${ed.rum ? `<div class="fb no"><b>Rumor risk:</b> you ran ${ed.rum} unconfirmed claim${ed.rum > 1 ? "s" : ""}. About 1 in 3 turn out false. If one does, you'll have to take it back in print: credibility falls${isRec() ? " and readers leave" : ", readers leave, and it stops counting as accurate on your report card"}.</div>` : ""}
-   ${allCirc() >= pressCap() * .98 ? `<div class="fb no"><b>Your press is full.</b> It can print only ${num(pressCap())} copies a day, so new readers can't get a paper. Add press capacity under Expansion.</div>` : ""}
+   ${allCirc() >= pressCap() * .98 ? `<div class="fb no"><b>Our press is full.</b> It can print only ${num(pressCap())} copies a day, and people are asking for ones we can't print. Add press capacity under Expansion.</div>` : ""}
    ${ed.noap ? `<div class="fb no"><b>Not in the AP:</b> the Associated Press papers had it on the street before you did, so this story won 15% fewer readers. Join under Expansion.</div>` : ""}
    ${ed.infl ? `<div class="fb">${ed.infl.s ? `This headline moved the fight <b>${Math.abs(ed.infl.amt).toFixed(1)}</b> toward “${esc(ed.infl.s)}.”` : `Influence on ${esc((TRACKS[ed.infl.t] || "").toLowerCase())}: <b>${ed.infl.amt >= 0 ? "+" : ""}${ed.infl.amt.toFixed(1)}</b>`}</div>` : ""}
    ${stoodLine(ed)}
@@ -11134,9 +11135,9 @@ function finalPage() {
   const all = Object.keys(S.chRep).map(Number).sort();
   let s = 0, p = 0; S.morgue.forEach(e => { s += e.sup; p += e.picks.length; });
   return `${S.failed ? `<p style="margin:0 0 10px">${S.failHow === "voted" ? "<b>The board has voted.</b> Your investors own most of the paper, and they have chosen a new editor. The name on the building will stay. Yours comes off the door. Under you," : S.failHow === "court" ? "The judge has read the books twice. After a year in court, the paper still spends more than it earns, so its presses will be sold and the doors closed." : "The creditors have locked the doors. The last edition is still on the stands."} ${esc(S.paper)} ran for ${Math.floor(S.failed / 365.25)} years, printed ${S.morgue.length + S.quick.length} stories, and once sold ${num(Math.max(allCirc(), ...S.hist.map(h => G.reduce((t, g) => t + h.R[g], h.out || 0))))} copies a day. Every chapter you played still counts, and the codes below are final.</p>` : `<p style="margin:0 0 10px">${esc(S.paper)} put its last edition of the campaign to bed in December 1941, as the country went to war. ${num(allCirc())} readers a day, ${money(S.cash + S.safe)} in the bank and the safe, ${S.staff.length} on staff, and bureaus in ${Object.keys(S.bur).length ? Object.keys(S.bur).map(burName).join(", ") : "no other cities"}.${S.rivals.world.gone && S.div.some(d => d.id === "world_sold") ? " You outlasted Pulitzer's World, which nobody on Park Row would have bet on." : ""}</p>`}
-  <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><h3 class="vs">Your America</h3>${divs.length ? divs.map(d => `<div class="vsrow"><b>${fmtM(d.d)}</b> ${esc(d.yours)}</div>`).join("") : `<p class="small">Your paper reported history and left it where it was. Every outcome below happened just as it did in ours.</p>`}</div>
-  <div><h3 class="vs">Ours</h3>${divs.map(d => `<div class="vsrow">${esc(d.ours)}</div>`).join("")}${soft.map(x => `<div class="vsrow muted">${esc(x.ours)}</div>`).join("")}</div></div>
-  ${S.fd ? `<hr><p class="step">What we said we were</p>${foundLedger(1)}` : ""}<hr><p class="step">The people who made it</p>${rollPage(8)}${((S.nr || {}).cus || []).length ? `<p class="small" style="margin:6px 0 0"><b>Customs of the paper:</b> ${S.nr.cus.map(c => `${esc(CUSTOMS[c.k].n(c.a))}, "${CUSTOMS[c.k].q.replace(/\.$/, "")}"`).join("; ")}.</p>` : ""}<div class="row" style="margin:6px 0 0"><button data-open="roll">The whole Roll of Honor</button></div>
+  <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><h3 class="vs">Taking the Credit</h3>${divs.length ? divs.map(d => `<div class="vsrow"><b>${fmtM(d.d)}</b> ${esc(d.yours)}</div>`).join("") : `<p class="small">Your paper reported history and left it where it was. Every outcome below happened just as it did in ours.</p>`}</div>
+  <div><h3 class="vs">In our timeline</h3>${divs.map(d => `<div class="vsrow">${esc(d.ours)}</div>`).join("")}${soft.map(x => `<div class="vsrow muted">${esc(x.ours)}</div>`).join("")}</div></div>
+  ${S.fd ? `<hr><p class="step">Our Word</p>${foundLedger(1)}` : ""}<hr><p class="step">The people who made it</p>${rollPage(8)}${((S.nr || {}).cus || []).length ? `<p class="small" style="margin:6px 0 0"><b>Customs of the paper:</b> ${S.nr.cus.map(c => `${esc(CUSTOMS[c.k].n(c.a))}, "${CUSTOMS[c.k].q.replace(/\.$/, "")}"`).join("; ")}.</p>` : ""}<div class="row" style="margin:6px 0 0"><button data-open="roll">The whole Roll of Honor</button></div>
   <hr><p class="step">Final report: every chapter</p><table class="t"><tr><th>Chapter</th><th class="n">Stories</th><th class="n">Editorial</th><th class="n">Quick</th><th class="n">Code</th></tr>${all.map(n => `<tr><td>${n}. ${CHAPTERS[n - 1].name}</td><td class="n">${S.chRep[n].ran}</td><td class="n">${S.chRep[n].ed}%</td><td class="n">${S.chRep[n].qk}%</td><td class="n"><span class="stampmark">${S.chRep[n].code}</span></td></tr>`).join("")}<tr><td><b>Whole campaign</b></td><td class="n">${S.morgue.length + S.quick.length}</td><td class="n">${p ? Math.round(s / p * 100) : 0}%</td><td class="n">${S.quick.length ? Math.round(S.quick.filter(q => q.res !== "bad").length / S.quick.length * 100) : 0}%</td><td></td></tr></table>
   <div class="row" style="margin-top:12px"><button data-open="morgue">Stories you ran</button><button data-open="rowall">See the circulation war</button><button data-open="saves">Save and Load</button></div>`;
 }
@@ -12540,7 +12541,7 @@ function burReaders() {
 function bureauMonth() {
   for (const r of S.staff) if (isPosted(r) && !(S.bur[r.trip.post] && S.bur[r.trip.post].ch === r.id)) { const k = r.trip.post; r.trip = { to:k, d0:S.d, arrive:S.d, leave:S.d, home:S.d + postDays(k, r) }; }
   for (const k of Object.keys(S.bur)) { if (k === "harlem") continue; const b = bureauOf(k), r = chiefIn(k);
-    if (b.ch && !byId(b.ch)) { b.ch = null; S.notices.push(`Your ${burName(k)} bureau has no chief. Open Bureaus to send someone, or its sources will drift away.`); burNote(k, "The chief is gone."); }
+    if (b.ch && !byId(b.ch)) { b.ch = null; S.notices.push(`Our ${burName(k)} bureau has no chief. Open Bureaus to send someone, or its sources will drift away.`); burNote(k, "The chief is gone."); }
     b.f = r2(clamp(b.f + (100 - b.f) * BU.files * (r ? 1 : .25), 0, 100)); if (!isForeign(k) && k !== "dc") b.ed = r2((b.ed || 0) + (45 - (b.ed || 0)) * .012);
     if (isForeign(k)) { const s = strict(k), aim = AP[b.ap].aim - s * 28; b.st = r2(clamp(b.st + clamp(aim - b.st, -2.2, 2.2), 0, 100)); if (s >= .4 && r) angry(k, b, r); }
     for (const x of [70, 50, 30]) if (access(k) >= x && (b.top || 0) < x) { b.top = x; burNote(k, `${accWord(x)}. Access has reached ${x}.`); feed(`Your ${burName(k)} bureau's access has reached ${x}. ${x === 30 ? "It is starting to hear things early." : x === 50 ? "Important people take its calls." : "There is hardly a door in the city it can't open, and at most of them it needn't knock."}`, "bureau"); } }
@@ -12716,7 +12717,7 @@ document.addEventListener("click", ev => {
   if (d.pay) { if (PAY[d.pay].x < payPolicy().x && winterNow() && rule("winter")) { if (sheet.payOk !== d.pay) { sheet.payOk = d.pay; say(`${breaks("winter")}. Click again to cut pay anyway.`); return; } breakRule("winter"); } S.pay = d.pay; S.payNow = 1; drawSheet(); render(); return; }
   if (d.adtier) { S.adtier = d.adtier; drawSheet(); render(); return; }
   if (d.up) { if (S[d.up] && ["legal","newsboys","wirephoto","sunday"].includes(d.up) && sheet && sheet.upConfirm !== d.up) { sheet.upConfirm = d.up; drawSheet(); return; } if (sheet) sheet.upConfirm = null; buy(d.up); drawSheet(); render(); return; }
-  if (d.bur) { const k = d.bur; if (S.bur[k] && sheet && sheet.burConfirm !== k) { sheet.burConfirm = k; drawSheet(); return; } if (S.bur[k]) { closeBureau(k); toast(`Your ${burName(k)} bureau is closed. Half its files are kept.`); if (sheet) sheet.arg = null; } else { const c = burOpenCost(k); if (bureauBar() || burShut(k)) say(bureauBar() || burShut(k)); else if (S.cash >= c && S.d >= BUR[k].from) { openBureau(k); if (sheet) sheet = { kind:"bureaus", arg:k }; toast(`Your ${burName(k)} bureau is open.`); announce(k === "dc" ? "bureau_dc" : "bureau"); } } netKey = ""; drawSheet(); render(); return; }
+  if (d.bur) { const k = d.bur; if (S.bur[k] && sheet && sheet.burConfirm !== k) { sheet.burConfirm = k; drawSheet(); return; } if (S.bur[k]) { closeBureau(k); toast(`Our ${burName(k)} bureau is closed. We kept half its files.`); if (sheet) sheet.arg = null; } else { const c = burOpenCost(k); if (bureauBar() || burShut(k)) say(bureauBar() || burShut(k)); else if (S.cash >= c && S.d >= BUR[k].from) { openBureau(k); if (sheet) sheet = { kind:"bureaus", arg:k }; toast(`Our ${burName(k)} bureau is open. The sign is up, and the chairs are on the way.`); announce(k === "dc" ? "bureau_dc" : "bureau"); } } netKey = ""; drawSheet(); render(); return; }
   if (d.burpage) { S.upSeen = S.upSeen || {}; Object.keys(BUR).forEach(k => { if (S.d >= BUR[k].from) S.upSeen["bur_" + k] = 1; }); return openSheet("bureaus", d.burpage); }
   if (d.post) { const [k, id] = d.post.split(":"); if (postChief(k, id)) toast(`${byId(id).name} sets out for ${burName(k)}.`); drawSheet(); render(); return; }
   if (d.rush) { const [id, on] = [d.rush.slice(0, -2), +d.rush.slice(-1)], e = S.events.find(x => x.id === id); if (e && e.race) e.race.rush = on; drawSheet(); return; }
