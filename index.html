@@ -262,7 +262,7 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 .upl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%;text-align:left;font:16px/1.3 var(--read);padding:7px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;cursor:pointer}.upl[hidden]{display:none}.upl b{font-weight:700}.upl span{color:var(--mute);text-align:right;font-size:15px}.upl .blue,.blue{color:var(--pencil);font-weight:700}.upl .red{color:var(--stamp)}.upl:hover b{text-decoration:underline}
 .meter i{background:var(--bar)}
 /* bottom: the departments and the music */
-.tabbar{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,.72fr) 232px;gap:8px}
+.tabbar{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 232px;gap:8px}
 .tab{background:var(--tab);border:0;border-top:4px solid var(--trim);border-radius:0 0 3px 3px;text-align:left;padding:6px 11px 7px;min-height:58px;box-shadow:0 2px 0 rgba(0,0,0,.3);font:700 18px/1.2 var(--read);white-space:nowrap;overflow:hidden}
 .tab span{display:block;font:400 15px/1.3 var(--read);overflow:hidden;text-overflow:ellipsis;color:#3f3b32}.tab span.blue{color:var(--pencil);font-weight:700}.tab span.red{color:#9c241d;font-weight:700}
 .tab:hover{background:#e8e1c9}.tab.on{background:var(--paper);border-top-color:var(--ink)}
@@ -381,7 +381,7 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 @media(max-width:940px){.home{display:block}.found{grid-template-columns:minmax(0,1fr);height:auto}.fbook{min-height:640px}.fside{height:auto}}
 @media(max-width:560px){.fg3 span{display:none}.fg3 button{font-size:15px}.frules{grid-template-columns:minmax(0,1fr)}.fq{grid-template-columns:minmax(0,1fr);gap:4px;padding:6px 0}.found .ftabs button{font-size:14px;padding:2px}.fpage,.fturn{padding-inline:12px}.fturn .primary{min-width:0}}
 /* small screens */
-@media(max-width:1240px){.main{grid-template-columns:250px minmax(0,1fr) 316px}.bar{gap:12px}.date{font-size:16px;min-width:138px}.speeds{grid-template-columns:repeat(7,32px)}.nums b{font-size:16px}.nums button{padding:1px 5px}.tab{padding:6px 8px;font-size:16px}.tab span{font-size:14px}.tabbar{grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,.7fr) 184px;gap:6px}}
+@media(max-width:1240px){.main{grid-template-columns:250px minmax(0,1fr) 316px}.bar{gap:12px}.date{font-size:16px;min-width:138px}.speeds{grid-template-columns:repeat(7,32px)}.nums b{font-size:16px}.nums button{padding:1px 5px}.tab{padding:6px 8px;font-size:16px}.tab span{font-size:14px}.tabbar{grid-template-columns:repeat(7,minmax(0,1fr)) 184px;gap:6px}}
 @media(min-width:900px) and (max-height:860px){.evi{gap:6px}.evi .step{margin-top:1px}.brief{font-size:16px}.stance{padding:6px 10px}.cards{gap:8px}.cards .card{font-size:15px;line-height:1.3;padding:7px 9px;min-height:90px}.evi[style*="--c:5"] .card,.evi[style*="--c:6"] .card{font-size:14px}.evifoot{padding:7px 0 9px}.evifoot button{min-height:38px}}
 @media(min-width:900px) and (max-width:1199px){.evi[style*="--c:5"],.evi[style*="--c:6"]{--c:4!important}}
 @media(min-width:900px) and (max-height:700px){.panel{padding:8px 12px}.tab{min-height:52px;padding-top:4px;padding-bottom:4px}.desk{gap:8px}}
@@ -398,6 +398,9 @@ body[data-era="deco"] .panel h3{border-bottom:1px solid var(--ink);box-shadow:0 
 .bdg svg{width:33px;height:33px;fill:none;stroke:var(--paper);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.bdg .f{fill:var(--paper)}
 .trts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 20px;align-content:start}.sheet p+.trts{margin:0 0 12px}
 .trt{display:grid;grid-template-columns:52px minmax(0,1fr);gap:11px;align-items:center;font:15px/1.3 var(--read)}.trt b{display:block;font:italic 400 18px/1.2 var(--read)}.trt div>span{display:block;padding-left:18px;text-indent:-18px}.trt i{font:700 15px/1 var(--read);display:inline-block;width:18px;text-indent:0}
+/* the paper's effects: a trait, with when it ends. One column in the panel, two in the window */
+.eff{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 34px;padding:4px 0 6px}.eff .trt{align-items:start;font-size:17px}.eff .trt b{font-size:22px}.eff .trt small{display:block;font:inherit;color:var(--mute)}@media(min-width:900px){.eff.many{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 22px;padding:0}.eff.many .trt{font-size:15px;line-height:1.24}.eff.many .trt b{font-size:19px}}@media(max-width:899px){.eff{grid-template-columns:minmax(0,1fr)}}.eff.one{grid-template-columns:minmax(0,1fr);gap:0;padding:0}.eff.one .trt{padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}.eff.one .trt b{font-size:20px}
+.dept [data-pan]+[data-pan] h4:first-child,.dept .upl+h4{margin-top:14px}
 .tagrow{display:flex;flex-wrap:wrap;gap:6px 14px}.tagrow>span{display:inline-flex;align-items:center;gap:6px;font:italic 16px/1.2 var(--read)}.tagrow .bdg{width:28px;height:28px}.tagrow .bdg svg{width:19px;height:19px;stroke-width:3.2}
 .hires{border:1px solid var(--line);background:var(--card)}.hrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1.12fr) 158px;gap:20px;align-items:center;padding:11px 14px;border-top:1px solid var(--line);font:15px/1.35 var(--read)}.hrow>div>span{display:block}.hrow .nm{font:700 18px/1.25 var(--read)}
 .hrow:first-child{border-top:0}
@@ -5852,7 +5855,7 @@ function econBill() {
 /* a change in money: "+$1,200", "−$90". Rounded, because it is an estimate */
 const signed = v => { const r = nice(Math.abs(v)); return r < 1 ? "$0" : (v < 0 ? "−" : "+") + mny(r); };
 const andList = a => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`;
-/* a line on a Business office page: name, what it is, the figure, the buttons */
+/* a line on a Business page: name, what it is, the figure, the buttons */
 const offRow = (k, b, w, fig, unit, btn, red) => `<div><span class="k">${k}</span><span class="w">${b ? `<b>${b}</b>` : ""}${w}</span><span class="m ${red ? "neg" : ""}">${fig}${unit ? `<small>${unit}</small>` : ""}</span><span class="row">${btn}</span></div>`;
 const offTop = (h, sub) => `<p class="pv">${h}</p><p>${sub}</p>`;
 /* last month's books, one line each, adding up to the profit at the bottom. What the economy did to them comes after, in one sentence */
@@ -9719,7 +9722,7 @@ const NOTE = {
   map2:"Bureaus. You can now have a desk in somebody else's city. Click Bureaus on the map to open one. A bureau covers stories near it for free, files in a day, and sells a regional edition of your paper.",
   modes:"Map modes. Switch the map to Rail to see the railroad network grow, or Wire to see telegraph and cable costs.",
   journal:"Hearst's Journal. A second rival, with deep pockets. It sells sensation, and it will ask your best people what it would take.",
-  crusade:"The Crusade board. A paper can report what happens, or it can lean on it. When the public is fighting over something, open Crusades and take either side. Push hard enough and history changes a little. The first fight is over strikes and unions.",
+  crusade:"The Crusade board. A paper can report what happens, or it can lean on it. When the public is fighting over something, open Crusades, under Masthead, and take either side. Push hard enough and history changes a little. The first fight is over strikes and unions.",
   overseas:"Overseas bureaus. The flag has gone abroad, and so may you. Havana, Honolulu and Manila are now on the map, in the box at the bottom left.",
   postal:"Post Office notices. The Postmaster General has become a careful reader. Under the new Espionage Act he can ban antiwar papers from the mail. Editorials that oppose the war now carry a red warning.",
   broker:"The broker. He has a new suit and an idea about your savings. Click Stocks to invest the paper's cash. Prices follow the real market. From 1924 the broker will also lend you money to buy on margin.",
@@ -9963,11 +9966,11 @@ function shell() {
       <section class="panel mapbox"><div class="maptop"><div class="maptools" id="maptools"></div><button class="econ mini" data-pan="econ" data-open="economy" id="econ" title="Open the economy page"></button></div><svg id="map" viewBox="0 0 975 610" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the United States with story pins and travelling reporters"></svg><div id="coach"></div></section>
     </div>
     ${sec("news", "Newsroom", "nrbar", `<div id="staff"></div>`, `data-open="staff"`)}
-    ${sec("biz", "Business office", "chlabel", `<div class="books" data-pan="books"><h4 id="bookstitle">The books</h4><div id="books"></div></div><div class="facts" id="facts"></div>`, `data-open="economy"`)}
-    ${sec("read", "Readers", "readn", `<div data-pan="price"><h4>Who buys the paper <span>opinion of you</span></h4><div id="readers"></div><div class="sub" id="pricenote"></div></div><button class="upl" data-open="crusades" id="crubtn" hidden></button><div data-pan="cred"><h4>What they think of it</h4><div id="meters"></div></div>`, `data-open="who"`)}
+    ${sec("biz", "Business", "chlabel", `<div class="books" data-pan="books"><h4 id="bookstitle">The books</h4><div id="books"></div></div><div class="facts" id="facts"></div>`, `data-open="economy"`)}
+    ${sec("read", "Readers", "readn", `<div data-pan="price"><h4>Who buys the paper <span>opinion of you</span></h4><div id="readers"></div><div class="sub" id="pricenote"></div></div><div data-pan="cred"><h4>What they think of it</h4><div id="meters"></div></div>`, `data-open="who"`)}
     ${sec("row", "Park Row", "rankn", `<div data-pan="race" class="race"><h4>Copies sold a day <span>click a paper</span></h4><div id="race"></div></div><div><h4>Heard on the Row</h4><div id="gossip"></div></div>`, `data-chart="rivals"`)}
-    ${sec("bur", "Bureaus", "burcount", `<div id="burlist"></div>`, `data-open="bureaus"`, `data-pan="bur"`)}
-    ${sec("exp", "Expansion", "upcount", `<div id="uplist"></div>`, `data-open="upgrades"`, `data-pan="up"`)}
+    ${sec("exp", "Expansion", "upcount", `<div id="uplist" data-pan="up"></div><div id="burlist" data-pan="bur"></div><div id="upsoon" data-pan="up"></div>`, `data-open="upgrades"`)}
+    ${sec("mast", "Masthead", "mastn", `<div id="effects"></div><button class="upl" data-open="crusades" id="crubtn" hidden></button>`, `data-open="effects"`)}
     <nav class="tabbar" aria-label="Departments"><div id="tabs" style="display:contents"></div><div id="player" role="group" aria-label="Music player"></div></nav>
   </main>`;
   const svg = $("#map");
@@ -10016,15 +10019,16 @@ function deskSlips() {
 }
 /* the departments. A tab says how its department is doing, in blue when it wants you and in red when something is wrong */
 let dept = "news";
-const DEPTS = { news:"Newsroom", biz:"Business office", read:"Readers", row:"Park Row", bur:"Bureaus", exp:"Expansion" };
+const DEPTS = { news:"Newsroom", biz:"Business", read:"Readers", row:"Park Row", exp:"Expansion", mast:"Masthead" };
 function deptLine(k) {
   const B = S.books;
   if (k === "news") { const w = S.staff.filter(r => r.loyalty < 30).length; return w ? [`${many(w, "person", "people")} may quit`, "red"] : [many(S.staff.length, "person", "people")]; }
   if (k === "biz") return !B ? ["No books yet"] : S.cash + S.safe < 0 ? [`${mny(S.cash + S.safe)} in cash`, "red"] : B.net < 0 ? [`${mny(-B.net)} loss`, "red"] : [`${mny(B.net)} profit`];
   if (k === "read") { const d = S.hist.length > 1 ? trendLvl("readers") : 0; return [`${["Falling fast", "Falling", "Holding steady", "Growing", "Growing fast"][d + 2]}`, d < 0 ? "red" : ""]; }
   if (k === "row") { const R = race(), i = R.findIndex(p => p.me) + 1; return [`No. ${i} of ${R.length}`]; }
-  if (k === "bur") { const n = burNeedsChief().length, o = burOpen().length, x = burNew(); return n ? [`${n} need${n > 1 ? "" : "s"} a chief`, "red"] : x ? [`${many(x, "new city", "new cities")}`, "blue"] : [o ? `${o} open` : "None open"]; }
-  const n = upNew(); return n ? [`${many(n, "new thing", "new things")} to buy`, "blue"] : [upWant().length ? `${upWant().length} you can buy` : "Saving up"];
+  if (k === "mast") { const n = effectsNow().length; return [n ? many(n, "effect") : "No effects"]; }
+  const c = burNeedsChief().length; if (c) return [`${c} need${c > 1 ? "" : "s"} a chief`, "red"];
+  const n = upNew() + burNew(); return n ? [many(n, "new thing"), "blue"] : [upWant().length ? `${upWant().length} you can buy` : "Saving up"];
 }
 const tabBar = () => { const N = new Set((S.notices || []).map(noticePan).filter(Boolean).map(p => { const e = $(p), s = e && e.closest(".dept"); return s && s.dataset.dep; }));
   return Object.entries(DEPTS).map(([k, l]) => { const [w, c] = deptLine(k); return `<button class="tab${dept === k ? " on" : ""}" data-dept="${k}" aria-pressed="${dept === k}">${l}${N.has(k) ? `<i class="dot" title="Something new"></i>` : ""}<span class="${c || ""}">${w}</span></button>`; }).join("") + `<button class="tab menubtn" data-open="menu" title="Esc also opens this menu">Menu${!netOn() ? "<span>Save, help</span>" : netAsk ? `<span class="red">Two saves</span>` : netState === "bad" ? `<span class="red">Not online</span>` : `<span>${netAt ? "Saved online" : "Save, help"}</span>`}</button>`; };
@@ -10035,7 +10039,7 @@ const upWant = () => upList().filter(u => u.avail && !u.own && !u.hide && u.side
 const placeName = k => k === "petrograd" && S && S.d >= D(1924,1,26) ? "Leningrad, Russia" : CITY[k] ? CITY[k][0] : k;
 /* the desk ages with the century */
 const eraOf = () => { const y = YR(S.d); return y < 1899 ? "gas" : y < 1922 ? "electric" : "deco"; };
-/* ---------- the wire (left column): everything that happens, newest first. When the column is full the oldest item drops off the bottom; The wire, in The Morgue, keeps more ---------- */
+/* ---------- the wire (left column): everything that happens, newest first. When the column is full the oldest item drops off the bottom; its own window, The wire, keeps more ---------- */
 /* each item says what kind it is. toast(text, kind) and feed(text, source) */
 const WKIND = { news:"News", out:"Result", biz:"Business", staff:"Staff", alert:"Alert" };
 const FKIND = { row:"news", street:"news", book:"biz", pay:"biz", staff:"staff", house:"staff", bureau:"staff" };
@@ -10087,7 +10091,7 @@ function statusOf(r) {
   if (S.d < r.trip.leave) return `Reporting in ${place}`;
   return `Heading home from ${place}, back ${fmtS(r.trip.home)}`;
 }
-/* the pages of the Business office, in one window. The first two explain the profit, the others are places to do something with money */
+/* the pages of Business, in one window. The first two explain the profit, the others are places to do something with money */
 const moneyPages = () => [["economy", "Prices and profit", hasPan("econ")], ["years", "Booms and busts", hasPan("econ")], ["money", "Loans", S.ch > 1 && !!S.books], ["owners", "Owners", S.ch > 1 && !!S.books], ["savings", "Savings", bankOn() || S.d >= D(1921,1,1)]].filter(x => x[2]);
 /* an arrow is about last month, everywhere. What comes next is said in words */
 const arrow = (l, plain) => `<span class="tr ${plain ? "trF" : trCls(l)}">${ARW[l + 2]}</span>`;
@@ -10110,7 +10114,7 @@ function render() {
   { const [n, h] = deskSlips(); setHTML("bcount", n ? `${n} waiting` : ""); setHTML("slips", h); }
   for (const k in DEPTS) $("#dep_" + k).hidden = k !== dept;
   setHTML("tabs", tabBar());
-  ({ news:drawNews, biz:drawBiz, read:drawReaders, row:drawRow, bur:drawBur, exp:drawExp })[dept]();
+  ({ news:drawNews, biz:drawBiz, read:drawReaders, row:drawRow, exp:drawExp, mast:drawMast })[dept]();
   netDraw(); drawPlayer(); S.rankUp = null;
   setHTML("maptools", S.d >= D(1886,1,1) ? [["stories","Stories"],["rail","Rail"],["wire","Wire"]].map(([k, l]) => `<button data-mode="${k}" class="mini ${mapMode === k ? "on" : ""}">${l}</button>`).join("") : "");
   renderMap(); coach(); drawWire();
@@ -10133,18 +10137,21 @@ function drawReaders() {
     return `<div class="rg"><div class="rl"><span><i class="sw" style="background:${GC[g]}"></i>${GN[g]}</span><span class="n">${num(S.R[g])}${arrow(groupLvl(g))}</span><span class="op ${oc}" title="${OPWHY}">${ow}</span></div><div class="meter thin"><i style="left:0;width:${sh}%;background:${GHEX[g]}"></i></div><small>${Math.round(sh)}% of your city readers${pend ? `. ${sgn(pend)} next month` : ""}</small></div>`; }).join("") + (ot || Object.keys(S.bur).length ? `<div class="rg"><div class="rl"><span><i class="sw" style="background:#7a6a55"></i>Out of town</span><span class="n">${num(ot)}</span><span></span></div><small>${cities ? `Sold in ${many(cities, "other city", "other cities")}` : "No other city yet"}</small></div>` : ""));
   setHTML("pricenote", `${S.price}¢ a copy. ${S.pages && S.pages !== "standard" ? pagesNow().n + " paper. " : ""}${ADTIERS[S.adtier].n}.${S.sunday && S.sunFeat ? ` Sundays: ${SUNDAY[S.sunFeat][0].toLowerCase()}.` : ""}${S.mailban ? ` <b class="red">Banned from the mail.</b>` : ""}`);
   const cr = cred(), sv = sens(), fo = (S.crusade && fightOn(S.crusade)) || openFights().sort((a, b) => Math.abs(S.inf[b.t]) - Math.abs(S.inf[a.t]))[0], fs = fo && (S.crusade === fo.t ? S.cside : S.inf[fo.t] < 0 ? -1 : 1), fg = fo && goalsLeft(fo, fs)[0], fv = fo ? Math.max(0, S.inf[fo.t] * fs) : 0, bar = (l, w, v, bad) => `<div class="rrow"><span>${l}</span><div class="meter"><i style="left:0;width:${w}%${bad ? ";background:var(--stamp)" : ""}"></i></div><span class="n">${v}</span></div>`, risk = libelRisk();
-  setHTML("meters", `${bar("Credibility", cr, `<b>${Math.round(cr)}</b>, ${heading(trend(S.credMods))}`, cr < 20)}<div class="sub">${cr >= 50 ? "You are trusted. " : cr < 20 ? "You are doubted. " : ""}Business ads pay ${Math.round((.4 + cr / 80) / (.4 + 25 / 80) * 100)}% of the usual rate, and readers ${cr >= 45 ? "stay longer" : cr < 25 ? "leave faster" : "stay as long as usual"}.</div>${bar("Sensation", sv, `<b>${Math.round(sv)}</b>, ${heading(trend(S.sensMods))}`, sv >= 40)}<div class="sub">${sv < 2 ? "Loud headlines win more workers and immigrants, and fewer business readers and reformers. Yours are quiet." : `Your stories win ${Math.round(Math.min(sv, 50) / 50 * 100)}% more workers and immigrants, and ${Math.round(sv / 140 * 100)}% fewer business readers and reformers.`}${sv > 35 ? ` <b class="red">Libel suits are likely.</b>` : risk >= .03 ? ` <b class="red">Your record of rumors and hype brings a ${Math.round(risk * 100)}% chance of a libel suit each month.</b>` : ""}</div>${fo && (S.crusade || fv >= .5) ? `${bar("Influence", clamp(fv / (fg ? fg.need : 20) * 100, 0, 100), `<b>${Math.floor(fv)}</b>${fg ? ` of ${fg.need}` : ""}`)}<div class="sub">${S.crusade ? "Your crusade" : "Your headlines"}: ${esc(sideOf(fo, fs).n)}.</div>` : ""}`);
-  $("#crubtn").hidden = S.d < FIGHTS[0].from; setHTML("crubtn", `<b>Crusades</b><span>${S.crusade ? "one under way" : "none under way"}</span>`); }
+  setHTML("meters", `${bar("Credibility", cr, `<b>${Math.round(cr)}</b>, ${heading(trend(S.credMods))}`, cr < 20)}<div class="sub">${cr >= 50 ? "You are trusted. " : cr < 20 ? "You are doubted. " : ""}Business ads pay ${Math.round((.4 + cr / 80) / (.4 + 25 / 80) * 100)}% of the usual rate, and readers ${cr >= 45 ? "stay longer" : cr < 25 ? "leave faster" : "stay as long as usual"}.</div>${bar("Sensation", sv, `<b>${Math.round(sv)}</b>, ${heading(trend(S.sensMods))}`, sv >= 40)}<div class="sub">${sv < 2 ? "Loud headlines win more workers and immigrants, and fewer business readers and reformers. Yours are quiet." : `Your stories win ${Math.round(Math.min(sv, 50) / 50 * 100)}% more workers and immigrants, and ${Math.round(sv / 140 * 100)}% fewer business readers and reformers.`}${sv > 35 ? ` <b class="red">Libel suits are likely.</b>` : risk >= .03 ? ` <b class="red">Your record of rumors and hype brings a ${Math.round(risk * 100)}% chance of a libel suit each month.</b>` : ""}</div>${fo && (S.crusade || fv >= .5) ? `${bar("Influence", clamp(fv / (fg ? fg.need : 20) * 100, 0, 100), `<b>${Math.floor(fv)}</b>${fg ? ` of ${fg.need}` : ""}`)}<div class="sub">${S.crusade ? "Your crusade" : "Your headlines"}: ${esc(sideOf(fo, fs).n)}.</div>` : ""}`); }
 function drawRow() { const RL = race(), top = RL[0].c, me = RL.findIndex(p => p.me), M = mains(); setHTML("rankn", `you are No. ${me + 1} of ${RL.length}`);
   setHTML("race", RL.map((p, i) => { const v = p.k && S.rivals[p.k], h = `<span>${i + 1}.</span><b>${esc(p.n)}</b><span class="n">${cnt(Math.round(p.c / 1000) * 1000)}</span><div class="meter thin"><i style="left:0;width:${p.c / top * 100}%"></i></div>`;
     return p.me ? `<div class="rc me">${h}<small>Your paper</small></div>` : `<button class="rc" data-rival="${p.k}">${h}<small>${esc(owner(p.k).n)}. ${v.war ? `<b class="red">In a price war with you</b>` : M.includes(p.k) ? v.rel < -25 ? `<b class="red">Toward you: ${relWord(p.k)}</b>` : `Toward you: ${relWord(p.k)}` : "Keeps out of your way"}</small></button>`; }).join(""));
   setHTML("gossip", (S.feed || []).filter(f => f.s === "row").slice(-3).reverse().map(f => `<p style="margin:0 0 7px;font-size:15px"><b>${day(f.d)}.</b> ${esc(f.t)}</p>`).join("") || `<p class="sub" style="margin:0">Nothing worth repeating.</p>`); }
-function drawBur() { const nc = burNeedsChief(), open = burOpen(), av = Object.keys(BUR).filter(k => !S.bur[k] && S.d >= BUR[k].from && !burShut(k)), soon = Object.keys(BUR).filter(k => !S.bur[k] && S.d < BUR[k].from).sort((a, b) => BUR[a].from - BUR[b].from)[0], row = (to, n, w) => `<button class="upl" data-burpage="${to}"><b>${esc(n)}</b><span>${w}</span></button>`;
-  setHTML("burcount", open.length ? `${open.length} open` : "none open");
-  setHTML("burlist", (open.length ? `<h4>Yours</h4>${[...open].sort((a, b) => nc.includes(b) - nc.includes(a) || (crisisOf(b) ? 1 : 0) - (crisisOf(a) ? 1 : 0) || access(b) - access(a)).map(k => row(k, burName(k), nc.includes(k) ? `<b class="red">Needs a chief</b>` : `${crisisOf(k) ? `<b>${esc(crisisOf(k))}</b><br>` : ""}${k === "harlem" ? "Open" : `Access ${access(k)} of 100`}`)).join("")}` : `<p class="sub" style="margin:0 0 10px">A bureau covers every story near it for free, and sells your paper there.</p>`) + (av.length ? `<h4 style="margin-top:14px">Open to you</h4>${av.slice(0, 5).map(k => { const c = burOpenCost(k); return row("all", burName(k), S.cash >= c ? mny(c) + " to open" : `Needs ${mny(c)}`); }).join("")}` : "") + (soon ? `<p class="sub" style="margin:10px 0 0">Next: ${esc(burName(soon))}, from ${dt(BUR[soon].from).getUTCFullYear()}.</p>` : "")); }
-function drawExp() { const ul = upList().filter(u => !u.hide), can = upWant(), seen = S.upSeen || {}, save = ul.filter(u => u.side !== false && !u.own && !u.avail && !u.lock && !u.need), any = ul.filter(u => u.avail && !u.own && u.side === false).slice(0, 4), soon = ul.filter(u => u.side !== false && u.lock && !u.own).slice(0, 3), row = (u, w) => `<button class="upl" data-open="upgrades" data-tab="${esc(u.k)}"><b>${esc(u.short || u.name)}</b><span>${w}</span></button>`, price = u => (u.cost.match(/^\$[\d,]+( a month)?/) || [""])[0];
-  setHTML("upcount", `${ul.filter(u => u.own).length} owned`);
-  setHTML("uplist", (can.length ? `<h4>You can buy</h4>${can.map(u => row(u, `${seen[u.key] ? "" : `<b class="blue">New.</b> `}${price(u)}`)).join("")}` : "") + (any.length ? `<h4${can.length ? ' style="margin-top:14px"' : ""}>Any time</h4>${any.map(u => row(u, price(u))).join("")}` : "") + (save.length ? `<h4 style="margin-top:14px">Save up for</h4>${save.slice(0, 5).map(u => row(u, price(u))).join("")}` : "") + (soon.length ? `<h4 style="margin-top:14px">Still to come</h4>${soon.map(u => row(u, u.status.replace("Available from ", "") )).join("")}` : "") || `<p class="sub">You own everything there is to buy.</p>`); }
+/* Expansion: what money can buy, then the cities, then what comes later. A bureau in trouble is named; the healthy ones share one line */
+function drawExp() {
+  const ul = upList().filter(u => !u.hide), can = upWant(), seen = S.upSeen || {}, save = ul.filter(u => u.side !== false && !u.own && !u.avail && !u.lock && !u.need), any = ul.filter(u => u.avail && !u.own && u.side === false).slice(0, 4), soon = ul.filter(u => u.side !== false && u.lock && !u.own).slice(0, 3), price = u => (u.cost.match(/^\$[\d,]+( a month)?/) || [""])[0], nw = k => seen[k] ? "" : `<b class="blue">New.</b> `;
+  const row = (u, w) => `<button class="upl" data-open="upgrades" data-tab="${esc(u.k)}"><b>${esc(u.short || u.name)}</b><span>${w}</span></button>`, part = (t, L) => L.length ? `<h4>${t}</h4>${L.join("")}` : "";
+  const nc = burNeedsChief(), open = burOpen(), hot = open.filter(k => !nc.includes(k) && crisisOf(k)), av = Object.keys(BUR).filter(k => !S.bur[k] && S.d >= BUR[k].from && !burShut(k)), next = Object.keys(BUR).filter(k => !S.bur[k] && S.d < BUR[k].from).sort((a, b) => BUR[a].from - BUR[b].from)[0], bur = (at, n, w) => `<button class="upl" ${at}><b>${esc(n)}</b><span>${w}</span></button>`;
+  setHTML("upcount", `${ul.filter(u => u.own).length} owned${open.length ? `, ${many(open.length, "bureau")}` : ""}`);
+  setHTML("uplist", part("You can buy", can.map(u => row(u, nw(u.key) + price(u)))) + part("Any time", any.map(u => row(u, price(u)))) + part("Save up for", save.slice(0, 4).map(u => row(u, price(u)))) || `<p class="sub">You own everything there is to buy.</p>`);
+  setHTML("burlist", part("Bureaus", [...nc.map(k => bur(`data-burpage="${k}"`, burName(k), `<b class="red">Needs a chief</b>`)), ...hot.map(k => bur(`data-burpage="${k}"`, burName(k), `<b>${esc(crisisOf(k))}</b>`)), ...(open.length ? [bur(`data-open="bureaus"`, "Your bureaus", `${open.length} open`)] : []), ...av.slice(0, 5).map(k => bur(`data-open="buropen"`, burName(k), `${nw("bur_" + k)}${mny(burOpenCost(k))}`))]));
+  setHTML("upsoon", part("Still to come", [...(next && hasPan("bur") ? [bur(`data-open="buropen"`, burName(next) + " bureau", dt(BUR[next].from).getUTCFullYear())] : []), ...soon.map(u => row(u, u.status.replace("Available from ", "")))]));
+}
 /* map lettering stays readable however small the map is drawn: sizes are in screen pixels */
 const mpx = n => { const e = $("#map"), k = e ? Math.min(e.clientWidth / 975, e.clientHeight / 610) : 1; return Math.round(n / Math.max(k, .35)); };
 /* map lettering is the newspaper face too */
@@ -10424,7 +10431,7 @@ var PEOPLE_SHEETS = {
 };
 const skillWord = r => { const [n, v] = skillRows(r).sort((a, b) => b[1] - a[1])[0]; return `${n} ${dots(v)}.`; };
 const obitCard = o => `<div class="obit"><h3>${esc(o.n)}</h3><div>${o.b}–${o.y}</div><p>Died of ${esc(o.cause)}, aged ${o.age}.${o.yrs ? ` ${o.yrs} ${o.yrs > 1 ? "years" : "year"} with ${esc(S.paper)}.` : ""}${o.wins ? ` ${o.wins} good ${o.wins > 1 ? "stories" : "story"}.` : ""}${o.tn ? ` Trained ${esc(o.tn.join(" and "))}.` : ""}</p>${o.line ? `<p><i>${esc(o.line)}</i></p>` : ""}${o.lost ? `<p class="small">Lost: ${CONTACT[o.lost[0]]} contacts ${dots(o.lost[1])}${o.kept ? `<br>${esc(o.kept[0])} carries on some of them ${dots(o.kept[1])}` : ""}</p>` : ""}</div>`;
-/* ---------- Loans, Owners and Savings, three pages of the Business office (Prices and profit, and Booms and busts, are in 10b-times.js). One sentence on top gives the answer, then one line for each thing you can do something about ---------- */
+/* ---------- Loans, Owners and Savings, three pages of Business (Prices and profit, and Booms and busts, are in 10b-times.js). One sentence on top gives the answer, then one line for each thing you can do something about ---------- */
 /* the lines about lenders and owners under the books */
 function creditLine() {
   if (S.ch < 2 || !S.books) return ""; const c = credit(), H = (S.db || {}).shares || {}, line = (l, v, why = "") => `<div title="${esc(why)}"><span>${l}</span><span>${v}</span></div>`;
@@ -10639,7 +10646,7 @@ async function netClick(k, b) {
 }
 document.addEventListener("click", ev => { const b = ev.target.closest("[data-net]"); if (b && !b.disabled) { ev.stopImmediatePropagation(); netClick(b.dataset.net, b); } }, true);
 document.addEventListener("change", ev => { if (ev.target.id !== "infile" || !ev.target.files[0]) return; ev.target.files[0].text().then(openSave).catch(e => say(e.message === OLDGAME ? OLDGAME : "That file is not a Deadline save.")); });
-/* ---------- the Readers window: who buys the paper, what they think of it, its price and pages, its advertising, and its crusades ---------- */
+/* ---------- the Readers window: who buys the paper, what they think of it, its price and pagesand its advertising. Crusades is here too, and opens in the Masthead ---------- */
 const OUTC = "#7a6a55";
 /* why some readers left last month, and what kept others */
 function whyMoved() {
@@ -10691,10 +10698,10 @@ var READER_SHEETS = {
     return `<div class="tug"><i class="fil" style="left:${Math.min(at, mid)}%;width:${Math.abs(at - mid)}%"></i>${f.b ? `<i class="mid"></i>` : ""}${ga ? `<i class="gm" style="left:${pc(ga.need)}%"></i>` : ""}${gb ? `<i class="gm" style="left:${pc(-gb.need)}%"></i>` : ""}</div><p class="offn flush">${w}</p>`; };
   const fight = f => `<section class="fight"><p><b>${esc(f.n)}.</b> ${esc(f.q)}</p><div class="tiles" style="--n:${f.b ? 2 : 1}">${card(f, 1)}${f.b ? card(f, -1) : ""}</div>${tug(f)}</section>`;
   const res = f => { const F = S.fights[f.id], w = F.won; return `${esc(f.n)} (${w ? `you changed history: “${esc(sideOf(f, w).n)}”` : `“${esc(sideOf(f, F.side).n)}”`})`; };
-  return [false, "Readers", `${offTop(on ? `You are crusading ${sideOf(on, S.cside).k}. It costs you ${mny(cost)} a month.` : L.length ? `You aren't crusading for anything. A crusade costs ${mny(cost)} a month.` : "You aren't crusading. There is no great public fight right now.", L.length ? "A crusade every month moves the fight your way, and so do your headlines about it. Reach the mark in time, and history changes." : "When the next one starts, it will be in the news.")}
+  return [false, "Masthead", `${offTop(on ? `You are crusading ${sideOf(on, S.cside).k}. It costs you ${mny(cost)} a month.` : L.length ? `You aren't crusading for anything. A crusade costs ${mny(cost)} a month.` : "You aren't crusading. There is no great public fight right now.", L.length ? "A crusade every month moves the fight your way, and so do your headlines about it. Reach the mark in time, and history changes." : "When the next one starts, it will be in the news.")}
   ${L.map(fight).join("")}${past.length ? `<p class="offn fpast"><b>Sides you took before:</b> ${past.map(res).join(", ")}.</p>` : ""}`]; },
 };
-/* ---------- The Morgue: the report card, the stories you ran, the wire, and what we said ---------- */
+/* ---------- the paper's records: the report card, the stories we ran and Our Word (in the Masthead, and in The Morgue once the paper is finished), and the wire ---------- */
 const figs = (L, n) => `<div class="strip vs"${n ? ` style="--c:${n}"` : ""}>${L.map(([l, a, b]) => `<div><span>${l}</span><b>${a}</b><small>${b}</small></div>`).join("")}</div>`;
 function reportPage() {
   if (isRec()) return recReport();
@@ -10729,11 +10736,11 @@ const rereading = () => trail.some(x => x.kind === "morgue");
 /* the wire, kept by year. The books are left out: Booms and busts has them */
 const WKSHOW = [["all", "All"], ["news", "News"], ["out", "Results"], ["biz", "Business"], ["staff", "Staff"], ["alert", "Alerts"]];
 function wirePage() {
-  const L = wireItems().filter(x => x.t && !/^The books for/.test(x.t)), f = sheet.wk || "all", Y = {}, F = L.filter(x => f === "all" || x.k === f); if (!L.length) return [false, "The Morgue", offTop("Nothing has come in yet.", "News, results and business will collect here as they happen.")];
+  const L = wireItems().filter(x => x.t && !/^The books for/.test(x.t)), f = sheet.wk || "all", Y = {}, F = L.filter(x => f === "all" || x.k === f); if (!L.length) return [false, "The wire", offTop("Nothing has come in yet.", "News, results and business will collect here as they happen.")];
   let room = sheet.more ? 1e9 : clamp(Math.floor((innerHeight - 350) / 21), 14, 40) * 2, left = 0; const yr = x => dt(x.d).getUTCFullYear(), first = L.find(x => !x.go) || L[0];
   for (const x of F) { room -= Math.ceil(((x.h ? x.h.length + 2 : 0) + x.t.length + (x.go ? 9 : 0)) / 66) + .3 + (Y[yr(x)] ? 0 : 2.2); if (room < 0) { left++; continue; } (Y[yr(x)] ||= []).push(x); }
   const line = x => `<p><b>${day(x.d)}</b><span>${x.h ? `<b>${esc(x.h)}.</b> ` : ""}${esc(x.t)}${x.go ? ` <button class="linkbtn" data-see="${x.i}">Show me</button>` : ""}</span></p>`;
-  return [false, "The Morgue", `${offTop(esc(first.t.split(/(?<=[^.]{12})\. /)[0].replace(/\.$/, "")) + ".", `The latest on the wire, ${fmt(first.d)}. It goes back to ${yr(L[L.length - 1])}. Older items are thrown out.`)}
+  return [false, "The wire", `${offTop(esc(first.t.split(/(?<=[^.]{12})\. /)[0].replace(/\.$/, "")) + ".", `The latest on the wire, ${fmt(first.d)}. It goes back to ${yr(L[L.length - 1])}. Older items are thrown out.`)}
   <div class="row flt">${WKSHOW.filter(([k]) => k === "all" || L.some(x => x.k === k)).map(([k, l]) => `<button data-wk="${k}" class="${f === k ? "primary" : ""}" aria-pressed="${f === k}">${l}</button>`).join("")}</div>
   <div class="wy">${Object.keys(Y).sort((a, b) => b - a).map(y => `<h3>${y}</h3>${Y[y].map(line).join("")}`).join("")}</div>${left ? `<div class="row" style="margin-top:9px"><button data-more>Show ${left} older</button></div>` : ""}`];
 }
@@ -10749,9 +10756,9 @@ function songsPage() {
 }
 var MENU_SHEETS = { help:() => helpPage(), music:() => songsPage() };
 /* ---------- the pause screen: the list, Settings, and Save and Load. It covers the whole screen and always fades, never cuts. The title screen has the same settings in its own frame, and opens the credits poster here with S null ---------- */
-/* its pages. The credits are in 20j-credits.js. The Morgue and Tutorial are ordinary windows opened from here, and Back or Esc returns */
+/* its pages. The credits are in 20j-credits.js. Tutorial is an ordinary window opened from here, and Back or Esc returns */
 const PAUSE = {
-  menu:() => `<h1>${esc(S.paper)}</h1><p class="dt">${fmt(S.d)}</p><nav>${[["", "Resume"], ["morgue", "The Morgue"], ["help", "Tutorial"], ["settings", "Settings"], ["saves", "Save and Load"], ["quit", "Save and Quit"]].map(([k, l], i) => `<button data-p="go:${k}" class="${i ? "" : "cur"}">${l}</button>`).join("")}</nav>`,
+  menu:() => `<h1>${esc(S.paper)}</h1><p class="dt">${fmt(S.d)}</p><nav>${[["", "Resume"], ["help", "Tutorial"], ["settings", "Settings"], ["saves", "Save and Load"], ["quit", "Save and Quit"]].map(([k, l], i) => `<button data-p="go:${k}" class="${i ? "" : "cur"}">${l}</button>`).join("")}</nav>`,
   settings:() => `<h2>Settings</h2><div class="pset">${[["music", "Music"], ["fx", "Effects"]].map(([k, l]) => `<label for="vol_${k}">${l}</label><input type="range" id="vol_${k}" min="0" max="1" step="0.05" data-vol="${k}" value="${AU.pref[k]}">`).join("")}${pswitch("full", "Full screen", !!document.fullscreenElement)}${pswitch("news", "Pause when news breaks", newsStop())}</div><div class="pends"><button data-p="credits">Credits</button></div>`,
   saves:() => `<h2>Save and Load</h2><div class="slots">${isRec() ? [1, 2, 3].map(slotRow).join("") : `<div class="slot"><div><b>${esc(S.paper)}</b><span>${fmt(S.d)}</span></div></div>`}</div>
     ${netOn() ? `<p class="pnum allowcopy">Save number <b>${showNumber(S.num)}</b> <span id="netstat" role="status">${netLine()}</span></p>` : ""}<div class="pends">${netOn() ? `<button data-open="number">Enter a number</button>` : ""}<button data-net="file">Save to a file</button><label class="filebtn">Open a file<input type="file" id="infile" accept=".txt,text/plain"></label>${netOn() ? "" : `<button data-open="code">Use a save code</button>`}</div>`,
@@ -10809,13 +10816,13 @@ function pauseBox() {
 const pwide = matchMedia("(min-width:1000px) and (min-height:521px)");
 let ppin = 0, prise = 0, ppeek = 0;
 const beside = () => !!S && pwide.matches && !!sheet && (sheet.kind === "menu" || !!trail[0] && trail[0].kind === "menu");
-const lineOf = () => trail.length > 1 ? trail[1].kind : sheet.kind === "menu" ? null : famOf(sheet.kind) ? "morgue" : sheet.kind;
+const lineOf = () => trail.length > 1 ? trail[1].kind : sheet.kind === "menu" ? null : sheet.kind;
 function lightLine(k) { document.querySelectorAll("#pause nav button").forEach(b => b.classList.toggle("cur", b.dataset.p === "go:" + k)); }
 /* the parts that every page shares: the list when there is room for it, and Back */
 function pauseFrame(k) {
   const e = pauseBox(), side = beside(), list = e.querySelector(".plist");
   if (!e.classList.contains("on")) { ppin = 0; if (side) lightLine(""); } e.classList.toggle("side", side); if (side && !list) { e.insertAdjacentHTML("beforeend", `<div class="plist">${PAUSE.menu()}</div>`); } else if (!side && list) list.remove();
-  if (side && lineOf()) { const l = lineOf(); lightLine(["morgue", "report", "feed", "founding"].includes(l) ? "morgue" : l); }
+  if (side && lineOf()) { const l = lineOf(); lightLine(l); }
   e.classList.toggle("back", side ? trail.length > 1 : k !== "menu"); e.dataset.kind = k; e.inert = false; $("#app").inert = true; if (TI.on) TI.el.inert = true; pausePhoto(e); return e;
 }
 function showPause(k) {
@@ -10985,18 +10992,59 @@ function songsInTime() {
   if (posterUp()) return; const early = k => !!k && !!songOf(k) && songOf(k).y > yrNow();
   if (MU.at && early(MU.at.k)) MU.at = null; if (early(MU.next)) MU.next = null; if (early(REC.cur)) { recStop(1); MU.gapTo = AU.ctx.currentTime + 1.5; }
 }
+/* ---------- the Masthead: what this paper stands for. Its first page lists everything that is helping or hurting the paper for a while, each written the way a reporter's traits are ---------- */
+/* one effect: k its badge, n name, up and down short lines like the ones in badges.js (48 letters or fewer), till when it ends, g its group. Nothing here may be a guess: every line reads the rule that causes it.
+   Not listed, because each has its own page: what you bought (Expansion), your price, pages and ads (Readers), pay (Newsroom) */
+const EFGROUPS = { chose:"We chose", signed:"We signed", built:"Built over the years", came:"Came our way" };
+const RULEBADGE = { who:"twosource", correct:"plain", first:"shoe", adv:"penny", door:"face", winter:"family" }, CUSTBADGE = { rule:"twosource", pencil:"plain", look:"walk", book:"notebook", table:"laughs", lamp:"night" };
+const BACKEFF = { trust:"No crusades against the trusts", banker:"No crusades for labor", mill:"Newsprint costs 10% more", reform:"No scandal beat and no Sunday crime pages" };
+const LUCKNAME = { ads:["Advertisers feel lucky", "Advertisers feel poor"], paper:["Newsprint runs dear", "Newsprint runs cheap"], street:["Brisk street sales", "Slow street sales"] };
+const shareOf = p => ({ "0.1":"A tenth", "0.2":"A fifth", "0.4":"Two fifths" })[r2(p)] || Math.round(p * 100) + "%";
+function effectsNow() {
+  const L = [], bare = t => t.replace(/\.$/, ""), add = (g, k, n, up, down, till) => L.push({ g, k, n, up:[].concat(up || []), down:[].concat(down || []), till }), F = S.fd, Db = S.db || {}, mo = n => many(Math.ceil(n), "more month");
+  if (F && !F.rb) { const R = RULES[F.r]; add("chose", RULEBADGE[R.k], R.n, bare(R.g), bare(R.l), R.k === "winter" ? "Until we break it" : "Until " + R.b.replace(/^you /, "we ")); }
+  const f = S.crusade && fightOn(S.crusade);
+  if (f) { const s = sideOf(f, S.cside), who = up => Object.entries(s.op).filter(x => up ? x[1] > 0 : x[1] < 0).map(x => ({ workers:"workers", immigrants:"immigrants", business:"business readers", reformers:"reformers" })[x[0]]), list = a => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0], u = who(1), d = who(0);
+    add("chose", "crusader", "Crusading " + s.k, u.length ? "More popular with " + list(u) : "", [...(d.length ? ["Less popular with " + list(d)] : []), `Costs ${mny(crusadeBase(allCirc()) * econ.cost())} a month`], "Until we stop"); }
+  const C = S.staff.filter(r => r.con > S.d).sort((a, b) => a.con - b.con);
+  if (C.length > 2) add("signed", "never", many(C.length, "contract"), "No rival can hire these people away", "", `The first ends in ${fmtM(C[0].con)}`); else for (const r of C) add("signed", "never", `${r.name}'s contract`, `No rival can hire ${firstName(r.name)} away`, "", `Until ${fmtM(r.con)}`);
+  if (S.truce && S.truce.until > S.d) add("signed", "checker", `Truce with ${RIVALS[S.truce.k].n}`, "They leave us and our people alone", "We have to leave them alone too", `Until ${fmtM(S.truce.until)}`);
+  for (const k of Object.keys(S.stakes || {})) if (stakeIn(k)) { const v = stakePays(k); add("signed", "penny", `${shareOf(stakeIn(k))} of ${RIVALS[k].n}`, [v >= 1 ? `Pays us about ${mny(v)} a month` : "Pays us when it makes a profit", ...(stakeIn(k) >= DEAL.inside ? ["Its owner attacks us less"] : [])], "", "Until we sell"); }
+  if (Db.backer && !inCourt()) { const q = Db.backer; add("signed", "wall", BACKERS[q.k].n.replace(/^Your/, "Our"), "", [...(BACKEFF[q.k] ? [BACKEFF[q.k]] : []), "Takes 8% of what we bring in"], `Until we repay ${mny(q.owed)}`); }
+  if (Db.ban && Db.ban[1] > S.d) add("signed", "checker", "A promise to investors", "", Db.ban[0] === "labor" ? "No crusades for labor" : "No crusades against the trusts", `Until ${fmtM(Db.ban[1])}`);
+  if (Db.noBur > S.d) add("signed", "checker", "A promise to investors", "", "No new bureaus", `Until ${fmtM(Db.noBur)}`);
+  const t = Math.round(trad());
+  if (t >= 3) add("built", "oldhand", "Tradition", [`Everyone learns ${Math.round(t / 3)}% faster`, `Everyone works for ${Math.round(t / 5.5)}% less`, ...(t >= CLIP ? ["One more background card on big stories"] : []), ...(t >= STYLE ? ["A fifth fewer false rumors"] : [])], "", "While our people stay");
+  for (const c of (S.nr || {}).cus || []) { const X = CUSTOMS[c.k]; add("built", CUSTBADGE[c.k], X.n(c.a), cap1(EFSHORT[c.k][0]), cap1(EFSHORT[c.k][1]), c.fade ? `Fading. Gone by ${fmtM(c.fade)}` : "While someone here remembers it"); }
+  if (Db.thrift > S.d) add("built", "penny", "Lean habits", `Running costs are ${Math.round(DEBT.thrift * 100)}% lower`, "", `Until ${fmtM(Db.thrift)}`);
+  if (F && PAST[F.p].cr) { const [n, m] = PAST[F.p].cr, end = m * 30.4; if (S.d < end) add("came", "notebook", PAST[F.p].n, n > 0 ? "Extra credibility from our past" : "", n < 0 ? "Less credibility, because of our past" : "", `Fades by ${fmtM(end)}`); }
+  if (S.luck && S.luck.until > S.d) { const q = S.luck, n = Math.max(1, Math.round(Math.abs(q.pct) * 100)), more = q.pct > 0, good = q.k === "paper" ? !more : more, w = q.k === "ads" ? `Advertising brings in ${n}% ${more ? "more" : "less"}` : q.k === "paper" ? `Paper and ink cost ${n}% ${more ? "more" : "less"}` : `Street sales are ${more ? "up" : "down"} ${n}%`; add("came", { ads:"column", paper:"scandal" }[q.k] || "walk", (LUCKNAME[q.k] || LUCKNAME.street)[more ? 0 : 1], good ? w : "", good ? "" : w, `Until ${fmtM(q.until)}`); }
+  if (S.adcut > 0) add("came", "column", "Advertisers keep away", "", `Ads bring in ${Math.round((1 - ADCUT) * 100)}% less`, mo(S.adcut / (rule("adv") ? 2 : 1)));
+  if (S.mailban > 0) add("came", "wire", "Banned from the mail", "", ["Half the sales out of town", "City sales bring in 8% less"], mo(S.mailban));
+  return L;
+}
+/* the customs, short enough for a badge */
+const EFSHORT = { rule:["a quarter fewer false claims", "every trip takes a day longer"], pencil:["stories win 5% more readers", "writers lose a little loyalty"], look:["trips are a tenth faster", "trips cost a tenth more"], book:["contacts stay when someone leaves", "rivals want our people a little more"], table:["everyone is more loyal", "payroll costs 2% more"], lamp:["corrections do a third less damage", "payroll costs 2% more"] };
+const effectOne = e => `<div class="trt"><span class="bdg oc" aria-hidden="true"><svg viewBox="0 0 48 48">${BADGE[e.k].p}</svg></span><div><b>${esc(e.n)}</b>${e.up.filter(Boolean).map(x => `<span><i>+</i>${esc(x)}</span>`).join("")}${e.down.filter(Boolean).map(x => `<span><i>−</i>${esc(x)}</span>`).join("")}<small>${esc(e.till)}</small></div></div>`;
+const effectsPage = () => { const L = effectsNow(); return [false, "Masthead", L.length ? Object.entries(EFGROUPS).map(([g, t]) => { const M = L.filter(e => e.g === g); return M.length ? `<h3 class="hh">${t}</h3><div class="trts eff${L.length > 5 ? " many" : ""}">${M.map(effectOne).join("")}</div>` : ""; }).join("") : offTop("Nothing is changing the way we work right now.", "Crusades, contracts, deals and customs show up here.")]; };
+/* the panel on the right of the main screen */
+function drawMast() { const L = effectsNow(); setHTML("mastn", L.length ? many(L.length, "effect") : ""); setHTML("effects", L.length ? `<div class="trts eff one">${L.map(effectOne).join("")}</div>` : `<p class="sub">Nothing is changing the way we work right now.</p>`);
+  $("#crubtn").hidden = S.d < FIGHTS[0].from; setHTML("crubtn", `<b>Crusades</b><span>${S.crusade ? "One under way" : openFights().length ? "None under way" : "No great fight now"}</span>`); }
+var MASTHEAD_SHEETS = { effects:() => effectsPage() };
 /* ---------- sheets ---------- */
 /* one window at a time. trail holds the pages under this one, for Back. Pages that sit together share a row of tabs, and moving between them leaves no trail */
 let trail = [];
 const FIXED = ["chapterEnd","chapterIntro","final","first"];
 /* the windows with tabs. Each entry: the page, its tab, whether it shows yet, and for Park Row which paper. The window is named after the department, so the name on the tab below and the name on top agree */
 const FAMILY = {
-  "Business office":() => moneyPages(),
-  Newsroom:() => [["staff", "Your people", S.unl.staff], ["hiring", "Hiring", S.unl.staff], ["paypol", "Pay", S.unl.staff], ["customs", "House customs", S.unl.staff], ["roll", "Roll of Honor", !S.done]],
-  Readers:() => [["who", "Who reads us", 1], ["repute", "What they think", hasPan("cred")], ["pricing", "Price and pages", hasPan("price")], ["ads", "Advertising", hasPan("price")], ["crusades", "Crusades", S.d >= D(1898,1,1)]],
-  "Park Row":() => [["rowall", "Every paper", 1], ...race().filter(p => !p.me).map(p => ["rival", esc(p.n.replace(/^The /, "")), 1, p.k])],
-  Bureaus:() => [["bureaus", "Your bureaus", burOpen().length], ["buropen", "Open another", 1]],
-  "The Morgue":() => [["morgue", "Stories you ran", 1], ["report", isRec() ? "The paper so far" : "Report card", 1], ["feed", "The wire", 1], ["founding", "Our Word", S.fd], ["roll", "Roll of Honor", S.done]]
+  Business:() => moneyPages(),
+  Newsroom:() => [["staff", "Your people", S.unl.staff], ["hiring", "Hiring", S.unl.staff], ["paypol", "Pay", S.unl.staff], ["roll", "Roll of Honor", !S.done]],
+  Readers:() => [["who", "Who reads us", 1], ["repute", "What they think", hasPan("cred")], ["pricing", "Price and pages", hasPan("price")], ["ads", "Advertising", hasPan("price")]],
+  "Park Row":() => [["rowall", "Every paper", 1], ...race().filter(p => !p.me).map(p => ["rival", esc(p.n.replace(/^The /, "")), 1, `data-rival="${p.k}"`, p.k])],
+  Expansion:() => [...upTabs().map(([t, n]) => ["upgrades", UPTABS[t] + (n ? ` (${n})` : ""), 1, `data-uptab="${t}"`, t]), ["bureaus", "Your bureaus", burOpen().length], ["buropen", "Open a bureau", hasPan("bur")]],
+  Masthead:() => [["effects", "Effects", !S.done], ["crusades", "Crusades", !S.done && S.d >= FIGHTS[0].from], ["founding", "Our Word", S.fd && !S.done], ["customs", "House customs", S.unl.staff && !S.done], ["morgue", "Stories we ran", !S.done], ["report", isRec() ? "The paper so far" : "Report card", !S.done]],
+  /* what a finished paper leaves behind, opened from the last page */
+  "The Morgue":() => S.done ? [["morgue", "Stories we ran", 1], ["report", isRec() ? "The paper so far" : "Report card", 1], ["feed", "The wire", 1], ["founding", "Our Word", S.fd], ["roll", "Roll of Honor", 1]] : []
 };
 const famOf = k => { for (const n in FAMILY) { const L = FAMILY[n]().filter(x => x[2]); if (L.some(x => x[0] === k)) return { n, L }; } return null; };
 function openSheet(kind, arg) {
@@ -11027,10 +11075,10 @@ function drawSheet() {
   if (sheet.kind === "final") return showEnding();
   if (PAUSE[sheet.kind]) { lastSheetKind = sheet.kind; return showPause(sheet.kind); } const dark = underPause(), rise = dark && (!!prise || $("#pause.on")?.dataset.kind !== "window"); if (dark) holdPause(); else hidePause();
   let s = $("#scrim"); if (!s) { s = document.createElement("div"); s.id = "scrim"; s.className = "scrim"; document.body.appendChild(s); } s.inert = false; clearTimeout(windowGone); s.className = `scrim${dark ? " dark" : ""}${rise ? " rise" : ""}`;
-  const [narrow, page, body] = SHEETS[sheet.kind](sheet.arg), fam = famOf(sheet.kind), title = fam ? fam.n : page, at = sheet.kind === "rival" ? S.rvOpen : undefined, old = s.querySelector(".sbody"), top = old && s.dataset.kind === sheet.kind ? old.scrollTop : 0;
+  const [narrow, page, body] = SHEETS[sheet.kind](sheet.arg), fam = famOf(sheet.kind), title = fam ? fam.n : page, at = sheet.kind === "rival" ? S.rvOpen : sheet.kind === "upgrades" ? sheet.arg : undefined, old = s.querySelector(".sbody"), top = old && s.dataset.kind === sheet.kind ? old.scrollTop : 0;
   if (s.dataset.kind !== sheet.kind || s.dataset.small !== String(!!narrow)) sheetTop = null;
   s.dataset.kind = sheet.kind; s.dataset.small = !!narrow;
-  s.innerHTML = `<div class="sheet ${narrow ? "narrow" : ""}" role="dialog" aria-modal="true"><div class="shead"><h2>${title}<span class="when">${fmtS(S.d)}</span></h2>${trail.length && !dark ? `<button data-back>Back</button>` : ""}${FIXED.includes(sheet.kind) || dark && beside() ? "" : `<button class="close" data-close>Close</button>`}</div><div class="sbody">${fam && fam.L.length > 1 ? `<div class="fam" role="tablist">${fam.L.map(([k, l, , a]) => { const on = k === sheet.kind && a === at; return `<button role="tab" ${a ? `data-rival="${a}"` : `data-open="${k}"`} class="${on ? "on" : ""}" aria-selected="${on}">${l}</button>`; }).join("")}</div>` : ""}${body}</div></div>`;
+  s.innerHTML = `<div class="sheet ${narrow ? "narrow" : ""}" role="dialog" aria-modal="true"><div class="shead"><h2>${title}<span class="when">${fmtS(S.d)}</span></h2>${trail.length && !dark ? `<button data-back>Back</button>` : ""}${FIXED.includes(sheet.kind) || dark && beside() ? "" : `<button class="close" data-close>Close</button>`}</div><div class="sbody">${fam && fam.L.length > 1 ? `<div class="fam" role="tablist">${fam.L.map(([k, l, , go, a]) => { const on = k === sheet.kind && a === at; return `<button role="tab" ${go || `data-open="${k}"`} class="${on ? "on" : ""}" aria-selected="${on}">${l}</button>`; }).join("")}</div>` : ""}${body}</div></div>`;
   placeSheet();
   if (top) s.querySelector(".sbody").scrollTop = top;
   drawGraph();
@@ -11115,7 +11163,7 @@ const SHEETS = {
  lastreport: () => [false, "Report Card", finalPage()],
  twosaves: () => twoSaves(),
  savenum: () => numberPage(),
- ...READER_SHEETS, ...ROW_SHEETS, ...BUREAU_SHEETS, ...RECORD_SHEETS, ...MENU_SHEETS
+ ...READER_SHEETS, ...ROW_SHEETS, ...BUREAU_SHEETS, ...RECORD_SHEETS, ...MASTHEAD_SHEETS, ...MENU_SHEETS
 };
 function bizRows(n, final) {
   const st = (S.chStart || {})[n], rd = final && S.chRep[n] ? S.chRep[n].readers : allCirc(), rank = final && S.chRep[n] && S.chRep[n].rank ? S.chRep[n].rank : race().findIndex(p => p.me) + 1, papers = race().length;
@@ -11139,7 +11187,7 @@ function finalPage() {
   <div><h3 class="vs">In our timeline</h3>${divs.map(d => `<div class="vsrow">${esc(d.ours)}</div>`).join("")}${soft.map(x => `<div class="vsrow muted">${esc(x.ours)}</div>`).join("")}</div></div>
   ${S.fd ? `<hr><p class="step">Our Word</p>${foundLedger(1)}` : ""}<hr><p class="step">The people who made it</p>${rollPage(8)}${((S.nr || {}).cus || []).length ? `<p class="small" style="margin:6px 0 0"><b>Customs of the paper:</b> ${S.nr.cus.map(c => `${esc(CUSTOMS[c.k].n(c.a))}, "${CUSTOMS[c.k].q.replace(/\.$/, "")}"`).join("; ")}.</p>` : ""}<div class="row" style="margin:6px 0 0"><button data-open="roll">The whole Roll of Honor</button></div>
   <hr><p class="step">Final report: every chapter</p><table class="t"><tr><th>Chapter</th><th class="n">Stories</th><th class="n">Editorial</th><th class="n">Quick</th><th class="n">Code</th></tr>${all.map(n => `<tr><td>${n}. ${CHAPTERS[n - 1].name}</td><td class="n">${S.chRep[n].ran}</td><td class="n">${S.chRep[n].ed}%</td><td class="n">${S.chRep[n].qk}%</td><td class="n"><span class="stampmark">${S.chRep[n].code}</span></td></tr>`).join("")}<tr><td><b>Whole campaign</b></td><td class="n">${S.morgue.length + S.quick.length}</td><td class="n">${p ? Math.round(s / p * 100) : 0}%</td><td class="n">${S.quick.length ? Math.round(S.quick.filter(q => q.res !== "bad").length / S.quick.length * 100) : 0}%</td><td></td></tr></table>
-  <div class="row" style="margin-top:12px"><button data-open="morgue">Stories you ran</button><button data-open="rowall">See the circulation war</button><button data-open="saves">Save and Load</button></div>`;
+  <div class="row" style="margin-top:12px"><button data-open="morgue">Stories we ran</button><button data-open="rowall">See the circulation war</button><button data-open="saves">Save and Load</button></div>`;
 }
 const extraCost = () => Math.round((S.press >= 3 ? 60 : 120) * econ.cost() * Math.max(1, allCirc() / 15000));
 /* what is for sale. Technology arrives on its real date */
@@ -11281,11 +11329,11 @@ const LESSON = {
   books:{ when:() => !!S.books, pan:".books", t:"The books", s:"On the first of each month your bookkeeper adds it all up. Copies sold and advertising bring money in. Paper, the building and Walt take it out.", q:"Did last month make money or lose it?", o:["Made money", "Lost money"], a:() => S.books.net >= 0 ? 0 : 1, no:"Look at the last line, Profit." },
   price:{ when:() => S.hist.length >= 2 || !!S.books && S.cash <= 0, pan:'.dept div[data-pan="price"]', t:"Your readers", s:"Some readers drift away every month. New stories bring in others. Each group likes different headlines, and each is worth something different to your advertisers.", go:"Click <b>Open Readers</b> to see what each group brings in.", hit:d => ["who", "pricing"].includes(d.open) || d.chart === "readers" },
   cred:{ when:() => !!S.morgue.length || !!S.lastRet || S.d >= D(1877,5,1), pan:'.dept [data-pan="cred"]', t:"Credibility and sensation", s:"Good evidence builds credibility: business ads pay more, and readers stay longer. Rumors and loud headlines build sensation. It sells to workers and immigrants, and it can get you sued.", go:"Click <b>Credibility</b> at the top to see where yours is heading.", hit:d => d.chart === "cred" || d.open === "repute" },
-  up:{ when:() => S.d >= D(1877,6,1) || allCirc() >= pressCap() * .9, pan:".dept[data-pan=up]", t:"Expansion", s:"Money can buy a better paper. A bigger press matters most, because once your press is full, new readers can't get a copy.", go:"Click <b>Open Expansion</b> and find what to save up for.", hit:d => d.open === "upgrades" },
+  up:{ when:() => S.d >= D(1877,6,1) || allCirc() >= pressCap() * .9, pan:".dept #uplist", t:"Expansion", s:"Money can buy a better paper. A bigger press matters most, because once your press is full, new readers can't get a copy.", go:"Click <b>Open Expansion</b> and find what to save up for.", hit:d => d.open === "upgrades" },
   race:{ when:() => S.d >= D(1877,8,1) || S.events.some(e => /^rival/.test(e.id)), pan:".race", t:"Park Row", s:"These are the papers you are up against, by copies sold a day. You are the small one, for now. They remember what you do to them.", go:"Click any rival to see who runs it.", hit:d => !!d.rival },
   econ:{ when:() => S.d >= D(1877,10,1), pan:"#econ", t:"The times", s:"The strip above the map shows how the country is doing. In hard times advertisers spend less, and in good times they spend more.", go:"Click the strip to read the economy page.", hit:d => d.open === "economy" },
   hire:{ when:() => !!S.unl.staff, pan:".staff", t:"Hiring", s:"You can hire reporters now. With two, one can be on a train while the other covers the next story. They draw pay every week. When they are in the city, they work a beat that brings in readers.", go:"Click <b>Open Newsroom</b> and then Hiring to see who is looking for work.", hit:d => ["staff", "hiring"].includes(d.open) },
-  bur:{ when:() => S.d >= D(1879,1,1), pan:".dept[data-pan=bur]", t:"Bureaus", s:"You can open an office in Washington now. A bureau covers the stories near it for free and sells your paper there.", go:"Click <b>Open Bureaus</b> to find out what it costs.", hit:d => d.open === "bureaus" || !!d.burpage }
+  bur:{ when:() => S.d >= D(1879,1,1), pan:".dept #burlist", t:"Bureaus", s:"You can open an office in Washington now. A bureau covers the stories near it for free and sells your paper there.", go:"Click <b>Washington</b> to find out what it does.", hit:d => ["bureaus", "buropen"].includes(d.open) || !!d.burpage }
 };
 function deskDay() {
   if (taught()) return;
@@ -11375,7 +11423,7 @@ const UPFX = {
   media_network:() => [["+50%", "faster radio audience growth"], ["Fewer readers", "lost to radio news"]]
 };
 const upFacts = u => u.k.startsWith("buyout:") ? [["About 40%", `of its readers (${num(((race().find(p => p.n === u.k.slice(7)) || {}).c || 0) * .4)})`]] : (UPFX[u.k] || (() => [[u.feat, ""]]))();
-/* four tabs */
+/* four tabs. The bureau pages share the window with them */
 const UPTABS = { print:"Presses and machines", dept:"Departments", show:"Publicity", biz:"Other businesses" };
 const upTabOf = k => /^(ap|legal|newsboys|sunday|wirephoto)$/.test(k) ? "dept" : /^camp_/.test(k) ? "show" : /^(proj_|media_|buyout:|radio|tv)/.test(k) ? "biz" : "print";
 /* pictures: UPPIC in content/upgrade-pictures.js says what each one shows, media/upgrades.json holds them */
@@ -11432,12 +11480,14 @@ function upCard(u) {
   return `<div class="upc${on ? " on" : ""}${u.own ? " own" : ""}">${P ? `<button class="uppic" data-upmore="${id}" aria-expanded="${on}" aria-label="${on ? "Close" : "Read about"} ${esc(upName(u))}"><img src="${P[0]}" alt="${esc(P[1].cap)}" style="object-position:${P[1].at || "50% 30%"}"></button>` : ""}<div class="upbody">
   <button class="upname" data-upmore="${id}" aria-expanded="${on}">${esc(upName(u))}</button>${upFacts(u).map(f => `<div class="bigfx"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")}${w ? `<div class="upw">${w}</div>` : ""}${on ? upLong(u) + (P ? `<p class="small muted" style="margin:0">Picture: ${esc(P[1].cap)}</p>` : "") : ""}${u.extra || ""}<div class="upfoot"><span class="pr">${u.own ? dept ? upTag(u) : "Yours" : upTag(u)}</span>${upBtn(u)}</div>${u.own ? "" : upBond(u)}</div></div>`;
 }
+/* its tabs in the window, with how many things each has that you can buy now */
+const upTabs = (L = upList().filter(u => !u.hide)) => Object.keys(UPTABS).filter(t => L.some(u => upTabOf(u.k) === t)).map(t => [t, L.filter(u => upTabOf(u.k) === t && u.avail && !u.own).length]);
 /* k is a tab, or the key of one thing to open */
 function upgradeSheet(k) {
-  const L = upList().filter(u => !u.hide), T = Object.keys(UPTABS).filter(t => L.some(u => upTabOf(u.k) === t)), it = L.find(u => u.k === k); if (it) sheet.more = k;
+  const L = upList().filter(u => !u.hide), T = upTabs(L).map(x => x[0]), it = L.find(u => u.k === k); if (it) sheet.more = k;
   const tab = sheet.arg = it ? upTabOf(k) : T.includes(k) ? k : T[0], M = L.filter(u => upTabOf(u.k) === tab), own = M.filter(u => u.own), open = M.filter(u => !u.own && !u.lock), later = M.filter(u => u.lock && !u.own).sort((a, b) => a.status > b.status ? 1 : -1);
-  const n = t => L.filter(u => upTabOf(u.k) === t && u.avail && !u.own).length, grid = X => `<div class="ups">${X.map(upCard).join("")}</div>`;
-  return [false, "Expansion", `<div class="fam" role="tablist">${T.map(t => `<button role="tab" data-uptab="${t}" class="${t === tab ? "on" : ""}" aria-selected="${t === tab}">${UPTABS[t]}${n(t) ? ` (${n(t)})` : ""}</button>`).join("")}</div>${open.length ? grid(open) : ""}${own.length ? `<p class="step uphead">Yours</p>${grid(own)}` : ""}${later.length ? `<p class="step uphead">Still to come</p><p class="uplater">${later.map(u => `${esc(upName(u))} <span class="muted">${u.status.replace("Available from ", "")}</span>`).join(" · ")}</p>` : ""}`];
+  const grid = X => `<div class="ups">${X.map(upCard).join("")}</div>`;
+  return [false, "Expansion", `${open.length ? grid(open) : ""}${own.length ? `<p class="step uphead">Yours</p>${grid(own)}` : ""}${later.length ? `<p class="step uphead">Still to come</p><p class="uplater">${later.map(u => `${esc(upName(u))} <span class="muted">${u.status.replace("Available from ", "")}</span>`).join(" · ")}</p>` : ""}`];
 }
 /* ---------- the start menu and the founding of a paper: five pages of one size, flipped like a book, beside the first front page. S is null here, so nothing on these screens may read it ---------- */
 /* leave a game for the start menu. A fresh page is the surest way to leave nothing running */
@@ -12541,7 +12591,7 @@ function burReaders() {
 function bureauMonth() {
   for (const r of S.staff) if (isPosted(r) && !(S.bur[r.trip.post] && S.bur[r.trip.post].ch === r.id)) { const k = r.trip.post; r.trip = { to:k, d0:S.d, arrive:S.d, leave:S.d, home:S.d + postDays(k, r) }; }
   for (const k of Object.keys(S.bur)) { if (k === "harlem") continue; const b = bureauOf(k), r = chiefIn(k);
-    if (b.ch && !byId(b.ch)) { b.ch = null; S.notices.push(`Our ${burName(k)} bureau has no chief. Open Bureaus to send someone, or its sources will drift away.`); burNote(k, "The chief is gone."); }
+    if (b.ch && !byId(b.ch)) { b.ch = null; S.notices.push(`Our ${burName(k)} bureau has no chief. Open Expansion to send someone, or its sources will drift away.`); burNote(k, "The chief is gone."); }
     b.f = r2(clamp(b.f + (100 - b.f) * BU.files * (r ? 1 : .25), 0, 100)); if (!isForeign(k) && k !== "dc") b.ed = r2((b.ed || 0) + (45 - (b.ed || 0)) * .012);
     if (isForeign(k)) { const s = strict(k), aim = AP[b.ap].aim - s * 28; b.st = r2(clamp(b.st + clamp(aim - b.st, -2.2, 2.2), 0, 100)); if (s >= .4 && r) angry(k, b, r); }
     for (const x of [70, 50, 30]) if (access(k) >= x && (b.top || 0) < x) { b.top = x; burNote(k, `${accWord(x)}. Access has reached ${x}.`); feed(`Your ${burName(k)} bureau's access has reached ${x}. ${x === 30 ? "It is starting to hear things early." : x === 50 ? "Important people take its calls." : "There is hardly a door in the city it can't open, and at most of them it needn't knock."}`, "bureau"); } }
@@ -12657,7 +12707,7 @@ document.addEventListener("click", ev => {
   if (d.dept) { dept = d.dept; render(); return; }
   if (d.back != null) return backSheet();
   if (d.see != null) return seeNotice(+d.see);
-  if (d.uptab) { sheet.arg = d.uptab; sheet.more = sheet.upConfirm = null; drawSheet(); return; }
+  if (d.uptab) { S.upSeen = S.upSeen || {}; upList().forEach(u => { if (u.avail) S.upSeen[u.key] = 1; }); return openSheet("upgrades", d.uptab); }
   if (d.upmore) { sheet.more = sheet.more === d.upmore ? null : d.upmore; drawSheet(); return; }
   if (d.first) return firstClick(d.first);
   if (d.skipless != null) { skipLessons(); resume(); render(); return; }
@@ -12670,7 +12720,7 @@ document.addEventListener("click", ev => {
   if (d.more != null) { sheet.more = sheet.more ? 0 : 1; drawSheet(); return; }
   if (d.mt) { sheet.mt = d.mt; sheet.more = 0; drawSheet(); return; }
   if (d.wk) { sheet.wk = d.wk; sheet.more = 0; drawSheet(); return; }
-  if (d.open) { S.upSeen = S.upSeen || {}; if (d.open === "upgrades") upList().forEach(u => { if (u.avail) S.upSeen[u.key] = 1; }); if (d.open === "bureaus") Object.keys(BUR).forEach(k => { if (S.d >= BUR[k].from) S.upSeen["bur_" + k] = 1; }); if (!sheet) render(); openSheet(d.open, d.tab); if (d.open === "upgrades" && d.tab) { const r = $(".upc.on"); if (r) r.scrollIntoView({ block:"center" }); } return; }
+  if (d.open) { S.upSeen = S.upSeen || {}; if (d.open === "upgrades") upList().forEach(u => { if (u.avail) S.upSeen[u.key] = 1; }); if (d.open === "bureaus" || d.open === "buropen") Object.keys(BUR).forEach(k => { if (S.d >= BUR[k].from) S.upSeen["bur_" + k] = 1; }); if (!sheet) render(); openSheet(d.open, d.tab); if (d.open === "upgrades" && d.tab) { const r = $(".upc.on"); if (r) r.scrollIntoView({ block:"center" }); } return; }
   if (d.nextch != null) return nextChapter();
   if (d.startch != null) { closeSheet(); S.speed = 0; render(); return; }
   if (d.sunfeat) { if (d.sunfeat === "crime" && scandalBar()) { say(scandalBar()); return; } S.sunFeat = d.sunfeat; drawSheet(); render(); return; }
